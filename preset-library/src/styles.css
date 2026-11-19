@@ -25,8 +25,8 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 input, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-.app { display: grid; grid-template-columns: 1fr 360px; grid-template-rows: minmax(0, 1fr); height: 100%; }
-@media (max-width: 1100px) { .app { grid-template-columns: 1fr; grid-template-rows: auto; height: auto; } }
+/* The inspector narrows before it ever stacks: the compiled prompt stays beside the work down to phone width. */
+.app { display: grid; grid-template-columns: 1fr clamp(280px, 28vw, 360px); grid-template-rows: minmax(0, 1fr); height: 100%; }
 
 /* ---------- stage */
 /* The stage scrolls on its own, so a tall panel never pushes the inspector off screen. */
@@ -39,15 +39,16 @@ input, textarea { font: inherit; color: inherit; }
 .composer-wrap { margin-top: auto; padding-top: 16px; flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 10px; max-width: 1040px; width: 100%; align-self: center; }
 
 .composer { flex-shrink: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 14px 16px; }
-.preset-buttons { display: flex; gap: 6px; }
-.preset-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 12px; border-radius: 12px; color: var(--muted); font-size: 12px; position: relative; }
+.preset-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.preset-btn { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 12px; color: var(--muted); font-size: 12px; position: relative; }
 .preset-btn:hover, .preset-btn.on { background: var(--surface-2); color: var(--text); }
-.preset-btn .badge { position: absolute; top: 4px; right: 4px; }
-.sicon { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.preset-btn .badge { margin-left: 0; }
+.sicon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .sicon.color { stroke: none; mix-blend-mode: screen; }
 .badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: #111; font-size: 11px; font-weight: 600; margin-left: 6px; }
 
-.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 2px; }
+/* Capped at two rows: a long chip list scrolls instead of squeezing the panel above it. */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 2px; max-height: 64px; overflow-y: auto; }
 .chip { display: inline-flex; align-items: center; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
 .chip-main { padding: 4px 4px 4px 10px; font-size: 12.5px; }
 .chip-main em { font-style: normal; color: var(--muted); margin-right: 2px; }
@@ -68,15 +69,7 @@ input, textarea { font: inherit; color: inherit; }
 
 /* ---------- panel */
 /* minmax(0, 1fr): an auto row grows to the content height, so the body would never scroll. */
-.panel { display: grid; grid-template-columns: 220px 1fr; grid-template-rows: minmax(0, 1fr); height: min(74vh, 780px); flex: 0 1 auto; min-height: 260px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 80px #000a; }
-@media (max-width: 700px) {
-  .stage { padding: 16px; }
-  .panel { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); height: 75vh; }
-  .panel-nav { display: flex; gap: 4px; overflow-x: auto; padding: 6px; }
-  .panel-title, .nav-desc { display: none; }
-  .nav-item { width: auto; white-space: nowrap; }
-  .size-slider { display: none; }
-}
+.panel { display: grid; grid-template-columns: 220px 1fr; grid-template-rows: minmax(0, 1fr); height: min(74vh, 780px); flex: 0 1 auto; min-height: min(320px, 45vh); background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 80px #000a; }
 .panel-nav { background: var(--surface-2); margin: 8px; border-radius: 16px; padding: 12px 8px; overflow: auto; }
 .panel-title { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; padding: 2px 8px 12px; }
 .panel-title .sicon { width: 20px; height: 20px; }
@@ -182,7 +175,6 @@ input[type="range"] { accent-color: var(--accent); }
 
 /* ---------- inspector */
 .inspector { border-left: 1px solid var(--line); background: var(--surface); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; overflow: auto; height: 100%; }
-@media (max-width: 1100px) { .inspector { border-left: 0; border-top: 1px solid var(--line); height: auto; } }
 .inspector-head h2 { font-size: 15px; margin: 0 0 2px; }
 .seg { display: flex; background: var(--surface-2); padding: 3px; border-radius: 9px; }
 .seg button { flex: 1; padding: 6px; border-radius: 7px; color: var(--muted); font-size: 12.5px; }
@@ -232,3 +224,17 @@ input[type="range"] { accent-color: var(--accent); }
 .crash { max-width: 520px; margin: 18vh auto 0; padding: 0 24px; line-height: 1.5; }
 .crash h1 { font-size: 22px; margin: 0 0 8px; }
 .crash .row { margin: 16px 0 12px; }
+
+/* ---------- phone (kept last so these win over the base rules above) */
+@media (max-width: 700px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: auto; height: auto; }
+  .stage { padding: 16px; height: auto; overflow: visible; }
+  .inspector { border-left: 0; border-top: 1px solid var(--line); height: auto; }
+  .panel { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); height: 75vh; }
+  .panel-nav { display: flex; gap: 4px; overflow-x: auto; padding: 6px; }
+  .panel-title, .nav-desc, .size-slider { display: none; }
+  .nav-item { width: auto; white-space: nowrap; margin-bottom: 0; }
+  .slider-tab { padding: 14px 10px 10px; }
+  .notch-labels { gap: 0; }
+  .notch-labels button { font-size: 9.5px; padding: 2px 0; letter-spacing: -.02em; }
+}

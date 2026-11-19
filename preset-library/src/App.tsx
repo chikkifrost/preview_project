@@ -204,7 +204,7 @@ export default function App() {
               <label className="motion-field">
                 <span>Motion <em className="muted">optional</em></span>
                 <textarea
-                  rows={2}
+                  rows={1}
                   value={motionPrompt}
                   placeholder="What happens once the clip starts, e.g. “she turns and walks toward the door”. Empty = reuse the description above."
                   onChange={(e) => setMotionPrompt(e.target.value)}
@@ -313,7 +313,7 @@ function PromptInput({
     <div className="prompt">
       <textarea
         ref={ref}
-        rows={3}
+        rows={2}
         value={value}
         placeholder={placeholder}
         onChange={(e) => update(e.target.value, e.target.selectionStart)}
