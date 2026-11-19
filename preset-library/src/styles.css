@@ -113,6 +113,8 @@ input, textarea { font: inherit; color: inherit; }
 .row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
 .spacer { flex: 1; }
 .error { color: var(--danger); font-size: 12px; margin: 6px 0 0; }
+.notice { color: var(--scene); font-size: 12px; line-height: 1.45; margin: 6px 0 0; }
+.panel:focus { outline: none; }
 .muted { color: var(--muted); }
 
 .tab-block { margin-bottom: 22px; }

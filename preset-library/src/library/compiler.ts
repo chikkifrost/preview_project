@@ -117,12 +117,15 @@ export interface CompileInput {
  *    (scene → frame → motion → light → colour), skipping anything already
  *    expanded inline so nothing is said twice.
  */
+/** Marks the warning for a preset left out of an image prompt. Expected, so a UI may show it quietly. */
+export const VIDEO_ONLY_NOTE = "only applies to video";
+
 export function compilePrompt(index: LibraryIndex, input: CompileInput): CompileResult {
   const output = input.output ?? "video";
   return compileCore(index, input, {
     output,
     include: (tab, preset) =>
-      supportsOutput(tab, preset, output) || `"${preset.label}" only applies to video; skipped for the image.`,
+      supportsOutput(tab, preset, output) || `"${preset.label}" ${VIDEO_ONLY_NOTE}; skipped for the image.`,
   });
 }
 
@@ -207,9 +210,13 @@ function compileCore(index: LibraryIndex, input: CompileInput, opts: CoreOptions
       warnings.push(`"${preset.label}" is not available for ${model}; skipped.`);
       return "";
     }
-    const text = phraseFor(index, tab, preset, intensity, output);
+    // A second move in the same prompt reads as an addition, not a new instruction.
+    const combined = tab.kind === "movement" && parts.some((p) => index.tabs.get(p.tabId)?.kind === "movement");
+    const phrase = phraseFor(index, tab, preset, intensity, output);
+    const text = combined ? phrase.replace(/^Camera movement: /, "At the same time, ") : phrase;
     parts.push({ tabId: tab.id, presetId: preset.id, label: preset.label, text, source });
-    if (tab.modelReference === "preview-frame")
+    // A user-made palette has no preview frame to send.
+    if (tab.modelReference === "preview-frame" && !preset.tags?.includes("custom"))
       references.push({ role: "style-reference", tabId: tab.id, presetId: preset.id, label: preset.label, image: preset.preview?.poster });
     return text;
   };

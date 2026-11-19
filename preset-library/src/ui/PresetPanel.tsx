@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   intensityBand,
   isBundleApplied,
@@ -83,10 +83,21 @@ export function PresetPanel({ section, index, selection, intensities, mode, acti
     return () => clearTimeout(timer);
   }, [focus, section, setGroupId]);
 
+  // Keyboard and screen-reader users land in the panel when it opens.
+  const panelRef = useRef<HTMLDivElement>(null);
+  useEffect(() => panelRef.current?.focus(), []);
+
+  // Sections other than this one that do have a match, for the empty state.
+  const elsewhere = useMemo(() => {
+    if (!results || results.length) return [];
+    const hits = new Set(searchPresets(index, query, Infinity).map((r) => r.tab.id));
+    return index.library.sections.filter((s) => s.id !== section.id && s.groups.some((g) => g.tabs.some((t) => hits.has(t.id)))).map((s) => s.label);
+  }, [results, index, query, section]);
+
   const tileProps = { selection, intensities, mode, actions, index };
 
   return (
-    <div className="panel" role="dialog" aria-label={`${section.label} presets`} style={{ ["--tile" as string]: `${tileSize}px` }}>
+    <div ref={panelRef} tabIndex={-1} className="panel" role="dialog" aria-label={`${section.label} presets`} style={{ ["--tile" as string]: `${tileSize}px` }}>
       <nav className="panel-nav">
         <div className="panel-title">
           <SectionIcon id={section.id} /> {section.label}
@@ -135,7 +146,9 @@ export function PresetPanel({ section, index, selection, intensities, mode, acti
             results.length ? (
               results.map(({ tab, presets }) => <TabBlock key={tab.id} tab={tab} presets={presets} forceGrid {...tileProps} />)
             ) : (
-              <p className="empty">No presets match “{query}”.</p>
+              <p className="empty">
+                No {section.label.toLowerCase()} presets match “{query}”.{elsewhere.length > 0 && ` There are matches under ${elsewhere.join(" and ")}.`}
+              </p>
             )
           ) : (
             <GroupBody group={group} {...tileProps} />
@@ -208,6 +221,7 @@ function PresetTile({ tab, preset, selected, selection: _s, intensities, mode, a
         className="tile-hit"
         onClick={() => actions.toggle(tab, preset.id)}
         aria-pressed={selected}
+        aria-label={preset.label}
         disabled={off && !selected}
         title={off ? `Video only: not used for images. ${phrase}` : phrase}
       >

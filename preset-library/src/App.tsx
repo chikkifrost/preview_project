@@ -17,6 +17,7 @@ import {
   supportsOutput,
   togglePreset,
   validatePalette,
+  VIDEO_ONLY_NOTE,
   type Bundle,
   type CompileResult,
   type Intensities,
@@ -168,6 +169,7 @@ export default function App() {
   const notes = [...new Set([...typed.matchAll(/(?:^|\s)(@[\w/.-]+)/g)].map((m) => m[1]))].map(
     (word) => `“${word}” is not a preset, so it will be sent to the model as plain text. Pick a suggestion or delete it.`,
   );
+  if (!prompt.trim() && selectionCount(selection) > 0) notes.push("No description yet. The prompt is only presets, so the model has no subject.");
 
   return (
     <div className="app">
@@ -398,15 +400,16 @@ function Inspector({
 }) {
   const [view, setView] = useState<"prompt" | "parts" | "json">("prompt");
   const [copied, setCopied] = useState<string | null>(null);
-  const [copyFailed, setCopyFailed] = useState(false);
+  /** The text whose copy failed; the message goes away as soon as that text changes. */
+  const [copyFailed, setCopyFailed] = useState<string | null>(null);
   const copy = (key: string, text: string) => {
     (navigator.clipboard?.writeText(text) ?? Promise.reject(new Error("Clipboard unavailable")))
       .then(() => {
-        setCopyFailed(false);
+        setCopyFailed(null);
         setCopied(key);
         setTimeout(() => setCopied(null), 1200);
       })
-      .catch(() => setCopyFailed(true));
+      .catch(() => setCopyFailed(text));
   };
   const json = JSON.stringify(
     {
@@ -419,7 +422,12 @@ function Inspector({
   const multi = steps.length > 1;
   const presetCount = new Set(steps.flatMap((s) => s.result.parts.map((p) => p.presetId))).size;
   const words = steps.reduce((n, s) => n + s.result.text.split(/\s+/).filter(Boolean).length, 0);
-  const warnings = [...new Set([...notes, ...steps.flatMap((s) => s.result.warnings)])];
+  const all = [...new Set([...notes, ...steps.flatMap((s) => s.result.warnings)])];
+  // Leaving moves out of an image is expected: one quiet line, not an alarm per preset.
+  const skipped = all.filter((w) => w.includes(VIDEO_ONLY_NOTE)).length;
+  const warnings = all.filter((w) => !w.includes(VIDEO_ONLY_NOTE));
+  const copyText = view === "json" ? json : steps.map((s) => (multi ? `${s.title}\n${s.result.text}` : s.result.text)).join("\n\n");
+  const copyBroken = copyFailed !== null && (copyFailed === copyText || steps.some((s) => s.result.text === copyFailed));
 
   return (
     <aside className="inspector">
@@ -483,13 +491,14 @@ function Inspector({
 
       {view === "json" && <pre className="json">{json}</pre>}
 
-      {warnings.map((w) => <p key={w} className="error">{w}</p>)}
-      {copyFailed && <p className="error" role="alert">Couldn't copy to the clipboard. Select the text above and copy it manually.</p>}
+      {skipped > 0 && <p className="muted small">{skipped} video-only preset{skipped === 1 ? " is" : "s are"} left out of the image prompt.</p>}
+      {warnings.map((w) => <p key={w} className="notice">{w}</p>)}
+      {copyBroken && <p className="error" role="alert">Couldn't copy to the clipboard. Select the text above and copy it manually.</p>}
 
       <button
         className="btn wide"
         onClick={() =>
-          copy("all", view === "json" ? json : steps.map((s) => (multi ? `${s.title}\n${s.result.text}` : s.result.text)).join("\n\n"))
+          copy("all", copyText)
         }
       >
         {copied === "all" ? "Copied" : view === "json" ? "Copy payload" : multi ? "Copy both prompts" : "Copy prompt"}

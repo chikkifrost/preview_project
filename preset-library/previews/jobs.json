@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-19T17:53:35.801Z",
+  "generatedAt": "2026-11-19T18:44:49.651Z",
   "clip": {
     "aspect_ratio": "16:9",
     "duration": 5,
@@ -2296,7 +2296,7 @@
         "resolution": "720p",
         "generate_audio": false
       },
-      "prompt": "A woman in her thirties with short dark hair, wearing a rust-orange wool coat over a cream shirt, stands centred in a vast pale-concrete atrium. Columns recede in rows behind her into deep space; a tall window on the left lets in daylight; a line of warm hanging bulbs runs along the right; a blue door sits at the far end; a green potted tree stands in the midground. The polished floor carries soft reflections. Fine dust hangs in the window light. She slowly turns her head toward the camera and her coat shifts slightly as she settles; dust drifts through the light. Shot on a 28mm lens: a slightly wide, street-photography perspective that keeps the subject in proportion while showing plenty of the surroundings. Grounded and present. Camera movement: the camera is held by an operator who breathes and shifts weight, so the frame floats with small organic sways and gentle corrections while staying on the subject, pushed further — quicker, wider and more assertive than usual. (Movement stays small and human — never violent shaking, never smooth like a gimbal.) Lit by soft daylight from a single side window, light falling off gradually across the face into gentle shadow on the far side. Colour grade: natural and neutral. True white balance, realistic saturation, a standard contrast curve and no colour cast in shadows or highlights.",
+      "prompt": "A woman in her thirties with short dark hair, wearing a rust-orange wool coat over a cream shirt, stands centred in a vast pale-concrete atrium. Columns recede in rows behind her into deep space; a tall window on the left lets in daylight; a line of warm hanging bulbs runs along the right; a blue door sits at the far end; a green potted tree stands in the midground. The polished floor carries soft reflections. Fine dust hangs in the window light. She slowly turns her head toward the camera and her coat shifts slightly as she settles; dust drifts through the light. Shot on a 28mm lens: a slightly wide, street-photography perspective that keeps the subject in proportion while showing plenty of the surroundings. Grounded and present. Camera movement: the camera is held by an operator who breathes and shifts weight, so the frame floats with small organic sways and gentle corrections while staying on the subject, pushed further — quicker, wider and more assertive than usual. (Movement stays small and human — never harsh shaking, never smooth like a gimbal.) Lit by soft daylight from a single side window, light falling off gradually across the face into gentle shadow on the far side. Colour grade: natural and neutral. True white balance, realistic saturation, a standard contrast curve and no colour cast in shadows or highlights.",
       "inputs": {
         "start_image": "base_hall_still"
       },

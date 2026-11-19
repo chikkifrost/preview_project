@@ -144,6 +144,18 @@ describe("compilePrompt", () => {
     expect(r.parts.map((p) => p.tabId)).toEqual(["envTime", "envWeather", "frameSize", "lightSetup"]);
   });
 
+  it("joins a second camera move to the first, and sends no reference for a custom palette", () => {
+    const r = compilePrompt(index, { prompt: "x", selection: { moveShot: ["shot_handheld"], movePath: ["path_push_in"] } });
+    expect(r.text.match(/Camera movement:/g)).toHaveLength(1);
+    expect(r.text).toContain("At the same time, the camera moves straight forward");
+    const lib = structuredClone(defaultLibrary);
+    const grade = lib.sections.flatMap((s) => s.groups).flatMap((g) => g.tabs).find((t) => t.id === "colorGrade");
+    if (!grade) throw new Error("colorGrade tab missing");
+    grade.presets.push(createPalettePreset("Mine", ["#102030"], "palette_1"));
+    const custom = compilePrompt(indexLibrary(lib), { prompt: "x", selection: { colorGrade: ["palette_1"] } });
+    expect(custom.references).toEqual([]);
+  });
+
   it("warns when presets in the prompt contradict each other", () => {
     const clash = compilePrompt(index, { prompt: "x", selection: { moveShot: ["shot_locked", "shot_orbit"], movePath: ["path_push_in", "path_pull_out"] } });
     expect(clash.warnings).toEqual([

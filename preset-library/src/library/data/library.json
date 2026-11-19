@@ -268,7 +268,7 @@
                 },
                 {
                   "id": "size_medium",
-                  "label": "Medium",
+                  "label": "Medium Shot",
                   "phrase": "Framed as a medium shot: the subject seen from the waist up, a natural conversational distance that balances expression and gesture."
                 },
                 {
@@ -630,7 +630,7 @@
                   "id": "shot_handheld",
                   "label": "Handheld",
                   "phrase": "the camera is held by an operator who breathes and shifts weight, so the frame floats with small organic sways and gentle corrections while staying on the subject",
-                  "constraint": "movement stays small and human — never violent shaking, never smooth like a gimbal"
+                  "constraint": "movement stays small and human — never harsh shaking, never smooth like a gimbal"
                 },
                 {
                   "id": "shot_steadicam",
@@ -975,7 +975,7 @@
                 },
                 {
                   "id": "pacing_natural",
-                  "label": "Natural",
+                  "label": "Natural Pace",
                   "phrase": "The pacing matches real life, neither stretched nor compressed."
                 },
                 {
@@ -1366,7 +1366,7 @@
                 },
                 {
                   "id": "grade_golden",
-                  "label": "Golden Hour",
+                  "label": "Golden Glow",
                   "swatches": [
                     "#ffe0a3",
                     "#ffb35c",
