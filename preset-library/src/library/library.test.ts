@@ -11,6 +11,7 @@ import {
   defaultLibrary,
   describeColor,
   intensityBand,
+  isBundleApplied,
   moveToken,
   normalizeSelection,
   parseTokens,
@@ -18,6 +19,7 @@ import {
   searchPresets,
   setPreset,
   stripTokens,
+  switchBundle,
   togglePreset,
   validateLibrary,
   validatePalette,
@@ -229,6 +231,18 @@ describe("custom presets", () => {
     expect(() => createLookBundle("x".repeat(41), sel)).toThrow("40 characters");
     expect(() => createLookBundle("mine ", sel, "look_2", ["Mine"])).toThrow("already in use");
     expect(validatePalette("Neon Night", ["#fff"], ["neon night"])).toContain("That name is already in use");
+  });
+
+  it("switches looks instead of blending them, and keeps other picks", () => {
+    const [indie, , , noir] = index.library.bundles;
+    const mine = { sceneStyle: ["style_epic"] };
+    const withIndie = switchBundle(index, mine, indie);
+    expect(isBundleApplied(withIndie, indie)).toBe(true);
+    const withNoir = switchBundle(index, withIndie, noir);
+    expect(isBundleApplied(withNoir, noir)).toBe(true);
+    expect(withNoir.lookCapture).toBeUndefined(); // Indie's 16mm film is gone
+    expect(withNoir.sceneStyle).toContain("style_epic");
+    expect(switchBundle(index, withNoir, noir).sceneStyle).toEqual(["style_epic"]); // same look again removes it
   });
 
   it("finds presets by label first", () => {

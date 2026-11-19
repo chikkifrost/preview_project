@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  applyBundle,
   clearTab,
   compileKeyframe,
   compilePrompt,
@@ -12,7 +11,9 @@ import {
   keyframeRole,
   normalizeSelection,
   searchPresets,
+  selectionCount,
   setPreset,
+  switchBundle,
   supportsOutput,
   togglePreset,
   validatePalette,
@@ -64,6 +65,10 @@ export default function App() {
   const [palettes, setPalettes] = useStoredState<Preset[]>("pl:palettes", [], isPresetList);
   const [looks, setLooks] = useStoredState<Bundle[]>("pl:looks", [], isBundleList);
   const [open, setOpen] = useState<Section["id"] | null>(null);
+  /** Tab the open panel should show; `n` makes a repeat click on the same chip count as a new request. */
+  const [focus, setFocus] = useState<{ tabId: string; n: number } | null>(null);
+  /** Snapshot taken before a bulk clear, so one click brings it back. */
+  const [undo, setUndo] = useState<{ selection: Selection; intensities: Intensities; label: string } | null>(null);
 
   // Close the open panel on Escape or a click on the empty stage. The inspector stays usable while it is open.
   useEffect(() => {
@@ -96,14 +101,39 @@ export default function App() {
     return [{ key: mode, title: mode === "image" ? "Image prompt" : "Video prompt", hint: "", result }];
   }, [index, mode, prompt, motionPrompt, selection, intensities]);
 
+  // A removed move forgets its strength, so picking it again starts at the default.
+  useEffect(() => {
+    const live = new Set(Object.values(selection).flat());
+    setIntensities((m) => (Object.keys(m).every((id) => live.has(id)) ? m : Object.fromEntries(Object.entries(m).filter(([id]) => live.has(id)))));
+  }, [selection, setIntensities]);
+
   const gradeNames = index.tabs.get("colorGrade")?.presets.map((p) => p.label) ?? [];
 
+  /** An ordinary pick. It also drops the undo offer, which only makes sense right after a clear. */
+  const change = (fn: (s: Selection) => Selection) => {
+    setUndo(null);
+    setSelection(fn);
+  };
+  /** A bulk clear of `tabIds` (all tabs when omitted), with a one-click undo. */
+  const wipe = (what: string, tabIds?: string[]) => {
+    const count = selectionCount(selection, tabIds);
+    if (!count) return;
+    setUndo({ selection: rawSelection, intensities, label: `Cleared ${count} ${what}preset${count === 1 ? "" : "s"}.` });
+    setSelection((s) => (tabIds ? tabIds.reduce(clearTab, s) : {}));
+  };
+  const restore = () => {
+    if (!undo) return;
+    setSelection(undo.selection);
+    setIntensities(undo.intensities);
+    setUndo(null);
+  };
+
   const actions: PanelActions = {
-    toggle: (tab, id) => setSelection((s) => togglePreset(normalizeSelection(index, s), tab, id)),
-    set: (tabId, id) => setSelection((s) => setPreset(s, tabId, id)),
+    toggle: (tab, id) => change((s) => togglePreset(normalizeSelection(index, s), tab, id)),
+    set: (tabId, id) => change((s) => setPreset(s, tabId, id)),
     setIntensity: (id, v) => setIntensities((m) => ({ ...m, [id]: v })),
-    resetTabs: (tabIds) => setSelection((s) => tabIds.reduce(clearTab, s)),
-    applyBundle: (b) => setSelection((s) => applyBundle(index, s, b, "merge")),
+    resetTabs: (tabIds, what) => wipe(what, tabIds),
+    applyBundle: (b) => change((s) => switchBundle(index, normalizeSelection(index, s), b)),
     saveLook: (name) => {
       try {
         // Built here, not inside the updater: a throw during React's deferred update would escape this catch.
@@ -120,19 +150,24 @@ export default function App() {
       if (!errors.length) {
         const preset = createPalettePreset(name, colors);
         setPalettes((p) => [...p, preset]);
-        setSelection((s) => setPreset(s, "colorGrade", preset.id));
+        change((s) => setPreset(s, "colorGrade", preset.id));
       }
       return errors;
     },
     deletePalette: (id) => {
       setPalettes((p) => p.filter((x) => x.id !== id));
-      setSelection((s) => (s.colorGrade?.includes(id) ? clearTab(s, "colorGrade") : s));
+      change((s) => (s.colorGrade?.includes(id) ? clearTab(s, "colorGrade") : s));
     },
   };
 
   const sectionCount = (s: Section) => s.groups.flatMap((g) => g.tabs).reduce((n, t) => n + (selection[t.id]?.length ?? 0), 0);
   const openSection = index.library.sections.find((s) => s.id === open);
   const payload = { mode, prompt, ...(mode === "keyframe" && motionPrompt.trim() ? { motionPrompt } : {}), selection, intensities };
+  // "@word" left in the text was never turned into a preset; it would reach the model as-is.
+  const typed = mode === "keyframe" ? `${prompt} ${motionPrompt}` : prompt;
+  const notes = [...new Set([...typed.matchAll(/(?:^|\s)(@[\w/.-]+)/g)].map((m) => m[1]))].map(
+    (word) => `“${word}” is not a preset, so it will be sent to the model as plain text. Pick a suggestion or delete it.`,
+  );
 
   return (
     <div className="app">
@@ -152,6 +187,7 @@ export default function App() {
               intensities={intensities}
               mode={mode}
               actions={actions}
+              focus={focus}
               onClose={() => setOpen(null)}
             />
           )}
@@ -170,7 +206,7 @@ export default function App() {
 
             <div className="preset-buttons">
               {index.library.sections.map((s) => (
-                <button key={s.id} className={`preset-btn ${open === s.id ? "on" : ""}`} onClick={() => setOpen(open === s.id ? null : s.id)}>
+                <button key={s.id} className={`preset-btn ${open === s.id ? "on" : ""}`} onClick={() => { setFocus(null); setOpen(open === s.id ? null : s.id); }}>
                   <SectionIcon id={s.id} />
                   <span>{s.label}</span>
                   {sectionCount(s) > 0 && <span className="badge">{sectionCount(s)}</span>}
@@ -183,10 +219,15 @@ export default function App() {
               selection={selection}
               intensities={intensities}
               mode={mode}
-              onRemove={(tabId, id) => setSelection((s) => togglePreset(s, index.tabs.get(tabId)!, id))}
-              onOpen={(sectionId) => setOpen(sectionId)}
-              onClearAll={() => setSelection({})}
+              onRemove={(tabId, id) => change((s) => { const tab = index.tabs.get(tabId); return tab ? togglePreset(s, tab, id) : s; })}
+              onOpen={(sectionId, tabId) => { setOpen(sectionId); setFocus((f) => ({ tabId, n: (f?.n ?? 0) + 1 })); }}
+              onClearAll={() => wipe("")}
             />
+            {undo && (
+              <p className="undo" role="status">
+                {undo.label} <button className="link" onClick={restore}>Undo</button>
+              </p>
+            )}
 
             <PromptInput
               value={prompt}
@@ -198,7 +239,7 @@ export default function App() {
                   ? "Describe the first frame: subject, setting, the moment. Type @ to add a preset"
                   : "Describe the shot. Type @ to add a preset, e.g. @85mm or @neon"
               }
-              onPick={(tabId, id) => setSelection((s) => (s[tabId]?.includes(id) ? s : togglePreset(s, index.tabs.get(tabId)!, id)))}
+              onPick={(tabId, id) => change((s) => { const tab = index.tabs.get(tabId); return !tab || s[tabId]?.includes(id) ? s : togglePreset(s, tab, id); })}
             />
             {mode === "keyframe" && (
               <label className="motion-field">
@@ -215,7 +256,7 @@ export default function App() {
         </div>
       </main>
 
-      <Inspector steps={steps} payload={payload} index={index} />
+      <Inspector steps={steps} payload={payload} index={index} notes={notes} />
     </div>
   );
 }
@@ -236,7 +277,7 @@ function Chips({
   intensities: Intensities;
   mode: Mode;
   onRemove: (tabId: string, id: string) => void;
-  onOpen: (section: Section["id"]) => void;
+  onOpen: (section: Section["id"], tabId: string) => void;
   onClearAll: () => void;
 }) {
   const sectionOf = (tabId: string) =>
@@ -255,7 +296,7 @@ function Chips({
         const phrase = mode === "image" ? (ref.preset.stillPhrase ?? ref.preset.phrase) : ref.preset.phrase;
         return (
           <span key={`${tabId}:${id}`} className={`chip chip-${sec} ${off ? "off" : ""}`}>
-            <button className="chip-main" onClick={() => onOpen(sec)} title={off ? "Video only: not used for the image" : phrase}>
+            <button className="chip-main" onClick={() => onOpen(sec, tabId)} title={off ? "Video only: not used for the image" : phrase}>
               {role && <span className="step" title={STEP_TITLE[role]}>{STEP_SHORT[role]}</span>}
               <em>{ref.tab.label}</em> {ref.preset.label}
               {band && band !== "Moderate" && !off && <small> · {band}</small>}
@@ -326,6 +367,7 @@ function PromptInput({
         }}
         onBlur={() => setTimeout(() => setMention(null), 120)}
       />
+      {mention?.query && results.length === 0 && <p className="mentions none">No preset matches “@{mention.query}”.</p>}
       {results.length > 0 && (
         <ul className="mentions" role="listbox">
           {results.map((r, i) => (
@@ -346,7 +388,10 @@ function Inspector({
   steps,
   payload,
   index,
+  notes,
 }: {
+  /** Problems with what was typed, shown with the compile warnings. */
+  notes: string[];
   steps: Step[];
   payload: { mode: Mode; prompt: string; motionPrompt?: string; selection: Selection; intensities: Intensities };
   index: ReturnType<typeof indexLibrary>;
@@ -374,7 +419,7 @@ function Inspector({
   const multi = steps.length > 1;
   const presetCount = new Set(steps.flatMap((s) => s.result.parts.map((p) => p.presetId))).size;
   const words = steps.reduce((n, s) => n + s.result.text.split(/\s+/).filter(Boolean).length, 0);
-  const warnings = [...new Set(steps.flatMap((s) => s.result.warnings))];
+  const warnings = [...new Set([...notes, ...steps.flatMap((s) => s.result.warnings)])];
 
   return (
     <aside className="inspector">

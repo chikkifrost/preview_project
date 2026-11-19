@@ -66,6 +66,9 @@ input, textarea { font: inherit; color: inherit; }
 .mentions li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 10px; border-radius: 7px; cursor: pointer; }
 .mentions li span { color: var(--muted); font-size: 12px; }
 .mentions li.on { background: var(--surface-3); }
+.mentions.none { padding: 8px 12px; color: var(--muted); font-size: 12.5px; }
+.undo { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+.undo .link { color: var(--text); text-decoration: underline; }
 
 /* ---------- panel */
 /* minmax(0, 1fr): an auto row grows to the content height, so the body would never scroll. */
@@ -161,6 +164,8 @@ input[type="range"] { accent-color: var(--accent); }
 .look-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .look-chips i { font-style: normal; font-size: 11px; background: var(--surface-3); padding: 2px 7px; border-radius: 999px; color: var(--muted); }
 .look.new { border-style: dashed; justify-content: center; }
+.look.active { border-color: var(--accent); }
+.tag.applied { margin-left: 8px; font-weight: 500; }
 .new-btn { color: var(--muted); display: flex; align-items: center; gap: 8px; }
 .new-btn span { font-size: 18px; }
 .look input, .palette-form input:not([type="color"]) { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; width: 100%; outline: none; }

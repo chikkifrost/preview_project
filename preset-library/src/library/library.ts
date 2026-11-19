@@ -166,6 +166,30 @@ export function applyBundle(
   return normalizeSelection(index, base);
 }
 
+/** True when every preset of the look is currently selected. */
+export function isBundleApplied(selection: Selection, bundle: Bundle): boolean {
+  const entries = Object.entries(bundle.selection);
+  return entries.length > 0 && entries.every(([tabId, ids]) => ids.every((id) => selection[tabId]?.includes(id)));
+}
+
+/** Take a look's presets back out, leaving every other pick as it was. */
+export function removeBundle(selection: Selection, bundle: Bundle): Selection {
+  return Object.entries(bundle.selection).reduce(
+    (s, [tabId, ids]) => withTab(s, tabId, (s[tabId] ?? []).filter((id) => !ids.includes(id))),
+    selection,
+  );
+}
+
+/**
+ * Switch to a look: looks already applied are taken out first, so two looks never blend.
+ * Choosing the applied look again removes it.
+ */
+export function switchBundle(index: LibraryIndex, selection: Selection, bundle: Bundle): Selection {
+  if (isBundleApplied(selection, bundle)) return removeBundle(selection, bundle);
+  const cleared = index.library.bundles.filter((b) => b.id !== bundle.id && isBundleApplied(selection, b)).reduce(removeBundle, selection);
+  return applyBundle(index, cleared, bundle, "merge");
+}
+
 export function selectionCount(selection: Selection, tabIds?: Iterable<string>): number {
   const ids = tabIds ? [...tabIds] : Object.keys(selection);
   return ids.reduce((n, id) => n + (selection[id]?.length ?? 0), 0);

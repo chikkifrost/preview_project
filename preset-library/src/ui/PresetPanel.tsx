@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   intensityBand,
+  isBundleApplied,
   LOOK_NAME_MAX,
   searchPresets,
   isVideoOnlyTab,
@@ -31,7 +32,8 @@ export interface PanelActions {
   toggle: (tab: Tab, presetId: string) => void;
   set: (tabId: string, presetId: string | null) => void;
   setIntensity: (presetId: string, value: number) => void;
-  resetTabs: (tabIds: string[]) => void;
+  /** `what` names the scope in the undo message, with a trailing space ("camera "). */
+  resetTabs: (tabIds: string[], what: string) => void;
   applyBundle: (bundle: Bundle) => void;
   saveLook: (name: string) => string | null;
   deleteLook: (id: string) => void;
@@ -47,10 +49,12 @@ interface Props {
   /** Output mode: dims video-only presets for images, labels keyframe steps. */
   mode: Mode;
   actions: PanelActions;
+  /** Tab to bring into view (set when the panel is opened from a chip). */
+  focus?: { tabId: string; n: number } | null;
   onClose: () => void;
 }
 
-export function PresetPanel({ section, index, selection, intensities, mode, actions, onClose }: Props) {
+export function PresetPanel({ section, index, selection, intensities, mode, actions, focus, onClose }: Props) {
   const [groupId, setGroupId] = useStoredState(`pl:group:${section.id}`, section.groups[0].id, isString);
   const [query, setQuery] = useState("");
   const [tileSize, setTileSize] = useStoredState("pl:tileSize", 190, isTileSize);
@@ -66,6 +70,18 @@ export function PresetPanel({ section, index, selection, intensities, mode, acti
       .map((tab) => ({ tab, presets: tab.presets.filter((p) => hits.has(p.id)) }))
       .filter((r) => r.presets.length);
   }, [query, section, index]);
+
+  // Opened from a chip: switch to that preset's group and scroll its tab into view.
+  useEffect(() => {
+    if (!focus) return;
+    const owner = section.groups.find((g) => g.tabs.some((t) => t.id === focus.tabId));
+    if (!owner) return;
+    setGroupId(owner.id);
+    setQuery("");
+    // Next tick: the group's tabs must be rendered before one can be scrolled to.
+    const timer = setTimeout(() => document.getElementById(tabAnchor(focus.tabId))?.scrollIntoView({ block: "start" }), 0);
+    return () => clearTimeout(timer);
+  }, [focus, section, setGroupId]);
 
   const tileProps = { selection, intensities, mode, actions, index };
 
@@ -100,7 +116,7 @@ export function PresetPanel({ section, index, selection, intensities, mode, acti
             <input type="range" aria-label="Tile size" min={TILE.min} max={TILE.max} value={tileSize} onChange={(e) => setTileSize(Number(e.target.value))} />
             <span className="sq lg" />
           </label>
-          <button className="link" onClick={() => actions.resetTabs(sectionTabIds)}>Reset all</button>
+          <button className="link" onClick={() => actions.resetTabs(sectionTabIds, `${section.label.toLowerCase()} `)}>Reset {section.label.toLowerCase()}</button>
           <button className="icon-btn" onClick={onClose} aria-label="Close panel">✕</button>
         </header>
 
@@ -160,7 +176,7 @@ function TabBlock({ tab, presets, forceGrid, ...p }: { tab: Tab; presets: Preset
         {stepTag}
         {off && <span className="tag off-tag">Video only · ignored for images</span>}
         {selected.length > 0 && (
-          <button className="link small" onClick={() => p.actions.resetTabs([tab.id])}>Clear</button>
+          <button className="link small" onClick={() => p.actions.resetTabs([tab.id], `${tab.label.toLowerCase()} `)}>Clear</button>
         )}
       </h3>
       <div className="grid">
@@ -208,7 +224,7 @@ function PresetTile({ tab, preset, selected, selection: _s, intensities, mode, a
       <div className="tile-label">
         <span>{preset.label}</span>
         {isCustom && (
-          <button className="link small danger" onClick={() => actions.deletePalette(preset.id)}>Delete</button>
+          <button className="link small danger" onClick={() => { if (window.confirm(`Delete the palette “${preset.label}”? This cannot be undone.`)) actions.deletePalette(preset.id); }}>Delete</button>
         )}
       </div>
       {tab.kind === "movement" && selected && !off && (
@@ -311,9 +327,9 @@ function LooksRow({ index, actions, selection }: TileProps) {
           )}
         </div>
         {bundles.map((b) => (
-          <div key={b.id} className="look">
-            <button className="look-hit" onClick={() => actions.applyBundle(b)}>
-              <strong>{b.label}</strong>
+          <div key={b.id} className={`look ${isBundleApplied(selection, b) ? "active" : ""}`}>
+            <button className="look-hit" aria-pressed={isBundleApplied(selection, b)} title={isBundleApplied(selection, b) ? "Applied. Click to remove it." : "Click to apply. Replaces the look in use."} onClick={() => actions.applyBundle(b)}>
+              <strong>{b.label}{isBundleApplied(selection, b) && <span className="tag applied">Applied</span>}</strong>
               {b.description && <span className="nav-desc">{b.description}</span>}
               <span className="look-chips">
                 {Object.values(b.selection).flat().map((id) => (
@@ -321,7 +337,7 @@ function LooksRow({ index, actions, selection }: TileProps) {
                 ))}
               </span>
             </button>
-            {b.custom && <button className="link small danger" onClick={() => actions.deleteLook(b.id)}>Delete</button>}
+            {b.custom && <button className="link small danger" onClick={() => { if (window.confirm(`Delete the look “${b.label}”? This cannot be undone.`)) actions.deleteLook(b.id); }}>Delete</button>}
           </div>
         ))}
         {!bundles.length && <p className="empty">No {filter} looks yet.</p>}
