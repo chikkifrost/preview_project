@@ -144,6 +144,22 @@ describe("compilePrompt", () => {
     expect(r.parts.map((p) => p.tabId)).toEqual(["envTime", "envWeather", "frameSize", "lightSetup"]);
   });
 
+  it("warns when presets in the prompt contradict each other", () => {
+    const clash = compilePrompt(index, { prompt: "x", selection: { moveShot: ["shot_locked", "shot_orbit"], movePath: ["path_push_in", "path_pull_out"] } });
+    expect(clash.warnings).toEqual([
+      '"Locked Off" and "Orbit" work against each other; the model will likely follow only one.',
+      '"Locked Off" and "Push In" work against each other; the model will likely follow only one.',
+      '"Locked Off" and "Pull Out" work against each other; the model will likely follow only one.',
+      '"Pull Out" and "Push In" work against each other; the model will likely follow only one.',
+      '"Orbit" and "Push In" work against each other; the model will likely follow only one.',
+      '"Orbit" and "Pull Out" work against each other; the model will likely follow only one.',
+    ]);
+    // Moves are dropped from an image prompt, so they cannot clash there.
+    const still = compilePrompt(index, { prompt: "x", selection: { moveShot: ["shot_locked", "shot_orbit"] }, output: "image" });
+    expect(still.warnings.some((w) => w.includes("work against"))).toBe(false);
+    expect(compilePrompt(index, { prompt: "x", selection: { moveShot: ["shot_handheld"], movePath: ["path_push_in"] } }).warnings).toEqual([]);
+  });
+
   it("adds intensity modifiers and constraints to camera moves", () => {
     const r = compilePrompt(index, {
       prompt: "a fox",

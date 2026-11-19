@@ -49,6 +49,88 @@
       "phrase": "taken to its limit — as fast and as large as the move can go while staying one continuous motion"
     }
   ],
+  "conflicts": [
+    [
+      "shot_locked",
+      "moveShot"
+    ],
+    [
+      "shot_locked",
+      "movePath"
+    ],
+    [
+      "path_push_in",
+      "path_pull_out"
+    ],
+    [
+      "path_truck_left",
+      "path_truck_right"
+    ],
+    [
+      "path_pan_left",
+      "path_pan_right"
+    ],
+    [
+      "path_tilt_up",
+      "path_tilt_down"
+    ],
+    [
+      "path_pedestal_up",
+      "path_pedestal_down"
+    ],
+    [
+      "path_zoom_in",
+      "path_zoom_out"
+    ],
+    [
+      "path_orbit_left",
+      "path_orbit_right"
+    ],
+    [
+      "shot_orbit",
+      "path_push_in"
+    ],
+    [
+      "shot_orbit",
+      "path_pull_out"
+    ],
+    [
+      "shot_slow_push",
+      "path_pull_out"
+    ],
+    [
+      "optics_fisheye",
+      "focal_85mm"
+    ],
+    [
+      "optics_fisheye",
+      "focal_135mm"
+    ],
+    [
+      "optics_fisheye",
+      "focal_macro"
+    ],
+    [
+      "focal_macro",
+      "size_extreme_wide"
+    ],
+    [
+      "focal_macro",
+      "size_wide"
+    ],
+    [
+      "tod_night",
+      "light_hard_sun"
+    ],
+    [
+      "tod_night",
+      "light_golden_back"
+    ],
+    [
+      "tod_midday",
+      "light_moonlight"
+    ]
+  ],
   "bundles": [
     {
       "id": "indie_16mm",
@@ -395,7 +477,7 @@
               "id": "lookCapture",
               "label": "Format",
               "kind": "preset",
-              "selection": "multi",
+              "selection": "single",
               "display": "grid",
               "presets": [
                 {

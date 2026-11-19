@@ -63,6 +63,8 @@ export function validateLibrary(library: Library): string[] {
       }
   for (const id of library.compileOrder) if (!tabIds.has(id)) errors.push(`compileOrder names unknown tab "${id}"`);
   for (const id of tabIds) if (!library.compileOrder.includes(id)) errors.push(`tab "${id}" missing from compileOrder`);
+  for (const pair of library.conflicts ?? [])
+    for (const id of pair) if (!tabIds.has(id) && !presetIds.has(id)) errors.push(`conflict names unknown preset or tab "${id}"`);
   const bands = library.intensityBands;
   if (!bands.length || bands[bands.length - 1].max !== 100) errors.push("intensity bands must end at 100");
   for (let i = 1; i < bands.length; i++)

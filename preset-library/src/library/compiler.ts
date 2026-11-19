@@ -250,6 +250,15 @@ function compileCore(index: LibraryIndex, input: CompileInput, opts: CoreOptions
     }
   }
 
+  // 3. presets that made it into this prompt but pull against each other
+  const matches = (side: string) => parts.filter((p) => p.presetId === side || p.tabId === side);
+  const clashes = new Set<string>();
+  for (const [a, b] of index.library.conflicts ?? [])
+    for (const x of matches(a))
+      for (const y of matches(b))
+        if (x.presetId !== y.presetId) clashes.add([x.label, y.label].sort().map((l) => `"${l}"`).join(" and "));
+  for (const pair of clashes) warnings.push(`${pair} work against each other; the model will likely follow only one.`);
+
   const text = tidy([opts.lead, body && ensureSentence(body), ...appended].filter(Boolean).join(" "));
   return { output, text, parts, references, warnings };
 }
