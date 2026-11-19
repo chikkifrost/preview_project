@@ -1,9 +1,9 @@
 # Preview Clip Plan
 
-We need one short looping clip per preset: **126 clips plus 1 shared base clip**. The job list is generated, not written by hand:
+We need one short looping clip per preset: **141 clips plus 1 shared base clip**. The job list is generated, not written by hand:
 
 ```bash
-npm run previews:jobs     # → previews/jobs.json (128 jobs)
+npm run previews:jobs     # → previews/jobs.json (143 jobs)
 ```
 
 ## 1. Principles

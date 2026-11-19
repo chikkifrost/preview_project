@@ -6,6 +6,8 @@
     "scenePacing",
     "scenePerformance",
     "sceneBlocking",
+    "frameSize",
+    "frameAngle",
     "lensFocal",
     "lensAperture",
     "lookOptics",
@@ -151,8 +153,108 @@
     {
       "id": "camera",
       "label": "Camera",
-      "description": "Lens, look and movement",
+      "description": "Framing, lens, look and movement",
       "groups": [
+        {
+          "id": "framing",
+          "label": "Framing",
+          "description": "How much of the subject the frame holds, and where the camera looks from.",
+          "tabs": [
+            {
+              "id": "frameSize",
+              "label": "Shot size",
+              "kind": "preset",
+              "selection": "single",
+              "display": "grid",
+              "presets": [
+                {
+                  "id": "size_extreme_wide",
+                  "label": "Extreme Wide",
+                  "phrase": "Framed as an extreme wide shot: the subject is a small figure inside a vast environment, the setting dominating the frame and establishing scale and place."
+                },
+                {
+                  "id": "size_wide",
+                  "label": "Wide",
+                  "phrase": "Framed as a wide shot: the subject's full figure visible from head to toe with generous space around them, placed clearly within their surroundings."
+                },
+                {
+                  "id": "size_medium_wide",
+                  "label": "Medium Wide",
+                  "phrase": "Framed as a medium wide shot: the subject seen from the knees up, close enough to read posture and gesture while the setting still shows around them."
+                },
+                {
+                  "id": "size_medium",
+                  "label": "Medium",
+                  "phrase": "Framed as a medium shot: the subject seen from the waist up, a natural conversational distance that balances expression and gesture."
+                },
+                {
+                  "id": "size_medium_close",
+                  "label": "Medium Close-Up",
+                  "phrase": "Framed as a medium close-up: the subject seen from the chest up, their face the clear focus with the shoulders and a little background around it."
+                },
+                {
+                  "id": "size_close",
+                  "label": "Close-Up",
+                  "phrase": "Framed as a close-up: the subject's face fills most of the frame, every small change of expression clearly readable."
+                },
+                {
+                  "id": "size_extreme_close",
+                  "label": "Extreme Close-Up",
+                  "phrase": "Framed as an extreme close-up: a single detail such as the eyes, the hands or one object fills the entire frame, magnified and intimate."
+                }
+              ]
+            },
+            {
+              "id": "frameAngle",
+              "label": "Camera angle",
+              "kind": "preset",
+              "selection": "single",
+              "display": "grid",
+              "presets": [
+                {
+                  "id": "angle_eye",
+                  "label": "Eye Level",
+                  "phrase": "The camera sits at the subject's eye level, looking straight across: a neutral, honest viewpoint that neither elevates nor diminishes them."
+                },
+                {
+                  "id": "angle_low",
+                  "label": "Low Angle",
+                  "phrase": "Seen from a low angle, the camera below the subject looking up: they loom larger and more imposing, framed against what lies above them."
+                },
+                {
+                  "id": "angle_high",
+                  "label": "High Angle",
+                  "phrase": "Seen from a high angle, the camera above the subject looking down: they appear smaller and more exposed within their surroundings."
+                },
+                {
+                  "id": "angle_overhead",
+                  "label": "Overhead",
+                  "phrase": "Seen from directly overhead, the camera looking straight down: a flat, map-like top-down view that turns the scene into graphic shapes and patterns."
+                },
+                {
+                  "id": "angle_ground",
+                  "label": "Ground Level",
+                  "phrase": "The camera rests at ground level, just above the floor and looking along it: the ground stretches toward the lens and the subject towers in the frame."
+                },
+                {
+                  "id": "angle_dutch",
+                  "label": "Dutch Tilt",
+                  "phrase": "The camera is rolled to one side so the horizon runs on a clear diagonal: a tilted, off-balance frame that feels uneasy and disoriented."
+                },
+                {
+                  "id": "angle_ots",
+                  "label": "Over the Shoulder",
+                  "phrase": "Framed over the shoulder of a second person in the near foreground, softly out of focus at the edge of the frame, looking toward the subject."
+                },
+                {
+                  "id": "angle_pov",
+                  "label": "Point of View",
+                  "phrase": "Seen from a character's own point of view: the camera is their eyes, showing exactly what they see, as if the viewer stands in their place."
+                }
+              ]
+            }
+          ]
+        },
         {
           "id": "lens",
           "label": "Lens & depth",

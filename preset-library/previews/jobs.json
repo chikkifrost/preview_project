@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-19T10:50:09.846Z",
+  "generatedAt": "2026-11-19T17:48:02.356Z",
   "clip": {
     "aspect_ratio": "16:9",
     "duration": 5,
@@ -8,7 +8,7 @@
   },
   "summary": {
     "base": 2,
-    "generate": 67,
+    "generate": 82,
     "edit": 30,
     "anchored": 29
   },
@@ -736,6 +736,336 @@
       "output": {
         "video": "previews/clips/sceneBlocking__block_two_person.mp4",
         "poster": "previews/posters/sceneBlocking__block_two_person.webp"
+      },
+      "status": "todo"
+    },
+    {
+      "id": "frameSize__size_extreme_wide",
+      "tabId": "frameSize",
+      "presetId": "size_extreme_wide",
+      "strategy": "generate",
+      "model": "seedance_2_5",
+      "params": {
+        "mode": "t2v",
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "prompt": "A woman in her thirties with short dark hair, wearing a rust-orange wool coat over a cream shirt, stands centred in a vast pale-concrete atrium. Columns recede in rows behind her into deep space; a tall window on the left lets in daylight; a line of warm hanging bulbs runs along the right; a blue door sits at the far end; a green potted tree stands in the midground. The polished floor carries soft reflections. Fine dust hangs in the window light. She slowly turns her head toward the camera and her coat shifts slightly as she settles; dust drifts through the light. Framed as an extreme wide shot: the subject is a small figure inside a vast environment, the setting dominating the frame and establishing scale and place. Shot on a 40mm lens: a near-natural perspective with a touch of extra room, faces undistorted, the setting readable but secondary. Unforced and familiar. Camera movement: the camera sits fixed on a tripod for the whole shot and does not move at all; only the subject and the environment carry motion. (No pan, tilt, zoom, drift or shake of any kind.) Lit by soft daylight from a single side window, light falling off gradually across the face into gentle shadow on the far side. Colour grade: natural and neutral. True white balance, realistic saturation, a standard contrast curve and no colour cast in shadows or highlights.",
+      "inputs": {},
+      "dependsOn": [],
+      "output": {
+        "video": "previews/clips/frameSize__size_extreme_wide.mp4",
+        "poster": "previews/posters/frameSize__size_extreme_wide.webp"
+      },
+      "status": "todo"
+    },
+    {
+      "id": "frameSize__size_wide",
+      "tabId": "frameSize",
+      "presetId": "size_wide",
+      "strategy": "generate",
+      "model": "seedance_2_5",
+      "params": {
+        "mode": "t2v",
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "prompt": "A woman in her thirties with short dark hair, wearing a rust-orange wool coat over a cream shirt, stands centred in a vast pale-concrete atrium. Columns recede in rows behind her into deep space; a tall window on the left lets in daylight; a line of warm hanging bulbs runs along the right; a blue door sits at the far end; a green potted tree stands in the midground. The polished floor carries soft reflections. Fine dust hangs in the window light. She slowly turns her head toward the camera and her coat shifts slightly as she settles; dust drifts through the light. Framed as a wide shot: the subject's full figure visible from head to toe with generous space around them, placed clearly within their surroundings. Shot on a 40mm lens: a near-natural perspective with a touch of extra room, faces undistorted, the setting readable but secondary. Unforced and familiar. Camera movement: the camera sits fixed on a tripod for the whole shot and does not move at all; only the subject and the environment carry motion. (No pan, tilt, zoom, drift or shake of any kind.) Lit by soft daylight from a single side window, light falling off gradually across the face into gentle shadow on the far side. Colour grade: natural and neutral. True white balance, realistic saturation, a standard contrast curve and no colour cast in shadows or highlights.",
+      "inputs": {},
+      "dependsOn": [],
+      "output": {
+        "video": "previews/clips/frameSize__size_wide.mp4",
+        "poster": "previews/posters/frameSize__size_wide.webp"
+      },
+      "status": "todo"
+    },
+    {
+      "id": "frameSize__size_medium_wide",
+      "tabId": "frameSize",
+      "presetId": "size_medium_wide",
+      "strategy": "generate",
+      "model": "seedance_2_5",
+      "params": {
+        "mode": "t2v",
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "prompt": "A woman in her thirties with short dark hair, wearing a rust-orange wool coat over a cream shirt, stands centred in a vast pale-concrete atrium. Columns recede in rows behind her into deep space; a tall window on the left lets in daylight; a line of warm hanging bulbs runs along the right; a blue door sits at the far end; a green potted tree stands in the midground. The polished floor carries soft reflections. Fine dust hangs in the window light. She slowly turns her head toward the camera and her coat shifts slightly as she settles; dust drifts through the light. Framed as a medium wide shot: the subject seen from the knees up, close enough to read posture and gesture while the setting still shows around them. Shot on a 40mm lens: a near-natural perspective with a touch of extra room, faces undistorted, the setting readable but secondary. Unforced and familiar. Camera movement: the camera sits fixed on a tripod for the whole shot and does not move at all; only the subject and the environment carry motion. (No pan, tilt, zoom, drift or shake of any kind.) Lit by soft daylight from a single side window, light falling off gradually across the face into gentle shadow on the far side. Colour grade: natural and neutral. True white balance, realistic saturation, a standard contrast curve and no colour cast in shadows or highlights.",
+      "inputs": {},
+      "dependsOn": [],
+      "output": {
+        "video": "previews/clips/frameSize__size_medium_wide.mp4",
+        "poster": "previews/posters/frameSize__size_medium_wide.webp"
+      },
+      "status": "todo"
+    },
+    {
+      "id": "frameSize__size_medium",
+      "tabId": "frameSize",
+      "presetId": "size_medium",
+      "strategy": "generate",
+      "model": "seedance_2_5",
+      "params": {
+        "mode": "t2v",
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "prompt": "A woman in her thirties with short dark hair, wearing a rust-orange wool coat over a cream shirt, stands centred in a vast pale-concrete atrium. Columns recede in rows behind her into deep space; a tall window on the left lets in daylight; a line of warm hanging bulbs runs along the right; a blue door sits at the far end; a green potted tree stands in the midground. The polished floor carries soft reflections. Fine dust hangs in the window light. She slowly turns her head toward the camera and her coat shifts slightly as she settles; dust drifts through the light. Framed as a medium shot: the subject seen from the waist up, a natural conversational distance that balances expression and gesture. Shot on a 40mm lens: a near-natural perspective with a touch of extra room, faces undistorted, the setting readable but secondary. Unforced and familiar. Camera movement: the camera sits fixed on a tripod for the whole shot and does not move at all; only the subject and the environment carry motion. (No pan, tilt, zoom, drift or shake of any kind.) Lit by soft daylight from a single side window, light falling off gradually across the face into gentle shadow on the far side. Colour grade: natural and neutral. True white balance, realistic saturation, a standard contrast curve and no colour cast in shadows or highlights.",
+      "inputs": {},
+      "dependsOn": [],
+      "output": {
+        "video": "previews/clips/frameSize__size_medium.mp4",
+        "poster": "previews/posters/frameSize__size_medium.webp"
+      },
+      "status": "todo"
+    },
+    {
+      "id": "frameSize__size_medium_close",
+      "tabId": "frameSize",
+      "presetId": "size_medium_close",
+      "strategy": "generate",
+      "model": "seedance_2_5",
+      "params": {
+        "mode": "t2v",
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "prompt": "A woman in her thirties with short dark hair, wearing a rust-orange wool coat over a cream shirt, stands centred in a vast pale-concrete atrium. Columns recede in rows behind her into deep space; a tall window on the left lets in daylight; a line of warm hanging bulbs runs along the right; a blue door sits at the far end; a green potted tree stands in the midground. The polished floor carries soft reflections. Fine dust hangs in the window light. She slowly turns her head toward the camera and her coat shifts slightly as she settles; dust drifts through the light. Framed as a medium close-up: the subject seen from the chest up, their face the clear focus with the shoulders and a little background around it. Shot on a 40mm lens: a near-natural perspective with a touch of extra room, faces undistorted, the setting readable but secondary. Unforced and familiar. Camera movement: the camera sits fixed on a tripod for the whole shot and does not move at all; only the subject and the environment carry motion. (No pan, tilt, zoom, drift or shake of any kind.) Lit by soft daylight from a single side window, light falling off gradually across the face into gentle shadow on the far side. Colour grade: natural and neutral. True white balance, realistic saturation, a standard contrast curve and no colour cast in shadows or highlights.",
+      "inputs": {},
+      "dependsOn": [],
+      "output": {
+        "video": "previews/clips/frameSize__size_medium_close.mp4",
+        "poster": "previews/posters/frameSize__size_medium_close.webp"
+      },
+      "status": "todo"
+    },
+    {
+      "id": "frameSize__size_close",
+      "tabId": "frameSize",
+      "presetId": "size_close",
+      "strategy": "generate",
+      "model": "seedance_2_5",
+      "params": {
+        "mode": "t2v",
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "prompt": "A woman in her thirties with short dark hair, wearing a rust-orange wool coat over a cream shirt, stands centred in a vast pale-concrete atrium. Columns recede in rows behind her into deep space; a tall window on the left lets in daylight; a line of warm hanging bulbs runs along the right; a blue door sits at the far end; a green potted tree stands in the midground. The polished floor carries soft reflections. Fine dust hangs in the window light. She slowly turns her head toward the camera and her coat shifts slightly as she settles; dust drifts through the light. Framed as a close-up: the subject's face fills most of the frame, every small change of expression clearly readable. Shot on a 40mm lens: a near-natural perspective with a touch of extra room, faces undistorted, the setting readable but secondary. Unforced and familiar. Camera movement: the camera sits fixed on a tripod for the whole shot and does not move at all; only the subject and the environment carry motion. (No pan, tilt, zoom, drift or shake of any kind.) Lit by soft daylight from a single side window, light falling off gradually across the face into gentle shadow on the far side. Colour grade: natural and neutral. True white balance, realistic saturation, a standard contrast curve and no colour cast in shadows or highlights.",
+      "inputs": {},
+      "dependsOn": [],
+      "output": {
+        "video": "previews/clips/frameSize__size_close.mp4",
+        "poster": "previews/posters/frameSize__size_close.webp"
+      },
+      "status": "todo"
+    },
+    {
+      "id": "frameSize__size_extreme_close",
+      "tabId": "frameSize",
+      "presetId": "size_extreme_close",
+      "strategy": "generate",
+      "model": "seedance_2_5",
+      "params": {
+        "mode": "t2v",
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "prompt": "A woman in her thirties with short dark hair, wearing a rust-orange wool coat over a cream shirt, stands centred in a vast pale-concrete atrium. Columns recede in rows behind her into deep space; a tall window on the left lets in daylight; a line of warm hanging bulbs runs along the right; a blue door sits at the far end; a green potted tree stands in the midground. The polished floor carries soft reflections. Fine dust hangs in the window light. She slowly turns her head toward the camera and her coat shifts slightly as she settles; dust drifts through the light. Framed as an extreme close-up: a single detail such as the eyes, the hands or one object fills the entire frame, magnified and intimate. Shot on a 40mm lens: a near-natural perspective with a touch of extra room, faces undistorted, the setting readable but secondary. Unforced and familiar. Camera movement: the camera sits fixed on a tripod for the whole shot and does not move at all; only the subject and the environment carry motion. (No pan, tilt, zoom, drift or shake of any kind.) Lit by soft daylight from a single side window, light falling off gradually across the face into gentle shadow on the far side. Colour grade: natural and neutral. True white balance, realistic saturation, a standard contrast curve and no colour cast in shadows or highlights.",
+      "inputs": {},
+      "dependsOn": [],
+      "output": {
+        "video": "previews/clips/frameSize__size_extreme_close.mp4",
+        "poster": "previews/posters/frameSize__size_extreme_close.webp"
+      },
+      "status": "todo"
+    },
+    {
+      "id": "frameAngle__angle_eye",
+      "tabId": "frameAngle",
+      "presetId": "angle_eye",
+      "strategy": "generate",
+      "model": "seedance_2_5",
+      "params": {
+        "mode": "t2v",
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "prompt": "A woman in her thirties with short dark hair, wearing a rust-orange wool coat over a cream shirt, stands centred in a vast pale-concrete atrium. Columns recede in rows behind her into deep space; a tall window on the left lets in daylight; a line of warm hanging bulbs runs along the right; a blue door sits at the far end; a green potted tree stands in the midground. The polished floor carries soft reflections. Fine dust hangs in the window light. She slowly turns her head toward the camera and her coat shifts slightly as she settles; dust drifts through the light. The camera sits at the subject's eye level, looking straight across: a neutral, honest viewpoint that neither elevates nor diminishes them. Shot on a 28mm lens: a slightly wide, street-photography perspective that keeps the subject in proportion while showing plenty of the surroundings. Grounded and present. Camera movement: the camera sits fixed on a tripod for the whole shot and does not move at all; only the subject and the environment carry motion. (No pan, tilt, zoom, drift or shake of any kind.) Lit by soft daylight from a single side window, light falling off gradually across the face into gentle shadow on the far side. Colour grade: natural and neutral. True white balance, realistic saturation, a standard contrast curve and no colour cast in shadows or highlights.",
+      "inputs": {},
+      "dependsOn": [],
+      "output": {
+        "video": "previews/clips/frameAngle__angle_eye.mp4",
+        "poster": "previews/posters/frameAngle__angle_eye.webp"
+      },
+      "status": "todo"
+    },
+    {
+      "id": "frameAngle__angle_low",
+      "tabId": "frameAngle",
+      "presetId": "angle_low",
+      "strategy": "generate",
+      "model": "seedance_2_5",
+      "params": {
+        "mode": "t2v",
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "prompt": "A woman in her thirties with short dark hair, wearing a rust-orange wool coat over a cream shirt, stands centred in a vast pale-concrete atrium. Columns recede in rows behind her into deep space; a tall window on the left lets in daylight; a line of warm hanging bulbs runs along the right; a blue door sits at the far end; a green potted tree stands in the midground. The polished floor carries soft reflections. Fine dust hangs in the window light. She slowly turns her head toward the camera and her coat shifts slightly as she settles; dust drifts through the light. Seen from a low angle, the camera below the subject looking up: they loom larger and more imposing, framed against what lies above them. Shot on a 28mm lens: a slightly wide, street-photography perspective that keeps the subject in proportion while showing plenty of the surroundings. Grounded and present. Camera movement: the camera sits fixed on a tripod for the whole shot and does not move at all; only the subject and the environment carry motion. (No pan, tilt, zoom, drift or shake of any kind.) Lit by soft daylight from a single side window, light falling off gradually across the face into gentle shadow on the far side. Colour grade: natural and neutral. True white balance, realistic saturation, a standard contrast curve and no colour cast in shadows or highlights.",
+      "inputs": {},
+      "dependsOn": [],
+      "output": {
+        "video": "previews/clips/frameAngle__angle_low.mp4",
+        "poster": "previews/posters/frameAngle__angle_low.webp"
+      },
+      "status": "todo"
+    },
+    {
+      "id": "frameAngle__angle_high",
+      "tabId": "frameAngle",
+      "presetId": "angle_high",
+      "strategy": "generate",
+      "model": "seedance_2_5",
+      "params": {
+        "mode": "t2v",
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "prompt": "A woman in her thirties with short dark hair, wearing a rust-orange wool coat over a cream shirt, stands centred in a vast pale-concrete atrium. Columns recede in rows behind her into deep space; a tall window on the left lets in daylight; a line of warm hanging bulbs runs along the right; a blue door sits at the far end; a green potted tree stands in the midground. The polished floor carries soft reflections. Fine dust hangs in the window light. She slowly turns her head toward the camera and her coat shifts slightly as she settles; dust drifts through the light. Seen from a high angle, the camera above the subject looking down: they appear smaller and more exposed within their surroundings. Shot on a 28mm lens: a slightly wide, street-photography perspective that keeps the subject in proportion while showing plenty of the surroundings. Grounded and present. Camera movement: the camera sits fixed on a tripod for the whole shot and does not move at all; only the subject and the environment carry motion. (No pan, tilt, zoom, drift or shake of any kind.) Lit by soft daylight from a single side window, light falling off gradually across the face into gentle shadow on the far side. Colour grade: natural and neutral. True white balance, realistic saturation, a standard contrast curve and no colour cast in shadows or highlights.",
+      "inputs": {},
+      "dependsOn": [],
+      "output": {
+        "video": "previews/clips/frameAngle__angle_high.mp4",
+        "poster": "previews/posters/frameAngle__angle_high.webp"
+      },
+      "status": "todo"
+    },
+    {
+      "id": "frameAngle__angle_overhead",
+      "tabId": "frameAngle",
+      "presetId": "angle_overhead",
+      "strategy": "generate",
+      "model": "seedance_2_5",
+      "params": {
+        "mode": "t2v",
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "prompt": "A woman in her thirties with short dark hair, wearing a rust-orange wool coat over a cream shirt, stands centred in a vast pale-concrete atrium. Columns recede in rows behind her into deep space; a tall window on the left lets in daylight; a line of warm hanging bulbs runs along the right; a blue door sits at the far end; a green potted tree stands in the midground. The polished floor carries soft reflections. Fine dust hangs in the window light. She slowly turns her head toward the camera and her coat shifts slightly as she settles; dust drifts through the light. Seen from directly overhead, the camera looking straight down: a flat, map-like top-down view that turns the scene into graphic shapes and patterns. Shot on a 28mm lens: a slightly wide, street-photography perspective that keeps the subject in proportion while showing plenty of the surroundings. Grounded and present. Camera movement: the camera sits fixed on a tripod for the whole shot and does not move at all; only the subject and the environment carry motion. (No pan, tilt, zoom, drift or shake of any kind.) Lit by soft daylight from a single side window, light falling off gradually across the face into gentle shadow on the far side. Colour grade: natural and neutral. True white balance, realistic saturation, a standard contrast curve and no colour cast in shadows or highlights.",
+      "inputs": {},
+      "dependsOn": [],
+      "output": {
+        "video": "previews/clips/frameAngle__angle_overhead.mp4",
+        "poster": "previews/posters/frameAngle__angle_overhead.webp"
+      },
+      "status": "todo"
+    },
+    {
+      "id": "frameAngle__angle_ground",
+      "tabId": "frameAngle",
+      "presetId": "angle_ground",
+      "strategy": "generate",
+      "model": "seedance_2_5",
+      "params": {
+        "mode": "t2v",
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "prompt": "A woman in her thirties with short dark hair, wearing a rust-orange wool coat over a cream shirt, stands centred in a vast pale-concrete atrium. Columns recede in rows behind her into deep space; a tall window on the left lets in daylight; a line of warm hanging bulbs runs along the right; a blue door sits at the far end; a green potted tree stands in the midground. The polished floor carries soft reflections. Fine dust hangs in the window light. She slowly turns her head toward the camera and her coat shifts slightly as she settles; dust drifts through the light. The camera rests at ground level, just above the floor and looking along it: the ground stretches toward the lens and the subject towers in the frame. Shot on a 28mm lens: a slightly wide, street-photography perspective that keeps the subject in proportion while showing plenty of the surroundings. Grounded and present. Camera movement: the camera sits fixed on a tripod for the whole shot and does not move at all; only the subject and the environment carry motion. (No pan, tilt, zoom, drift or shake of any kind.) Lit by soft daylight from a single side window, light falling off gradually across the face into gentle shadow on the far side. Colour grade: natural and neutral. True white balance, realistic saturation, a standard contrast curve and no colour cast in shadows or highlights.",
+      "inputs": {},
+      "dependsOn": [],
+      "output": {
+        "video": "previews/clips/frameAngle__angle_ground.mp4",
+        "poster": "previews/posters/frameAngle__angle_ground.webp"
+      },
+      "status": "todo"
+    },
+    {
+      "id": "frameAngle__angle_dutch",
+      "tabId": "frameAngle",
+      "presetId": "angle_dutch",
+      "strategy": "generate",
+      "model": "seedance_2_5",
+      "params": {
+        "mode": "t2v",
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "prompt": "A woman in her thirties with short dark hair, wearing a rust-orange wool coat over a cream shirt, stands centred in a vast pale-concrete atrium. Columns recede in rows behind her into deep space; a tall window on the left lets in daylight; a line of warm hanging bulbs runs along the right; a blue door sits at the far end; a green potted tree stands in the midground. The polished floor carries soft reflections. Fine dust hangs in the window light. She slowly turns her head toward the camera and her coat shifts slightly as she settles; dust drifts through the light. The camera is rolled to one side so the horizon runs on a clear diagonal: a tilted, off-balance frame that feels uneasy and disoriented. Shot on a 28mm lens: a slightly wide, street-photography perspective that keeps the subject in proportion while showing plenty of the surroundings. Grounded and present. Camera movement: the camera sits fixed on a tripod for the whole shot and does not move at all; only the subject and the environment carry motion. (No pan, tilt, zoom, drift or shake of any kind.) Lit by soft daylight from a single side window, light falling off gradually across the face into gentle shadow on the far side. Colour grade: natural and neutral. True white balance, realistic saturation, a standard contrast curve and no colour cast in shadows or highlights.",
+      "inputs": {},
+      "dependsOn": [],
+      "output": {
+        "video": "previews/clips/frameAngle__angle_dutch.mp4",
+        "poster": "previews/posters/frameAngle__angle_dutch.webp"
+      },
+      "status": "todo"
+    },
+    {
+      "id": "frameAngle__angle_ots",
+      "tabId": "frameAngle",
+      "presetId": "angle_ots",
+      "strategy": "generate",
+      "model": "seedance_2_5",
+      "params": {
+        "mode": "t2v",
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "prompt": "A woman in her thirties with short dark hair, wearing a rust-orange wool coat over a cream shirt, stands centred in a vast pale-concrete atrium. Columns recede in rows behind her into deep space; a tall window on the left lets in daylight; a line of warm hanging bulbs runs along the right; a blue door sits at the far end; a green potted tree stands in the midground. The polished floor carries soft reflections. Fine dust hangs in the window light. She slowly turns her head toward the camera and her coat shifts slightly as she settles; dust drifts through the light. Framed over the shoulder of a second person in the near foreground, softly out of focus at the edge of the frame, looking toward the subject. Shot on a 28mm lens: a slightly wide, street-photography perspective that keeps the subject in proportion while showing plenty of the surroundings. Grounded and present. Camera movement: the camera sits fixed on a tripod for the whole shot and does not move at all; only the subject and the environment carry motion. (No pan, tilt, zoom, drift or shake of any kind.) Lit by soft daylight from a single side window, light falling off gradually across the face into gentle shadow on the far side. Colour grade: natural and neutral. True white balance, realistic saturation, a standard contrast curve and no colour cast in shadows or highlights.",
+      "inputs": {},
+      "dependsOn": [],
+      "output": {
+        "video": "previews/clips/frameAngle__angle_ots.mp4",
+        "poster": "previews/posters/frameAngle__angle_ots.webp"
+      },
+      "status": "todo"
+    },
+    {
+      "id": "frameAngle__angle_pov",
+      "tabId": "frameAngle",
+      "presetId": "angle_pov",
+      "strategy": "generate",
+      "model": "seedance_2_5",
+      "params": {
+        "mode": "t2v",
+        "aspect_ratio": "16:9",
+        "duration": 5,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "prompt": "A woman in her thirties with short dark hair, wearing a rust-orange wool coat over a cream shirt, stands centred in a vast pale-concrete atrium. Columns recede in rows behind her into deep space; a tall window on the left lets in daylight; a line of warm hanging bulbs runs along the right; a blue door sits at the far end; a green potted tree stands in the midground. The polished floor carries soft reflections. Fine dust hangs in the window light. She slowly turns her head toward the camera and her coat shifts slightly as she settles; dust drifts through the light. Seen from a character's own point of view: the camera is their eyes, showing exactly what they see, as if the viewer stands in their place. Shot on a 28mm lens: a slightly wide, street-photography perspective that keeps the subject in proportion while showing plenty of the surroundings. Grounded and present. Camera movement: the camera sits fixed on a tripod for the whole shot and does not move at all; only the subject and the environment carry motion. (No pan, tilt, zoom, drift or shake of any kind.) Lit by soft daylight from a single side window, light falling off gradually across the face into gentle shadow on the far side. Colour grade: natural and neutral. True white balance, realistic saturation, a standard contrast curve and no colour cast in shadows or highlights.",
+      "inputs": {},
+      "dependsOn": [],
+      "output": {
+        "video": "previews/clips/frameAngle__angle_pov.mp4",
+        "poster": "previews/posters/frameAngle__angle_pov.webp"
       },
       "status": "todo"
     },

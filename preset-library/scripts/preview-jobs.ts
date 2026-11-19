@@ -58,6 +58,8 @@ const SCENE_BASE: Selection = { lensFocal: ["focal_40mm"], colorGrade: ["grade_n
 const LIGHT_BASE: Selection = { moveShot: ["shot_locked"], lensFocal: ["focal_50mm"], colorGrade: ["grade_natural"] };
 
 const PLAN: Record<string, TabPlan> = {
+  frameSize: { strategy: "generate", scene: "hall", baseline: { ...FRAME_BASE, lensFocal: ["focal_40mm"] } },
+  frameAngle: { strategy: "generate", scene: "hall", baseline: { ...FRAME_BASE, lensFocal: ["focal_28mm"] } },
   lensFocal: { strategy: "generate", scene: "hall", baseline: FRAME_BASE },
   lensAperture: { strategy: "generate", scene: "hall", baseline: { ...FRAME_BASE, lensFocal: ["focal_50mm"] } },
   lookOptics: { strategy: "generate", scene: "hall", baseline: { ...FRAME_BASE, lensFocal: ["focal_40mm"] } },
