@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import {
   intensityBand,
+  searchPresets,
   isVideoOnlyTab,
   keyframeRole,
   supportsOutput,
@@ -18,6 +19,7 @@ import {
 } from "../library";
 import { ApertureDiagram, FocalDiagram, TileMedia } from "./art";
 import { STEP_SHORT, STEP_TITLE, type Mode } from "./mode";
+import { useStoredState } from "./storage";
 
 export interface PanelActions {
   toggle: (tab: Tab, presetId: string) => void;
@@ -43,20 +45,21 @@ interface Props {
 }
 
 export function PresetPanel({ section, index, selection, intensities, mode, actions, onClose }: Props) {
-  const [groupId, setGroupId] = useState(section.groups[0].id);
+  const [groupId, setGroupId] = useStoredState(`pl:group:${section.id}`, section.groups[0].id);
   const [query, setQuery] = useState("");
-  const [tileSize, setTileSize] = useState(190);
+  const [tileSize, setTileSize] = useStoredState("pl:tileSize", 190);
   const group = section.groups.find((g) => g.id === groupId) ?? section.groups[0];
   const sectionTabIds = section.groups.flatMap((g) => g.tabs.map((t) => t.id));
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return null;
+    if (!query.trim()) return null;
+    // Same matcher as the @-mention search, so names, tabs, tags and phrase text all hit.
+    const hits = new Set(searchPresets(index, query, Infinity).map((r) => r.preset.id));
     return section.groups
       .flatMap((g) => g.tabs)
-      .map((tab) => ({ tab, presets: tab.presets.filter((p) => `${p.label} ${tab.label} ${p.tags?.join(" ") ?? ""}`.toLowerCase().includes(q)) }))
+      .map((tab) => ({ tab, presets: tab.presets.filter((p) => hits.has(p.id)) }))
       .filter((r) => r.presets.length);
-  }, [query, section]);
+  }, [query, section, index]);
 
   const tileProps = { selection, intensities, mode, actions, index };
 
@@ -86,13 +89,24 @@ export function PresetPanel({ section, index, selection, intensities, mode, acti
         <header className="panel-toolbar">
           <input className="search" placeholder={`Search ${section.label.toLowerCase()} presets`} value={query} onChange={(e) => setQuery(e.target.value)} />
           <label className="size-slider" title="Tile size">
+            <span className="muted small">Tile size</span>
             <span className="sq sm" />
-            <input type="range" min={130} max={280} value={tileSize} onChange={(e) => setTileSize(Number(e.target.value))} />
+            <input type="range" aria-label="Tile size" min={130} max={280} value={tileSize} onChange={(e) => setTileSize(Number(e.target.value))} />
             <span className="sq lg" />
           </label>
           <button className="link" onClick={() => actions.resetTabs(sectionTabIds)}>Reset all</button>
           <button className="icon-btn" onClick={onClose} aria-label="Close panel">✕</button>
         </header>
+
+        {!results && group.tabs.length > 1 && (
+          <nav className="jump" aria-label={`Jump to a section of ${group.label}`}>
+            {group.tabs.map((t) => (
+              <button key={t.id} onClick={() => document.getElementById(tabAnchor(t.id))?.scrollIntoView({ block: "start" })}>
+                {t.label}
+              </button>
+            ))}
+          </nav>
+        )}
 
         <div className="panel-scroll">
           {results ? (
@@ -109,6 +123,8 @@ export function PresetPanel({ section, index, selection, intensities, mode, acti
     </div>
   );
 }
+
+const tabAnchor = (tabId: string): string => `tab-${tabId}`;
 
 type TileProps = Pick<Props, "selection" | "intensities" | "mode" | "actions" | "index">;
 
@@ -131,7 +147,7 @@ function TabBlock({ tab, presets, forceGrid, ...p }: { tab: Tab; presets: Preset
   if (tab.display === "slider" && !forceGrid)
     return <SliderTab tab={tab} value={selected[0] ?? null} mode={p.mode} tag={stepTag} onChange={(id) => p.actions.set(tab.id, id)} />;
   return (
-    <section className={`tab-block ${off ? "tab-off" : ""}`}>
+    <section id={tabAnchor(tab.id)} className={`tab-block ${off ? "tab-off" : ""}`}>
       <h3 className="tab-heading">
         {tab.label}
         <span className="hint">{tab.selection === "single" ? "Pick one" : "Pick any"}</span>
@@ -216,7 +232,7 @@ function SliderTab({
   const pos = Math.max(0, stops.findIndex((s) => (s?.id ?? null) === value));
   const current = stops[pos];
   return (
-    <section className="slider-tab">
+    <section id={tabAnchor(tab.id)} className="slider-tab">
       <div className="slider-visual">
         {tab.id === "lensFocal" ? <FocalDiagram presetId={value} /> : <ApertureDiagram presetId={value} />}
         <p className="slider-phrase">{(mode === "image" ? current?.stillPhrase ?? current?.phrase : current?.phrase) ?? "Auto — the model chooses."}</p>

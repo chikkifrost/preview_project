@@ -25,17 +25,20 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 input, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-.app { display: grid; grid-template-columns: 1fr 360px; height: 100%; }
-@media (max-width: 1100px) { .app { grid-template-columns: 1fr; height: auto; } }
+.app { display: grid; grid-template-columns: 1fr 360px; grid-template-rows: minmax(0, 1fr); height: 100%; }
+@media (max-width: 1100px) { .app { grid-template-columns: 1fr; grid-template-rows: auto; height: auto; } }
 
 /* ---------- stage */
-.stage { display: flex; flex-direction: column; padding: 28px 32px; min-width: 0; height: 100%; }
-.hero { text-align: center; margin: 4vh auto 0; max-width: 560px; }
+/* The stage scrolls on its own, so a tall panel never pushes the inspector off screen. */
+.stage { display: flex; flex-direction: column; padding: 28px 32px; min-width: 0; height: 100%; overflow: auto; }
+.hero { text-align: center; margin: 4vh auto 0; max-width: 560px; flex-shrink: 0; }
+/* An open panel needs the room more than the title does. */
+.stage:has(.panel) .hero { display: none; }
 .hero h1 { font-size: 34px; letter-spacing: -.02em; margin: 0 0 8px; }
 .hero p { color: var(--muted); margin: 0; line-height: 1.5; }
-.composer-wrap { margin-top: auto; display: flex; flex-direction: column; gap: 10px; max-width: 1040px; width: 100%; align-self: center; }
+.composer-wrap { margin-top: auto; padding-top: 16px; flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 10px; max-width: 1040px; width: 100%; align-self: center; }
 
-.composer { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 14px 16px; }
+.composer { flex-shrink: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 14px 16px; }
 .preset-buttons { display: flex; gap: 6px; }
 .preset-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 12px; border-radius: 12px; color: var(--muted); font-size: 12px; position: relative; }
 .preset-btn:hover, .preset-btn.on { background: var(--surface-2); color: var(--text); }
@@ -64,10 +67,11 @@ input, textarea { font: inherit; color: inherit; }
 .mentions li.on { background: var(--surface-3); }
 
 /* ---------- panel */
-.panel { display: grid; grid-template-columns: 220px 1fr; height: min(62vh, 640px); background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 80px #000a; }
+/* minmax(0, 1fr): an auto row grows to the content height, so the body would never scroll. */
+.panel { display: grid; grid-template-columns: 220px 1fr; grid-template-rows: minmax(0, 1fr); height: min(74vh, 780px); flex: 0 1 auto; min-height: 260px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 80px #000a; }
 @media (max-width: 700px) {
   .stage { padding: 16px; }
-  .panel { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: 75vh; }
+  .panel { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); height: 75vh; }
   .panel-nav { display: flex; gap: 4px; overflow-x: auto; padding: 6px; }
   .panel-title, .nav-desc { display: none; }
   .nav-item { width: auto; white-space: nowrap; }
@@ -82,14 +86,22 @@ input, textarea { font: inherit; color: inherit; }
 .nav-label { display: flex; align-items: center; font-weight: 600; }
 .nav-desc { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; margin-top: 2px; }
 
-.panel-body { display: flex; flex-direction: column; min-width: 0; }
+.panel-body { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .panel-toolbar { display: flex; align-items: center; gap: 12px; padding: 12px 14px 10px 6px; }
 .search { flex: 1; min-width: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; outline: none; }
 .size-slider { display: flex; align-items: center; gap: 6px; }
 .size-slider input { width: 90px; }
 .sq { display: inline-block; border: 1.5px solid var(--muted); border-radius: 2px; }
 .sq.sm { width: 8px; height: 8px; } .sq.lg { width: 13px; height: 13px; }
-.panel-scroll { overflow: auto; padding: 4px 18px 22px 6px; flex: 1; }
+.panel-scroll { overflow: auto; overscroll-behavior: contain; padding: 0 12px 22px 6px; flex: 1; min-height: 0; }
+/* Always-visible scrollbars: macOS hides overlay scrollbars, which made long panels look complete. */
+.panel-scroll::-webkit-scrollbar, .panel-nav::-webkit-scrollbar, .inspector::-webkit-scrollbar, .stage::-webkit-scrollbar { width: 10px; height: 10px; }
+.panel-scroll::-webkit-scrollbar-thumb, .panel-nav::-webkit-scrollbar-thumb, .inspector::-webkit-scrollbar-thumb, .stage::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 5px; border: 2px solid var(--surface); }
+.panel-scroll::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+.palette-form .tab-heading { position: static; background: none; padding: 0; }
+.jump { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 14px 8px 6px; }
+.jump button { padding: 4px 10px; border-radius: 7px; color: var(--muted); font-size: 12px; font-weight: 500; background: var(--surface-2); }
+.jump button:hover { color: var(--text); background: var(--surface-3); }
 .empty { color: var(--muted); }
 
 .link { color: var(--muted); font-size: 12.5px; }
@@ -108,7 +120,7 @@ input, textarea { font: inherit; color: inherit; }
 .muted { color: var(--muted); }
 
 .tab-block { margin-bottom: 22px; }
-.tab-heading { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; margin: 6px 0 10px; }
+.tab-heading { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; margin: 0 0 6px; padding: 8px 0 6px; position: sticky; top: 0; z-index: 2; background: var(--surface); }
 .hint { color: var(--muted); font-weight: 400; font-size: 12px; }
 .filters { display: inline-flex; gap: 2px; margin-left: 4px; }
 .filters button { padding: 3px 9px; border-radius: 7px; color: var(--muted); font-weight: 500; font-size: 12px; }

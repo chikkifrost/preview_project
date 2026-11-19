@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   applyBundle,
   clearTab,
@@ -54,6 +54,22 @@ export default function App() {
   const [palettes, setPalettes] = useStoredState<Preset[]>("pl:palettes", []);
   const [looks, setLooks] = useStoredState<Bundle[]>("pl:looks", []);
   const [open, setOpen] = useState<Section["id"] | null>(null);
+
+  // Close the open panel on Escape or a click on the empty stage. The inspector stays usable while it is open.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(null); };
+    const onPointer = (e: PointerEvent) => {
+      const el = e.target instanceof Element ? e.target : null;
+      if (el && !el.closest(".composer-wrap, .inspector")) setOpen(null);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
 
   const index = useMemo(() => indexLibrary(withCustom(defaultLibrary, palettes, looks)), [palettes, looks]);
   const selection = useMemo(() => normalizeSelection(index, rawSelection), [index, rawSelection]);
@@ -292,7 +308,7 @@ function PromptInput({
           if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => (a + 1) % results.length); }
           else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => (a - 1 + results.length) % results.length); }
           else if (e.key === "Enter" || e.key === "Tab") { e.preventDefault(); pick(active); }
-          else if (e.key === "Escape") setMention(null);
+          else if (e.key === "Escape") { e.stopPropagation(); setMention(null); }
         }}
         onBlur={() => setTimeout(() => setMention(null), 120)}
       />
@@ -323,11 +339,15 @@ function Inspector({
 }) {
   const [view, setView] = useState<"prompt" | "parts" | "json">("prompt");
   const [copied, setCopied] = useState<string | null>(null);
+  const [copyFailed, setCopyFailed] = useState(false);
   const copy = (key: string, text: string) => {
-    navigator.clipboard?.writeText(text).then(() => {
-      setCopied(key);
-      setTimeout(() => setCopied(null), 1200);
-    });
+    (navigator.clipboard?.writeText(text) ?? Promise.reject(new Error("Clipboard unavailable")))
+      .then(() => {
+        setCopyFailed(false);
+        setCopied(key);
+        setTimeout(() => setCopied(null), 1200);
+      })
+      .catch(() => setCopyFailed(true));
   };
   const json = JSON.stringify(
     {
@@ -405,6 +425,7 @@ function Inspector({
       {view === "json" && <pre className="json">{json}</pre>}
 
       {warnings.map((w) => <p key={w} className="error">{w}</p>)}
+      {copyFailed && <p className="error" role="alert">Couldn't copy to the clipboard. Select the text above and copy it manually.</p>}
 
       <button
         className="btn wide"

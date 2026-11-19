@@ -231,6 +231,11 @@ describe("custom presets", () => {
     expect(searchPresets(index, "noir")[0].preset.id).toMatch(/noir/);
     expect(searchPresets(index, "")).toEqual([]);
   });
+
+  it("finds presets by words in their phrase, with no cap when asked", () => {
+    expect(searchPresets(index, "emulsion").map((r) => r.preset.id)).toContain("texture_halation");
+    expect(searchPresets(index, "a", Infinity).length).toBeGreaterThan(20);
+  });
 });
 
 
