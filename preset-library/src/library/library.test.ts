@@ -225,6 +225,10 @@ describe("custom presets", () => {
     sel.lensFocal.push("mutated");
     expect(look.selection).toEqual({ lensFocal: ["focal_50mm"] });
     expect(() => createLookBundle("Empty", {})).toThrow();
+    expect(() => createLookBundle("  ", sel)).toThrow("Look name is required");
+    expect(() => createLookBundle("x".repeat(41), sel)).toThrow("40 characters");
+    expect(() => createLookBundle("mine ", sel, "look_2", ["Mine"])).toThrow("already in use");
+    expect(validatePalette("Neon Night", ["#fff"], ["neon night"])).toContain("That name is already in use");
   });
 
   it("finds presets by label first", () => {

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import {
   intensityBand,
+  LOOK_NAME_MAX,
   searchPresets,
   isVideoOnlyTab,
   keyframeRole,
@@ -19,7 +20,12 @@ import {
 } from "../library";
 import { ApertureDiagram, FocalDiagram, TileMedia } from "./art";
 import { STEP_SHORT, STEP_TITLE, type Mode } from "./mode";
-import { useStoredState } from "./storage";
+import { isString, useStoredState } from "./storage";
+
+const TILE = { min: 130, max: 280 } as const;
+const isTileSize = (v: unknown): v is number => typeof v === "number" && v >= TILE.min && v <= TILE.max;
+/** Offered by "Add colour" in turn, so a new row never duplicates an existing one. */
+const SPARE_COLORS = ["#808080", "#F2E8C9", "#2E5E4E", "#7A3E65", "#D9A441", "#3B6FB5", "#B54B3B", "#5C5C5C", "#A8C0B0", "#2B2B2B", "#E0E0E0", "#6B4E2E"];
 
 export interface PanelActions {
   toggle: (tab: Tab, presetId: string) => void;
@@ -45,9 +51,9 @@ interface Props {
 }
 
 export function PresetPanel({ section, index, selection, intensities, mode, actions, onClose }: Props) {
-  const [groupId, setGroupId] = useStoredState(`pl:group:${section.id}`, section.groups[0].id);
+  const [groupId, setGroupId] = useStoredState(`pl:group:${section.id}`, section.groups[0].id, isString);
   const [query, setQuery] = useState("");
-  const [tileSize, setTileSize] = useStoredState("pl:tileSize", 190);
+  const [tileSize, setTileSize] = useStoredState("pl:tileSize", 190, isTileSize);
   const group = section.groups.find((g) => g.id === groupId) ?? section.groups[0];
   const sectionTabIds = section.groups.flatMap((g) => g.tabs.map((t) => t.id));
 
@@ -91,7 +97,7 @@ export function PresetPanel({ section, index, selection, intensities, mode, acti
           <label className="size-slider" title="Tile size">
             <span className="muted small">Tile size</span>
             <span className="sq sm" />
-            <input type="range" aria-label="Tile size" min={130} max={280} value={tileSize} onChange={(e) => setTileSize(Number(e.target.value))} />
+            <input type="range" aria-label="Tile size" min={TILE.min} max={TILE.max} value={tileSize} onChange={(e) => setTileSize(Number(e.target.value))} />
             <span className="sq lg" />
           </label>
           <button className="link" onClick={() => actions.resetTabs(sectionTabIds)}>Reset all</button>
@@ -291,9 +297,9 @@ function LooksRow({ index, actions, selection }: TileProps) {
         <div className="look new">
           {naming ? (
             <form onSubmit={(e) => { e.preventDefault(); save(); }}>
-              <input autoFocus placeholder="Look name" value={name} onChange={(e) => setName(e.target.value)} />
+              <input autoFocus placeholder="Look name" maxLength={LOOK_NAME_MAX} value={name} onChange={(e) => { setName(e.target.value); setError(null); }} />
               <div className="row">
-                <button type="submit" className="btn small">Save</button>
+                <button type="submit" className="btn small" disabled={!name.trim()}>Save</button>
                 <button type="button" className="link small" onClick={() => { setNaming(false); setError(null); }}>Cancel</button>
               </div>
               {error && <p className="error">{error}</p>}
@@ -330,6 +336,8 @@ function PaletteForm({ actions }: { actions: PanelActions }) {
   const [colors, setColors] = useState<string[]>(["#E8D5B7", "#C2683F", "#1F3A4D"]);
   const [errors, setErrors] = useState<string[]>([]);
   const live = validatePalette(name || "x", colors);
+  const used = colors.map(normalizeHex);
+  const spare = SPARE_COLORS.find((c) => !used.includes(c)) ?? SPARE_COLORS[0];
 
   const save = () => {
     const errs = actions.savePalette(name, colors);
@@ -356,7 +364,7 @@ function PaletteForm({ actions }: { actions: PanelActions }) {
       </div>
       <div className="swatch-preview">{colors.map((c, i) => <i key={i} style={{ background: normalizeHex(c) ?? "transparent" }} />)}</div>
       <div className="row">
-        <button className="btn ghost small" disabled={colors.length >= 12} onClick={() => setColors([...colors, "#808080"])}>Add colour</button>
+        <button className="btn ghost small" disabled={colors.length >= 12} onClick={() => setColors([...colors, spare])}>Add colour</button>
         <span className="spacer" />
         <button className="link small" onClick={() => setOpen(false)}>Cancel</button>
         <button className="btn small" onClick={save} disabled={!name.trim() || live.length > 0}>Save palette</button>

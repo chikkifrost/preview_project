@@ -161,7 +161,9 @@ input[type="range"] { accent-color: var(--accent); }
 
 .looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
 .look { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
-.look-hit { text-align: left; display: flex; flex-direction: column; gap: 4px; }
+.look { min-width: 0; }
+.look-hit { text-align: left; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.look-hit strong { overflow-wrap: anywhere; }
 .look-hit:hover strong { text-decoration: underline; }
 .look-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .look-chips i { font-style: normal; font-size: 11px; background: var(--surface-3); padding: 2px 7px; border-radius: 999px; color: var(--muted); }
@@ -225,3 +227,8 @@ input[type="range"] { accent-color: var(--accent); }
 .step-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .step-head h3 { font-size: 13px; margin: 0; }
 .step-head p { margin: 2px 0 0; }
+
+/* ---------- crash screen */
+.crash { max-width: 520px; margin: 18vh auto 0; padding: 0 24px; line-height: 1.5; }
+.crash h1 { font-size: 22px; margin: 0 0 8px; }
+.crash .row { margin: 16px 0 12px; }

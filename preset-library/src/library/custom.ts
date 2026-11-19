@@ -10,9 +10,13 @@ export function normalizeHex(value: string): string | null {
   return /^#[0-9a-fA-F]{6}$/.test(v) ? v.toUpperCase() : null;
 }
 
-export function validatePalette(name: string, colors: string[]): string[] {
+const sameName = (a: string, b: string): boolean => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+/** `existingNames`: labels already in use, so two tiles never carry the same name. */
+export function validatePalette(name: string, colors: string[], existingNames: string[] = []): string[] {
   const errors: string[] = [];
   if (!name.trim()) errors.push("Palette name is required");
+  if (existingNames.some((n) => sameName(n, name))) errors.push("That name is already in use");
   if (name.trim().length > PALETTE_LIMITS.maxName) errors.push(`Name must be ${PALETTE_LIMITS.maxName} characters or fewer`);
   if (colors.length < PALETTE_LIMITS.minColors) errors.push("Add at least one colour");
   if (colors.length > PALETTE_LIMITS.maxColors) errors.push(`Use at most ${PALETTE_LIMITS.maxColors} colours`);
@@ -23,8 +27,8 @@ export function validatePalette(name: string, colors: string[]): string[] {
 }
 
 /** Build a colour-grade preset from a user palette. Throws if invalid. */
-export function createPalettePreset(name: string, colors: string[], id = makeId("palette")): Preset {
-  const errors = validatePalette(name, colors);
+export function createPalettePreset(name: string, colors: string[], id = makeId("palette"), existingNames: string[] = []): Preset {
+  const errors = validatePalette(name, colors, existingNames);
   if (errors.length) throw new Error(errors.join("; "));
   const hexes = colors.map((c) => normalizeHex(c)!);
   const described = hexes.map((h) => `${h} (${describeColor(h)})`);
@@ -40,8 +44,20 @@ export function createPalettePreset(name: string, colors: string[], id = makeId(
   };
 }
 
-export function createLookBundle(name: string, selection: Selection, id = makeId("look")): Bundle {
-  if (!name.trim()) throw new Error("Look name is required");
+export const LOOK_NAME_MAX = 40;
+
+/** Returns the problem with a look name, or null when it is fine. */
+export function validateLookName(name: string, existingNames: string[] = []): string | null {
+  if (!name.trim()) return "Look name is required";
+  if (name.trim().length > LOOK_NAME_MAX) return `Name must be ${LOOK_NAME_MAX} characters or fewer`;
+  if (existingNames.some((n) => sameName(n, name))) return "That name is already in use";
+  return null;
+}
+
+/** Throws if the name or selection is invalid; call it outside a state updater so the throw can be caught. */
+export function createLookBundle(name: string, selection: Selection, id = makeId("look"), existingNames: string[] = []): Bundle {
+  const problem = validateLookName(name, existingNames);
+  if (problem) throw new Error(problem);
   if (!Object.keys(selection).length) throw new Error("Select at least one preset before saving a look");
   return { id, label: name.trim(), selection: structuredClone(selection), custom: true };
 }

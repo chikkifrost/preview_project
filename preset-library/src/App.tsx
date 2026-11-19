@@ -26,7 +26,7 @@ import {
 } from "./library";
 import { PresetPanel, SectionIcon, type PanelActions } from "./ui/PresetPanel";
 import { MODES, STEP_SHORT, STEP_TITLE, type Mode } from "./ui/mode";
-import { useStoredState } from "./ui/storage";
+import { isRecord, isString, useStoredState } from "./ui/storage";
 
 /** Merge user-made palettes and looks into the bundled library. */
 function withCustom(base: Library, palettes: Preset[], looks: Bundle[]): Library {
@@ -38,6 +38,16 @@ function withCustom(base: Library, palettes: Preset[], looks: Bundle[]): Library
   return lib;
 }
 
+// Guards for values read back from browser storage (see useStoredState).
+const isMode = (v: unknown): v is Mode => MODES.some((m) => m.id === v);
+const isSelection = (v: unknown): v is Selection =>
+  isRecord(v) && Object.values(v).every((ids) => Array.isArray(ids) && ids.every(isString));
+const isIntensities = (v: unknown): v is Intensities => isRecord(v) && Object.values(v).every((n) => typeof n === "number");
+const isPresetList = (v: unknown): v is Preset[] =>
+  Array.isArray(v) && v.every((p) => isRecord(p) && isString(p.id) && isString(p.label) && isString(p.phrase));
+const isBundleList = (v: unknown): v is Bundle[] =>
+  Array.isArray(v) && v.every((b) => isRecord(b) && isString(b.id) && isString(b.label) && isSelection(b.selection));
+
 interface Step {
   key: string;
   title: string;
@@ -46,13 +56,13 @@ interface Step {
 }
 
 export default function App() {
-  const [prompt, setPrompt] = useStoredState("pl:prompt", "A lone dancer on a rain-soaked rooftop at dusk");
-  const [motionPrompt, setMotionPrompt] = useStoredState("pl:motionPrompt", "");
-  const [mode, setMode] = useStoredState<Mode>("pl:mode", "video");
-  const [rawSelection, setSelection] = useStoredState<Selection>("pl:selection", {});
-  const [intensities, setIntensities] = useStoredState<Intensities>("pl:intensities", {});
-  const [palettes, setPalettes] = useStoredState<Preset[]>("pl:palettes", []);
-  const [looks, setLooks] = useStoredState<Bundle[]>("pl:looks", []);
+  const [prompt, setPrompt] = useStoredState("pl:prompt", "A lone dancer on a rain-soaked rooftop at dusk", isString);
+  const [motionPrompt, setMotionPrompt] = useStoredState("pl:motionPrompt", "", isString);
+  const [mode, setMode] = useStoredState<Mode>("pl:mode", "video", isMode);
+  const [rawSelection, setSelection] = useStoredState<Selection>("pl:selection", {}, isSelection);
+  const [intensities, setIntensities] = useStoredState<Intensities>("pl:intensities", {}, isIntensities);
+  const [palettes, setPalettes] = useStoredState<Preset[]>("pl:palettes", [], isPresetList);
+  const [looks, setLooks] = useStoredState<Bundle[]>("pl:looks", [], isBundleList);
   const [open, setOpen] = useState<Section["id"] | null>(null);
 
   // Close the open panel on Escape or a click on the empty stage. The inspector stays usable while it is open.
@@ -86,6 +96,8 @@ export default function App() {
     return [{ key: mode, title: mode === "image" ? "Image prompt" : "Video prompt", hint: "", result }];
   }, [index, mode, prompt, motionPrompt, selection, intensities]);
 
+  const gradeNames = index.tabs.get("colorGrade")?.presets.map((p) => p.label) ?? [];
+
   const actions: PanelActions = {
     toggle: (tab, id) => setSelection((s) => togglePreset(normalizeSelection(index, s), tab, id)),
     set: (tabId, id) => setSelection((s) => setPreset(s, tabId, id)),
@@ -94,15 +106,17 @@ export default function App() {
     applyBundle: (b) => setSelection((s) => applyBundle(index, s, b, "merge")),
     saveLook: (name) => {
       try {
-        setLooks((l) => [...l, createLookBundle(name, selection)]);
+        // Built here, not inside the updater: a throw during React's deferred update would escape this catch.
+        const look = createLookBundle(name, selection, undefined, index.library.bundles.map((b) => b.label));
+        setLooks((l) => [...l, look]);
         return null;
       } catch (e) {
-        return (e as Error).message;
+        return e instanceof Error ? e.message : "Could not save the look";
       }
     },
     deleteLook: (id) => setLooks((l) => l.filter((b) => b.id !== id)),
     savePalette: (name, colors) => {
-      const errors = validatePalette(name, colors);
+      const errors = validatePalette(name, colors, gradeNames);
       if (!errors.length) {
         const preset = createPalettePreset(name, colors);
         setPalettes((p) => [...p, preset]);
@@ -151,7 +165,7 @@ export default function App() {
                   </button>
                 ))}
               </div>
-              <span className="muted small">{MODES.find((m) => m.id === mode)!.hint}</span>
+              <span className="muted small">{MODES.find((m) => m.id === mode)?.hint}</span>
             </div>
 
             <div className="preset-buttons">
