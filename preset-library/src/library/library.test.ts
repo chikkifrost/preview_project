@@ -136,6 +136,12 @@ describe("compilePrompt", () => {
     expect(togglePreset({ frameSize: ["size_wide"] }, tab("frameSize"), "size_close").frameSize).toEqual(["size_close"]);
   });
 
+  it("emits time of day and weather with the scene, before framing and light", () => {
+    const selection = { lightSetup: ["light_practicals"], frameSize: ["size_wide"], envWeather: ["wx_fog"], envTime: ["tod_night"] };
+    const r = compilePrompt(index, { prompt: "a fox in snow", selection });
+    expect(r.parts.map((p) => p.tabId)).toEqual(["envTime", "envWeather", "frameSize", "lightSetup"]);
+  });
+
   it("adds intensity modifiers and constraints to camera moves", () => {
     const r = compilePrompt(index, {
       prompt: "a fox",

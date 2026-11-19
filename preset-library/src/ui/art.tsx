@@ -7,6 +7,7 @@ import type { Preset, Tab } from "../library";
 
 const TAB_HUES: Record<string, number> = {
   sceneStyle: 18, sceneStructure: 200, scenePacing: 160, scenePerformance: 330, sceneBlocking: 280,
+  envTime: 25, envWeather: 205,
   frameSize: 120, frameAngle: 100,
   lensFocal: 210, lensAperture: 45, lookOptics: 190, lookCapture: 30, lookTexture: 300,
   moveShot: 250, movePath: 230, moveTime: 140, lightSetup: 40, lightQuality: 55,
