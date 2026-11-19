@@ -1,0 +1,419 @@
+import { useMemo, useRef, useState } from "react";
+import {
+  applyBundle,
+  clearTab,
+  compileKeyframe,
+  compilePrompt,
+  createLookBundle,
+  createPalettePreset,
+  defaultLibrary,
+  indexLibrary,
+  intensityBand,
+  keyframeRole,
+  normalizeSelection,
+  searchPresets,
+  setPreset,
+  supportsOutput,
+  togglePreset,
+  validatePalette,
+  type Bundle,
+  type CompileResult,
+  type Intensities,
+  type Library,
+  type Preset,
+  type Section,
+  type Selection,
+} from "./library";
+import { PresetPanel, SectionIcon, type PanelActions } from "./ui/PresetPanel";
+import { MODES, STEP_SHORT, STEP_TITLE, type Mode } from "./ui/mode";
+import { useStoredState } from "./ui/storage";
+
+/** Merge user-made palettes and looks into the bundled library. */
+function withCustom(base: Library, palettes: Preset[], looks: Bundle[]): Library {
+  const lib = structuredClone(base);
+  for (const s of lib.sections)
+    for (const g of s.groups)
+      for (const t of g.tabs) if (t.id === "colorGrade") t.presets.push(...palettes);
+  lib.bundles.push(...looks);
+  return lib;
+}
+
+interface Step {
+  key: string;
+  title: string;
+  hint: string;
+  result: CompileResult;
+}
+
+export default function App() {
+  const [prompt, setPrompt] = useStoredState("pl:prompt", "A lone dancer on a rain-soaked rooftop at dusk");
+  const [motionPrompt, setMotionPrompt] = useStoredState("pl:motionPrompt", "");
+  const [mode, setMode] = useStoredState<Mode>("pl:mode", "video");
+  const [rawSelection, setSelection] = useStoredState<Selection>("pl:selection", {});
+  const [intensities, setIntensities] = useStoredState<Intensities>("pl:intensities", {});
+  const [palettes, setPalettes] = useStoredState<Preset[]>("pl:palettes", []);
+  const [looks, setLooks] = useStoredState<Bundle[]>("pl:looks", []);
+  const [open, setOpen] = useState<Section["id"] | null>(null);
+
+  const index = useMemo(() => indexLibrary(withCustom(defaultLibrary, palettes, looks)), [palettes, looks]);
+  const selection = useMemo(() => normalizeSelection(index, rawSelection), [index, rawSelection]);
+
+  const steps: Step[] = useMemo(() => {
+    if (mode === "keyframe") {
+      const kf = compileKeyframe(index, { prompt, motionPrompt, selection, intensities });
+      return [
+        { key: "still", title: "Step 1 · Keyframe still", hint: "Send to your image model.", result: kf.still },
+        { key: "motion", title: "Step 2 · Motion", hint: "Send to your video model with the step 1 image as the start frame.", result: kf.motion },
+      ];
+    }
+    const result = compilePrompt(index, { prompt, selection, intensities, output: mode });
+    return [{ key: mode, title: mode === "image" ? "Image prompt" : "Video prompt", hint: "", result }];
+  }, [index, mode, prompt, motionPrompt, selection, intensities]);
+
+  const actions: PanelActions = {
+    toggle: (tab, id) => setSelection((s) => togglePreset(normalizeSelection(index, s), tab, id)),
+    set: (tabId, id) => setSelection((s) => setPreset(s, tabId, id)),
+    setIntensity: (id, v) => setIntensities((m) => ({ ...m, [id]: v })),
+    resetTabs: (tabIds) => setSelection((s) => tabIds.reduce(clearTab, s)),
+    applyBundle: (b) => setSelection((s) => applyBundle(index, s, b, "merge")),
+    saveLook: (name) => {
+      try {
+        setLooks((l) => [...l, createLookBundle(name, selection)]);
+        return null;
+      } catch (e) {
+        return (e as Error).message;
+      }
+    },
+    deleteLook: (id) => setLooks((l) => l.filter((b) => b.id !== id)),
+    savePalette: (name, colors) => {
+      const errors = validatePalette(name, colors);
+      if (!errors.length) {
+        const preset = createPalettePreset(name, colors);
+        setPalettes((p) => [...p, preset]);
+        setSelection((s) => setPreset(s, "colorGrade", preset.id));
+      }
+      return errors;
+    },
+    deletePalette: (id) => {
+      setPalettes((p) => p.filter((x) => x.id !== id));
+      setSelection((s) => (s.colorGrade?.includes(id) ? clearTab(s, "colorGrade") : s));
+    },
+  };
+
+  const sectionCount = (s: Section) => s.groups.flatMap((g) => g.tabs).reduce((n, t) => n + (selection[t.id]?.length ?? 0), 0);
+  const openSection = index.library.sections.find((s) => s.id === open);
+  const payload = { mode, prompt, ...(mode === "keyframe" && motionPrompt.trim() ? { motionPrompt } : {}), selection, intensities };
+
+  return (
+    <div className="app">
+      <main className="stage">
+        <header className="hero">
+          <h1>Preset Library</h1>
+          <p>Camera, scene and colour presets that compile into a structured prompt for video, stills, or a keyframe that becomes a video. Prototype for Creative AI Studio.</p>
+        </header>
+
+        <div className="composer-wrap">
+          {openSection && (
+            <PresetPanel
+              key={openSection.id}
+              section={openSection}
+              index={index}
+              selection={selection}
+              intensities={intensities}
+              mode={mode}
+              actions={actions}
+              onClose={() => setOpen(null)}
+            />
+          )}
+
+          <div className="composer">
+            <div className="mode-row">
+              <div className="seg mode-seg" role="radiogroup" aria-label="Output">
+                {MODES.map((m) => (
+                  <button key={m.id} role="radio" aria-checked={mode === m.id} className={mode === m.id ? "on" : ""} title={m.hint} onClick={() => setMode(m.id)}>
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+              <span className="muted small">{MODES.find((m) => m.id === mode)!.hint}</span>
+            </div>
+
+            <div className="preset-buttons">
+              {index.library.sections.map((s) => (
+                <button key={s.id} className={`preset-btn ${open === s.id ? "on" : ""}`} onClick={() => setOpen(open === s.id ? null : s.id)}>
+                  <SectionIcon id={s.id} />
+                  <span>{s.label}</span>
+                  {sectionCount(s) > 0 && <span className="badge">{sectionCount(s)}</span>}
+                </button>
+              ))}
+            </div>
+
+            <Chips
+              index={index}
+              selection={selection}
+              intensities={intensities}
+              mode={mode}
+              onRemove={(tabId, id) => setSelection((s) => togglePreset(s, index.tabs.get(tabId)!, id))}
+              onOpen={(sectionId) => setOpen(sectionId)}
+              onClearAll={() => setSelection({})}
+            />
+
+            <PromptInput
+              value={prompt}
+              onChange={setPrompt}
+              index={index}
+              mode={mode}
+              placeholder={
+                mode === "keyframe"
+                  ? "Describe the first frame: subject, setting, the moment. Type @ to add a preset"
+                  : "Describe the shot. Type @ to add a preset, e.g. @85mm or @neon"
+              }
+              onPick={(tabId, id) => setSelection((s) => (s[tabId]?.includes(id) ? s : togglePreset(s, index.tabs.get(tabId)!, id)))}
+            />
+            {mode === "keyframe" && (
+              <label className="motion-field">
+                <span>Motion <em className="muted">optional</em></span>
+                <textarea
+                  rows={2}
+                  value={motionPrompt}
+                  placeholder="What happens once the clip starts, e.g. “she turns and walks toward the door”. Empty = reuse the description above."
+                  onChange={(e) => setMotionPrompt(e.target.value)}
+                />
+              </label>
+            )}
+          </div>
+        </div>
+      </main>
+
+      <Inspector steps={steps} payload={payload} index={index} />
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ chips
+
+function Chips({
+  index,
+  selection,
+  intensities,
+  mode,
+  onRemove,
+  onOpen,
+  onClearAll,
+}: {
+  index: ReturnType<typeof indexLibrary>;
+  selection: Selection;
+  intensities: Intensities;
+  mode: Mode;
+  onRemove: (tabId: string, id: string) => void;
+  onOpen: (section: Section["id"]) => void;
+  onClearAll: () => void;
+}) {
+  const sectionOf = (tabId: string) =>
+    index.library.sections.find((s) => s.groups.some((g) => g.tabs.some((t) => t.id === tabId)))!.id;
+  const chips = index.library.compileOrder.flatMap((tabId) => (selection[tabId] ?? []).map((id) => ({ tabId, id })));
+  if (!chips.length) return null;
+  return (
+    <div className="chips">
+      {chips.map(({ tabId, id }) => {
+        const ref = index.byPresetId.get(id);
+        if (!ref) return null;
+        const sec = sectionOf(tabId);
+        const band = ref.tab.kind === "movement" ? intensityBand(index.library.intensityBands, intensities[id] ?? 50).label : null;
+        const off = mode === "image" && !supportsOutput(ref.tab, ref.preset, "image");
+        const role = mode === "keyframe" ? keyframeRole(ref.tab, ref.preset) : null;
+        const phrase = mode === "image" ? (ref.preset.stillPhrase ?? ref.preset.phrase) : ref.preset.phrase;
+        return (
+          <span key={`${tabId}:${id}`} className={`chip chip-${sec} ${off ? "off" : ""}`}>
+            <button className="chip-main" onClick={() => onOpen(sec)} title={off ? "Video only: not used for the image" : phrase}>
+              {role && <span className="step" title={STEP_TITLE[role]}>{STEP_SHORT[role]}</span>}
+              <em>{ref.tab.label}</em> {ref.preset.label}
+              {band && band !== "Moderate" && !off && <small> · {band}</small>}
+              {off && <small> · video only</small>}
+            </button>
+            <button className="chip-x" onClick={() => onRemove(tabId, id)} aria-label={`Remove ${ref.preset.label}`}>✕</button>
+          </span>
+        );
+      })}
+      <button className="link small" onClick={onClearAll}>Clear all</button>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ prompt with @-mentions
+
+function PromptInput({
+  value,
+  onChange,
+  index,
+  mode,
+  placeholder,
+  onPick,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  index: ReturnType<typeof indexLibrary>;
+  mode: Mode;
+  placeholder: string;
+  onPick: (tabId: string, id: string) => void;
+}) {
+  const ref = useRef<HTMLTextAreaElement>(null);
+  const [mention, setMention] = useState<{ start: number; query: string } | null>(null);
+  const [active, setActive] = useState(0);
+  const results = mention?.query ? searchPresets(index, mention.query, 8, mode === "image" ? "image" : undefined) : [];
+
+  const update = (text: string, caret: number) => {
+    onChange(text);
+    const m = /@([\w/.-]*)$/.exec(text.slice(0, caret));
+    setMention(m ? { start: caret - m[0].length, query: m[1] } : null);
+    setActive(0);
+  };
+
+  const pick = (i: number) => {
+    const r = results[i];
+    if (!r || !mention || !ref.current) return;
+    const caret = ref.current.selectionStart;
+    const next = (value.slice(0, mention.start) + value.slice(caret)).replace(/ {2,}/g, " ");
+    onChange(next);
+    onPick(r.tab.id, r.preset.id);
+    setMention(null);
+  };
+
+  return (
+    <div className="prompt">
+      <textarea
+        ref={ref}
+        rows={3}
+        value={value}
+        placeholder={placeholder}
+        onChange={(e) => update(e.target.value, e.target.selectionStart)}
+        onKeyDown={(e) => {
+          if (!results.length) return;
+          if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => (a + 1) % results.length); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => (a - 1 + results.length) % results.length); }
+          else if (e.key === "Enter" || e.key === "Tab") { e.preventDefault(); pick(active); }
+          else if (e.key === "Escape") setMention(null);
+        }}
+        onBlur={() => setTimeout(() => setMention(null), 120)}
+      />
+      {results.length > 0 && (
+        <ul className="mentions" role="listbox">
+          {results.map((r, i) => (
+            <li key={r.preset.id} role="option" aria-selected={i === active} className={i === active ? "on" : ""} onMouseDown={(e) => { e.preventDefault(); pick(i); }}>
+              <strong>{r.preset.label}</strong>
+              <span>{r.tab.label}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ inspector
+
+function Inspector({
+  steps,
+  payload,
+  index,
+}: {
+  steps: Step[];
+  payload: { mode: Mode; prompt: string; motionPrompt?: string; selection: Selection; intensities: Intensities };
+  index: ReturnType<typeof indexLibrary>;
+}) {
+  const [view, setView] = useState<"prompt" | "parts" | "json">("prompt");
+  const [copied, setCopied] = useState<string | null>(null);
+  const copy = (key: string, text: string) => {
+    navigator.clipboard?.writeText(text).then(() => {
+      setCopied(key);
+      setTimeout(() => setCopied(null), 1200);
+    });
+  };
+  const json = JSON.stringify(
+    {
+      ...payload,
+      intensities: Object.fromEntries(Object.entries(payload.intensities).filter(([id]) => Object.values(payload.selection).flat().includes(id))),
+    },
+    null,
+    2,
+  );
+  const multi = steps.length > 1;
+  const presetCount = new Set(steps.flatMap((s) => s.result.parts.map((p) => p.presetId))).size;
+  const words = steps.reduce((n, s) => n + s.result.text.split(/\s+/).filter(Boolean).length, 0);
+  const warnings = [...new Set(steps.flatMap((s) => s.result.warnings))];
+
+  return (
+    <aside className="inspector">
+      <div className="inspector-head">
+        <h2>Compiled prompt{multi ? "s" : ""}</h2>
+        <span className="muted">{presetCount} presets · {words} words</span>
+      </div>
+      <div className="seg">
+        {(["prompt", "parts", "json"] as const).map((v) => (
+          <button key={v} className={view === v ? "on" : ""} onClick={() => setView(v)}>
+            {v === "prompt" ? "Prompt" : v === "parts" ? "Breakdown" : "Payload"}
+          </button>
+        ))}
+      </div>
+
+      {view !== "json" &&
+        steps.map(({ key, title, hint, result }) => (
+          <section key={key} className={`step-block ${multi ? "boxed" : ""}`}>
+            {multi && (
+              <header className="step-head">
+                <div>
+                  <h3>{title}</h3>
+                  <p className="muted small">{hint}</p>
+                </div>
+                <button className="btn small ghost" onClick={() => copy(key, result.text)}>{copied === key ? "Copied" : "Copy"}</button>
+              </header>
+            )}
+
+            {view === "prompt" && <p className="compiled">{result.text || <span className="muted">Write a prompt or pick presets.</span>}</p>}
+
+            {view === "parts" && (
+              <ol className="parts">
+                {result.parts.map((p) => (
+                  <li key={p.presetId}>
+                    <div className="part-head">
+                      <span className="tag">{index.tabs.get(p.tabId)?.label}</span>
+                      <strong>{p.label}</strong>
+                      {p.source === "inline" && <span className="tag">inline</span>}
+                    </div>
+                    <p>{p.text}</p>
+                  </li>
+                ))}
+                {!result.parts.length && <p className="muted">No presets in this step.</p>}
+              </ol>
+            )}
+
+            {result.references.length > 0 && (
+              <div className="refs">
+                <h3>Image references</h3>
+                {result.references.map((r) => (
+                  <p key={r.presetId ?? r.role} className="muted">
+                    {r.role === "start-frame"
+                      ? "Start frame: attach the image generated in step 1."
+                      : `${r.label}: send the preview frame with the prompt${r.image ? "" : " (no preview media yet)"}`}
+                  </p>
+                ))}
+              </div>
+            )}
+          </section>
+        ))}
+
+      {view === "json" && <pre className="json">{json}</pre>}
+
+      {warnings.map((w) => <p key={w} className="error">{w}</p>)}
+
+      <button
+        className="btn wide"
+        onClick={() =>
+          copy("all", view === "json" ? json : steps.map((s) => (multi ? `${s.title}\n${s.result.text}` : s.result.text)).join("\n\n"))
+        }
+      >
+        {copied === "all" ? "Copied" : view === "json" ? "Copy payload" : multi ? "Copy both prompts" : "Copy prompt"}
+      </button>
+    </aside>
+  );
+}

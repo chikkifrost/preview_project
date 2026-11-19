@@ -1,0 +1,16 @@
+# dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# generated preview media (large; hosted on a CDN, not in git)
+preset-library/previews/clips/
+preset-library/previews/posters/
+preset-library/previews/base/
+
+# local archives and OS/editor files
+*.zip
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

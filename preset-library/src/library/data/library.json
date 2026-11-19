@@ -1,0 +1,1169 @@
+{
+  "version": 1,
+  "compileOrder": [
+    "sceneStyle",
+    "sceneStructure",
+    "scenePacing",
+    "scenePerformance",
+    "sceneBlocking",
+    "lensFocal",
+    "lensAperture",
+    "lookOptics",
+    "lookCapture",
+    "lookTexture",
+    "moveShot",
+    "movePath",
+    "moveTime",
+    "lightSetup",
+    "lightQuality",
+    "colorGrade"
+  ],
+  "intensityBands": [
+    {
+      "max": 19,
+      "label": "Subtle",
+      "phrase": "kept to the faintest version of the move that is still visible on screen"
+    },
+    {
+      "max": 39,
+      "label": "Gentle",
+      "phrase": "held back — slower and smaller than usual, calm and controlled"
+    },
+    {
+      "max": 60,
+      "label": "Moderate",
+      "phrase": null
+    },
+    {
+      "max": 80,
+      "label": "Strong",
+      "phrase": "pushed further — quicker, wider and more assertive than usual"
+    },
+    {
+      "max": 100,
+      "label": "Extreme",
+      "phrase": "taken to its limit — as fast and as large as the move can go while staying one continuous motion"
+    }
+  ],
+  "bundles": [
+    {
+      "id": "indie_16mm",
+      "label": "Indie 16mm",
+      "description": "Handheld 16mm with grain and natural window light",
+      "selection": {
+        "lensFocal": [
+          "focal_28mm"
+        ],
+        "lookCapture": [
+          "capture_16mm"
+        ],
+        "lookTexture": [
+          "texture_grain"
+        ],
+        "moveShot": [
+          "shot_handheld"
+        ],
+        "lightSetup": [
+          "light_window"
+        ],
+        "colorGrade": [
+          "grade_warm_film"
+        ]
+      }
+    },
+    {
+      "id": "glossy_commercial",
+      "label": "Glossy Commercial",
+      "description": "Clean digital, softbox light, slow push on the product",
+      "selection": {
+        "sceneStyle": [
+          "style_product"
+        ],
+        "lensFocal": [
+          "focal_85mm"
+        ],
+        "lensAperture": [
+          "aperture_f4"
+        ],
+        "lookOptics": [
+          "optics_modern"
+        ],
+        "lookCapture": [
+          "capture_commercial"
+        ],
+        "moveShot": [
+          "shot_slow_push"
+        ],
+        "lightSetup": [
+          "light_softbox"
+        ],
+        "colorGrade": [
+          "grade_vivid"
+        ]
+      }
+    },
+    {
+      "id": "home_video_90s",
+      "label": "90s Home Video",
+      "description": "Tape camcorder, shaky hands, faded colour",
+      "selection": {
+        "lensFocal": [
+          "focal_28mm"
+        ],
+        "lookCapture": [
+          "capture_vhs"
+        ],
+        "moveShot": [
+          "shot_handheld"
+        ],
+        "colorGrade": [
+          "grade_faded"
+        ]
+      }
+    },
+    {
+      "id": "neo_noir",
+      "label": "Neo Noir",
+      "description": "Hard key, neon spill, anamorphic glass",
+      "selection": {
+        "sceneStyle": [
+          "style_noir"
+        ],
+        "lookOptics": [
+          "optics_anamorphic"
+        ],
+        "lookTexture": [
+          "texture_flare"
+        ],
+        "lightSetup": [
+          "light_neon"
+        ],
+        "lightQuality": [
+          "quality_hard"
+        ],
+        "colorGrade": [
+          "grade_neon"
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "camera",
+      "label": "Camera",
+      "description": "Lens, look and movement",
+      "groups": [
+        {
+          "id": "lens",
+          "label": "Lens & depth",
+          "description": "Field of view and how much of the frame is in focus.",
+          "tabs": [
+            {
+              "id": "lensFocal",
+              "label": "Focal length",
+              "kind": "preset",
+              "selection": "single",
+              "display": "slider",
+              "presets": [
+                {
+                  "id": "focal_10mm",
+                  "label": "10mm",
+                  "phrase": "Shot on a 10mm ultra-wide lens held very close to the subject: anything near the glass swells in size, the background shrinks into a vast distant space, and straight edges curve toward the frame borders. Dramatic, warped depth."
+                },
+                {
+                  "id": "focal_18mm",
+                  "label": "18mm",
+                  "phrase": "Shot on an 18mm wide lens: a broad field of view that keeps lines straight, a foreground that feels big and close, and a background that recedes quickly into deep space. Spacious and immersive."
+                },
+                {
+                  "id": "focal_28mm",
+                  "label": "28mm",
+                  "phrase": "Shot on a 28mm lens: a slightly wide, street-photography perspective that keeps the subject in proportion while showing plenty of the surroundings. Grounded and present."
+                },
+                {
+                  "id": "focal_40mm",
+                  "label": "40mm",
+                  "phrase": "Shot on a 40mm lens: a near-natural perspective with a touch of extra room, faces undistorted, the setting readable but secondary. Unforced and familiar."
+                },
+                {
+                  "id": "focal_50mm",
+                  "label": "50mm",
+                  "phrase": "Shot on a 50mm lens: a neutral perspective close to how the eye sees, with no stretching at the edges and no flattening of depth. Straightforward and true to life."
+                },
+                {
+                  "id": "focal_85mm",
+                  "label": "85mm",
+                  "phrase": "Shot on an 85mm portrait lens from a few metres back: features are gently flattened and flattering, the background is enlarged and pulled in close behind the subject, and the field of view is tight. Intimate and isolating."
+                },
+                {
+                  "id": "focal_135mm",
+                  "label": "135mm",
+                  "phrase": "Shot on a 135mm telephoto from far away: depth collapses so distant layers stack right behind the subject, the frame is narrow and selective, and the background reads as a soft wall. Compressed and voyeuristic."
+                },
+                {
+                  "id": "focal_macro",
+                  "label": "Macro",
+                  "phrase": "Shot on a 100mm macro lens at close-focus distance: tiny surface details fill the frame at life size, focus falls off within millimetres, and textures become landscapes. Microscopic and tactile."
+                }
+              ]
+            },
+            {
+              "id": "lensAperture",
+              "label": "Aperture",
+              "kind": "preset",
+              "selection": "single",
+              "display": "slider",
+              "presets": [
+                {
+                  "id": "aperture_f1_2",
+                  "label": "f/1.2",
+                  "phrase": "Lens wide open at f/1.2: a razor-thin plane of focus on the subject's nearest feature, everything else melting into large creamy out-of-focus shapes."
+                },
+                {
+                  "id": "aperture_f2",
+                  "label": "f/2",
+                  "phrase": "Lens at f/2: the subject sharp, the background softly blurred but still recognisable, a clear and pleasing separation between them."
+                },
+                {
+                  "id": "aperture_f4",
+                  "label": "f/4",
+                  "phrase": "Lens at f/4: the whole subject in focus with the background mildly softened, balanced between separation and context."
+                },
+                {
+                  "id": "aperture_f8",
+                  "label": "f/8",
+                  "phrase": "Lens at f/8: deep focus where the subject and most of the environment are sharp, detail readable well into the background."
+                },
+                {
+                  "id": "aperture_f16",
+                  "label": "f/16",
+                  "phrase": "Lens stopped down to f/16: everything from the nearest object to the horizon is crisply in focus, with no background blur at all."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "looks",
+          "label": "Looks",
+          "description": "The glass, the camera format and what it adds to the image.",
+          "tabs": [
+            {
+              "id": "lookOptics",
+              "label": "Optics",
+              "kind": "preset",
+              "selection": "single",
+              "display": "grid",
+              "presets": [
+                {
+                  "id": "optics_modern",
+                  "label": "Modern Prime",
+                  "phrase": "Shot through a modern, highly corrected prime: even sharpness edge to edge, neutral colour, smooth round bokeh and flare kept to a minimum. The lens adds no character of its own."
+                },
+                {
+                  "id": "optics_vintage",
+                  "label": "Vintage Prime",
+                  "phrase": "Shot through an uncoated vintage prime: gentle low contrast, soft glowing highlights, slightly swirling bokeh toward the edges and warm veiling flare when light hits the lens."
+                },
+                {
+                  "id": "optics_anamorphic",
+                  "label": "Anamorphic",
+                  "phrase": "Shot through an anamorphic lens in a wide 2.39:1 frame: vertically stretched oval bokeh, long horizontal streaks across bright light sources and a slight bowing of lines near the frame edges."
+                },
+                {
+                  "id": "optics_fisheye",
+                  "label": "Fisheye",
+                  "phrase": "Shot through a circular-distortion fisheye: an extremely wide view where every straight line bends into an arc around the centre and the edges of the world wrap inward."
+                },
+                {
+                  "id": "optics_tilt_shift",
+                  "label": "Tilt-Shift",
+                  "phrase": "Shot through a tilt-shift lens with the focus plane angled: a single narrow band of sharpness across the frame with strong blur above and below, making real scenes look like miniature models."
+                },
+                {
+                  "id": "optics_soft",
+                  "label": "Soft Focus",
+                  "phrase": "Shot through a soft-focus portrait lens: a sharp core image wrapped in a luminous haze, highlights blooming outward and skin rendered smooth and dreamy."
+                }
+              ]
+            },
+            {
+              "id": "lookCapture",
+              "label": "Format",
+              "kind": "preset",
+              "selection": "multi",
+              "display": "grid",
+              "presets": [
+                {
+                  "id": "capture_digital",
+                  "label": "Digital Cinema",
+                  "phrase": "Captured on a high-end digital cinema camera: clean noise-free shadows, wide dynamic range, smooth highlight roll-off and a crisp but not oversharpened image."
+                },
+                {
+                  "id": "capture_commercial",
+                  "label": "Commercial Polish",
+                  "phrase": "Captured with a glossy commercial finish: immaculate exposure, spotless surfaces, punchy but controlled contrast and every detail clean enough for a premium advert."
+                },
+                {
+                  "id": "capture_35mm",
+                  "label": "35mm Film",
+                  "phrase": "Captured on 35mm motion picture film: organic fine grain, rich colour separation, soft highlight shoulder and the subtle frame-to-frame life of a photochemical image.",
+                  "stillPhrase": "Captured on 35mm film: organic fine grain, rich colour separation and a soft, gentle highlight shoulder."
+                },
+                {
+                  "id": "capture_16mm",
+                  "label": "16mm Film",
+                  "phrase": "Captured on 16mm film: visible, lively grain, slightly softer resolution, gently lifted blacks and an intimate, independent-cinema texture."
+                },
+                {
+                  "id": "capture_super8",
+                  "label": "Super 8",
+                  "phrase": "Captured on Super 8 home-movie film: heavy dancing grain, soft focus, warm shifted colours, slight gate weave and occasional light leaks at the frame edges.",
+                  "stillPhrase": "Captured on Super 8 home-movie film: heavy grain, soft focus, warm shifted colours and a faint light leak at the frame edge."
+                },
+                {
+                  "id": "capture_vhs",
+                  "label": "VHS Tape",
+                  "phrase": "Captured on a consumer VHS camcorder: low resolution, smeared colour bleeding past edges, tape noise, faint horizontal tracking lines and blown-out highlights."
+                },
+                {
+                  "id": "capture_phone",
+                  "label": "Phone Camera",
+                  "phrase": "Captured on a modern smartphone: computational sharpness, everything in focus, bright HDR-flattened exposure and a casual, social-media immediacy."
+                },
+                {
+                  "id": "capture_large_format",
+                  "label": "Large Format",
+                  "phrase": "Captured on a large-format sensor: enormous resolution, a uniquely shallow yet gradual depth of field, smooth tonal transitions and an immersive, three-dimensional presence."
+                }
+              ]
+            },
+            {
+              "id": "lookTexture",
+              "label": "Texture",
+              "kind": "preset",
+              "selection": "multi",
+              "display": "grid",
+              "presets": [
+                {
+                  "id": "texture_halation",
+                  "label": "Halation",
+                  "phrase": "Bright edges and light sources carry a thin red-orange glow bleeding into the surrounding dark areas, like light scattering inside film emulsion."
+                },
+                {
+                  "id": "texture_grain",
+                  "label": "Film Grain",
+                  "phrase": "A fine, even layer of organic film grain sits across the whole image, most visible in the midtones and shadows, never clumping into noise."
+                },
+                {
+                  "id": "texture_bloom",
+                  "label": "Bloom",
+                  "phrase": "Highlights spill a soft, wide glow into their surroundings, giving bright areas a gentle luminous aura."
+                },
+                {
+                  "id": "texture_mist",
+                  "label": "Mist Filter",
+                  "phrase": "A light mist filter lowers contrast slightly, lifts the blacks and wraps highlights in a delicate haze, softening skin without blurring detail."
+                },
+                {
+                  "id": "texture_chromatic",
+                  "label": "Colour Fringing",
+                  "phrase": "High-contrast edges show thin red and cyan colour fringes, strongest toward the corners of the frame."
+                },
+                {
+                  "id": "texture_flare",
+                  "label": "Lens Flare",
+                  "phrase": "Strong light sources throw visible lens flares: soft ghosts and a gentle streak across the frame, present but not overwhelming the subject."
+                },
+                {
+                  "id": "texture_vignette",
+                  "label": "Vignette",
+                  "phrase": "The corners of the frame fall gradually darker, drawing the eye toward the centre of the image."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "movement",
+          "label": "Movement",
+          "description": "Where the camera goes, how strongly, and how time flows.",
+          "tabs": [
+            {
+              "id": "moveShot",
+              "label": "Moves",
+              "kind": "movement",
+              "selection": "multi",
+              "display": "grid",
+              "outputs": [
+                "video"
+              ],
+              "presets": [
+                {
+                  "id": "shot_locked",
+                  "label": "Locked Off",
+                  "phrase": "the camera sits fixed on a tripod for the whole shot and does not move at all; only the subject and the environment carry motion",
+                  "constraint": "no pan, tilt, zoom, drift or shake of any kind"
+                },
+                {
+                  "id": "shot_handheld",
+                  "label": "Handheld",
+                  "phrase": "the camera is held by an operator who breathes and shifts weight, so the frame floats with small organic sways and gentle corrections while staying on the subject",
+                  "constraint": "movement stays small and human — never violent shaking, never smooth like a gimbal"
+                },
+                {
+                  "id": "shot_steadicam",
+                  "label": "Steadicam Follow",
+                  "phrase": "the camera glides behind the subject on a stabiliser as they walk, keeping a steady distance and a smooth, floating motion through the space",
+                  "constraint": "silky and continuous — no handheld jitter, no cuts"
+                },
+                {
+                  "id": "shot_slow_push",
+                  "label": "Slow Push",
+                  "phrase": "the camera creeps steadily toward the subject across the whole shot, the framing tightening almost imperceptibly to build tension",
+                  "constraint": "a physical dolly move, not a zoom; no other direction of movement"
+                },
+                {
+                  "id": "shot_crane_rise",
+                  "label": "Crane Rise",
+                  "phrase": "the camera lifts upward on a crane from near the subject to a high vantage point, revealing the wider location below as it rises",
+                  "constraint": "a vertical lift with a gradual downward tilt to keep the subject in frame; no orbit"
+                },
+                {
+                  "id": "shot_orbit",
+                  "label": "Orbit",
+                  "phrase": "the camera travels in a smooth circle around the subject at a constant distance, keeping them centred while the background sweeps past behind them",
+                  "constraint": "the subject stays the same size and centred; the camera, not the subject, does the turning"
+                },
+                {
+                  "id": "shot_whip_pan",
+                  "label": "Whip Pan",
+                  "phrase": "the camera snaps sideways in a fast pan that smears the whole frame into motion blur, then lands crisply on a new point of interest",
+                  "constraint": "a single rapid rotation from a fixed position, not a tracking move"
+                },
+                {
+                  "id": "shot_fpv",
+                  "label": "FPV Drone",
+                  "phrase": "the camera flies like an agile FPV drone, diving low over the ground, threading through gaps and banking through turns at speed",
+                  "constraint": "one continuous flight path with rolling banks; no static moments"
+                },
+                {
+                  "id": "shot_shake",
+                  "label": "Impact Shake",
+                  "phrase": "the camera jolts with sharp, short shakes as if hit by a nearby impact or explosion, then settles back",
+                  "constraint": "brief bursts of shake, not constant handheld movement"
+                },
+                {
+                  "id": "shot_vertigo",
+                  "label": "Vertigo Zoom",
+                  "phrase": "the camera dollies backward while zooming in at the same rate, so the subject stays the same size while the background stretches and looms behind them",
+                  "constraint": "the subject's size must not change; only the background perspective warps"
+                },
+                {
+                  "id": "shot_rack_focus",
+                  "label": "Rack Focus",
+                  "phrase": "the camera holds still while focus shifts from a foreground element to the background subject, the sharp plane travelling deliberately between them",
+                  "constraint": "focus change only; the frame itself does not move"
+                },
+                {
+                  "id": "shot_frozen",
+                  "label": "Frozen Moment",
+                  "phrase": "time stops mid-action while the camera continues to travel around the frozen subject, every suspended particle and droplet crisp and still",
+                  "constraint": "the subject and scene must remain completely frozen; only the camera moves"
+                }
+              ]
+            },
+            {
+              "id": "movePath",
+              "label": "Path",
+              "kind": "movement",
+              "selection": "multi",
+              "display": "grid",
+              "outputs": [
+                "video"
+              ],
+              "presets": [
+                {
+                  "id": "path_push_in",
+                  "label": "Push In",
+                  "phrase": "the camera moves straight forward toward the subject",
+                  "constraint": "a dolly move, not a zoom; no turning"
+                },
+                {
+                  "id": "path_pull_out",
+                  "label": "Pull Out",
+                  "phrase": "the camera moves straight backward away from the subject, revealing more of the surroundings",
+                  "constraint": "a dolly move, not a zoom; no turning"
+                },
+                {
+                  "id": "path_truck_left",
+                  "label": "Truck Left",
+                  "phrase": "the camera slides sideways to the left, parallel to the subject",
+                  "constraint": "the camera faces the same way throughout; no pan"
+                },
+                {
+                  "id": "path_truck_right",
+                  "label": "Truck Right",
+                  "phrase": "the camera slides sideways to the right, parallel to the subject",
+                  "constraint": "the camera faces the same way throughout; no pan"
+                },
+                {
+                  "id": "path_pan_left",
+                  "label": "Pan Left",
+                  "phrase": "the camera rotates horizontally to the left from a fixed position",
+                  "constraint": "rotation only; the camera does not travel"
+                },
+                {
+                  "id": "path_pan_right",
+                  "label": "Pan Right",
+                  "phrase": "the camera rotates horizontally to the right from a fixed position",
+                  "constraint": "rotation only; the camera does not travel"
+                },
+                {
+                  "id": "path_tilt_up",
+                  "label": "Tilt Up",
+                  "phrase": "the camera rotates upward from a fixed position",
+                  "constraint": "rotation only; the camera does not rise"
+                },
+                {
+                  "id": "path_tilt_down",
+                  "label": "Tilt Down",
+                  "phrase": "the camera rotates downward from a fixed position",
+                  "constraint": "rotation only; the camera does not descend"
+                },
+                {
+                  "id": "path_pedestal_up",
+                  "label": "Rise",
+                  "phrase": "the camera rises straight up while facing the same direction",
+                  "constraint": "a vertical move with no tilt"
+                },
+                {
+                  "id": "path_pedestal_down",
+                  "label": "Descend",
+                  "phrase": "the camera lowers straight down while facing the same direction",
+                  "constraint": "a vertical move with no tilt"
+                },
+                {
+                  "id": "path_zoom_in",
+                  "label": "Zoom In",
+                  "phrase": "the lens zooms in, magnifying the subject while the camera stays in place",
+                  "constraint": "an optical zoom; perspective does not change and the camera does not travel"
+                },
+                {
+                  "id": "path_zoom_out",
+                  "label": "Zoom Out",
+                  "phrase": "the lens zooms out, widening the view while the camera stays in place",
+                  "constraint": "an optical zoom; perspective does not change and the camera does not travel"
+                },
+                {
+                  "id": "path_orbit_left",
+                  "label": "Orbit Left",
+                  "phrase": "the camera circles to the left around the subject",
+                  "constraint": "constant distance; subject stays centred"
+                },
+                {
+                  "id": "path_orbit_right",
+                  "label": "Orbit Right",
+                  "phrase": "the camera circles to the right around the subject",
+                  "constraint": "constant distance; subject stays centred"
+                }
+              ]
+            },
+            {
+              "id": "moveTime",
+              "label": "Time",
+              "kind": "preset",
+              "selection": "single",
+              "display": "grid",
+              "outputs": [
+                "video"
+              ],
+              "presets": [
+                {
+                  "id": "time_natural",
+                  "label": "Natural Blur",
+                  "phrase": "Motion is recorded at a standard cinematic shutter, with soft, natural blur on fast movement and smooth flow between frames."
+                },
+                {
+                  "id": "time_crisp",
+                  "label": "Crisp Shutter",
+                  "phrase": "Motion is recorded with a very fast shutter, so moving objects appear sharp and slightly staccato, like sports or war footage."
+                },
+                {
+                  "id": "time_slowmo",
+                  "label": "Slow Motion",
+                  "phrase": "The action plays in smooth slow motion, every movement stretched out and fluid, with no stutter or repeated frames."
+                },
+                {
+                  "id": "time_timelapse",
+                  "label": "Timelapse",
+                  "phrase": "Time is sped up dramatically from a fixed viewpoint: clouds race, shadows sweep and people blur into streams while the frame holds still."
+                },
+                {
+                  "id": "time_hyperlapse",
+                  "label": "Hyperlapse",
+                  "phrase": "Time is sped up while the camera travels a long distance in a stabilised path, the scene changing rapidly around a fixed point of focus."
+                },
+                {
+                  "id": "time_speed_ramp",
+                  "label": "Speed Ramp",
+                  "phrase": "The action runs at normal speed, sharply slows to slow motion at the key moment, then snaps back to full speed."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene",
+      "label": "Scene",
+      "description": "Story, performance and light",
+      "groups": [
+        {
+          "id": "style",
+          "label": "Style",
+          "description": "The genre and emotional register of the moment.",
+          "tabs": [
+            {
+              "id": "sceneStyle",
+              "label": "Style",
+              "kind": "preset",
+              "selection": "multi",
+              "display": "grid",
+              "keyframe": "both",
+              "presets": [
+                {
+                  "id": "style_intimate",
+                  "label": "Intimate Drama",
+                  "phrase": "The scene plays as quiet, close drama: small gestures, held looks and silences carry the emotion, with the camera staying near the characters."
+                },
+                {
+                  "id": "style_action",
+                  "label": "Action",
+                  "phrase": "The scene plays as kinetic action: sharp physical movement, urgency in every beat and a clear sense of momentum and danger.",
+                  "stillPhrase": "The scene plays as kinetic action: a body caught at the peak of a sharp physical movement, urgency and danger readable in a single frame."
+                },
+                {
+                  "id": "style_epic",
+                  "label": "Epic Scale",
+                  "phrase": "The scene plays at epic scale: a small figure against a vast landscape or structure, grand and awe-inspiring in its sense of size."
+                },
+                {
+                  "id": "style_thriller",
+                  "label": "Suspense",
+                  "phrase": "The scene plays as tense suspense: stillness, something unseen just out of frame, and a growing feeling that something is about to happen."
+                },
+                {
+                  "id": "style_noir",
+                  "label": "Noir",
+                  "phrase": "The scene plays as noir: moral ambiguity, cigarette-smoke atmosphere, faces half in shadow and a world-weary, fatalistic mood."
+                },
+                {
+                  "id": "style_documentary",
+                  "label": "Documentary",
+                  "phrase": "The scene plays as observational documentary: unstaged, real moments caught as they happen, with no sense of performance for the camera."
+                },
+                {
+                  "id": "style_product",
+                  "label": "Product Hero",
+                  "phrase": "The scene is a product hero shot: the object is the star, perfectly placed and lit, with every surface and detail presented at its best."
+                },
+                {
+                  "id": "style_dream",
+                  "label": "Dreamlike",
+                  "phrase": "The scene plays as a dream: slightly unreal logic, floating calm, soft edges and a gentle sense that the rules of the waking world have loosened."
+                },
+                {
+                  "id": "style_comedy",
+                  "label": "Comedy",
+                  "phrase": "The scene plays as comedy: clear staging of the joke, reactions given room to land and a light, playful rhythm.",
+                  "stillPhrase": "The scene plays as comedy: the joke staged clearly within the frame, a readable reaction and a light, playful mood."
+                },
+                {
+                  "id": "style_music_video",
+                  "label": "Music Video",
+                  "phrase": "The scene plays as a stylised music video: bold staging, rhythmic movement, striking visual ideas and attitude over realism.",
+                  "stillPhrase": "The scene plays as a stylised music video: bold staging, a striking visual idea and attitude over realism."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "structure",
+          "label": "Structure",
+          "description": "How the clip is built and how fast it moves.",
+          "tabs": [
+            {
+              "id": "sceneStructure",
+              "label": "Structure",
+              "kind": "preset",
+              "selection": "single",
+              "display": "grid",
+              "outputs": [
+                "video"
+              ],
+              "presets": [
+                {
+                  "id": "structure_single",
+                  "label": "Single Shot",
+                  "phrase": "Presented as one uninterrupted shot from a single camera setup, with no cuts."
+                },
+                {
+                  "id": "structure_oner",
+                  "label": "Continuous Take",
+                  "phrase": "Presented as one long continuous take in which the camera travels through the space and follows the action without cutting."
+                },
+                {
+                  "id": "structure_sequence",
+                  "label": "Multi-shot Sequence",
+                  "phrase": "Presented as a short edited sequence of several shots — wide, medium and close — cut together to tell the moment clearly."
+                },
+                {
+                  "id": "structure_montage",
+                  "label": "Montage",
+                  "phrase": "Presented as a rhythmic montage of brief, varied shots linked by theme and motion rather than continuous time."
+                },
+                {
+                  "id": "structure_loop",
+                  "label": "Seamless Loop",
+                  "phrase": "Presented as a seamless loop: the final frame flows back into the first so the clip can repeat without a visible jump."
+                }
+              ]
+            },
+            {
+              "id": "scenePacing",
+              "label": "Pacing",
+              "kind": "preset",
+              "selection": "single",
+              "display": "grid",
+              "outputs": [
+                "video"
+              ],
+              "presets": [
+                {
+                  "id": "pacing_contemplative",
+                  "label": "Contemplative",
+                  "phrase": "The pacing is slow and contemplative, giving each moment time to breathe."
+                },
+                {
+                  "id": "pacing_measured",
+                  "label": "Measured",
+                  "phrase": "The pacing is measured and deliberate, unhurried but purposeful."
+                },
+                {
+                  "id": "pacing_natural",
+                  "label": "Natural",
+                  "phrase": "The pacing matches real life, neither stretched nor compressed."
+                },
+                {
+                  "id": "pacing_brisk",
+                  "label": "Brisk",
+                  "phrase": "The pacing is brisk and lively, moving quickly from beat to beat."
+                },
+                {
+                  "id": "pacing_frenetic",
+                  "label": "Frenetic",
+                  "phrase": "The pacing is frenetic and breathless, action piling on action with no pause."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "performance",
+          "label": "Performance",
+          "description": "How the subject acts and moves through the frame.",
+          "tabs": [
+            {
+              "id": "scenePerformance",
+              "label": "Acting",
+              "kind": "preset",
+              "selection": "multi",
+              "display": "grid",
+              "keyframe": "both",
+              "presets": [
+                {
+                  "id": "perf_subtle",
+                  "label": "Subtle",
+                  "phrase": "The performance is minimal: emotion shown through tiny shifts in the eyes and breath rather than big expressions.",
+                  "stillPhrase": "The performance is minimal: emotion shown in a small, restrained expression around the eyes rather than a big one."
+                },
+                {
+                  "id": "perf_natural",
+                  "label": "Naturalistic",
+                  "phrase": "The performance is natural and believable, behaviour that looks unrehearsed and true to life."
+                },
+                {
+                  "id": "perf_heightened",
+                  "label": "Heightened",
+                  "phrase": "The performance is heightened and expressive, with big readable emotions and clear, emphatic gestures."
+                },
+                {
+                  "id": "perf_choreographed",
+                  "label": "Choreographed",
+                  "phrase": "The movement is precisely choreographed, every step and gesture timed like dance.",
+                  "stillPhrase": "The subject holds a precise, dance-like pose, caught mid-gesture with deliberate lines."
+                },
+                {
+                  "id": "perf_product",
+                  "label": "Product Handling",
+                  "phrase": "Hands interact with the product slowly and carefully, turning and presenting it so its features are clearly shown.",
+                  "stillPhrase": "Hands hold the product carefully, presenting it so its features are clearly shown."
+                }
+              ]
+            },
+            {
+              "id": "sceneBlocking",
+              "label": "Blocking",
+              "kind": "preset",
+              "selection": "multi",
+              "display": "grid",
+              "keyframe": "both",
+              "presets": [
+                {
+                  "id": "block_static",
+                  "label": "Holds Position",
+                  "phrase": "The subject stays in one place throughout the shot.",
+                  "stillPhrase": "The subject stands still in one place."
+                },
+                {
+                  "id": "block_toward",
+                  "label": "Walks Toward Camera",
+                  "phrase": "The subject walks steadily toward the camera, growing larger in frame.",
+                  "stillPhrase": "The subject walks toward the camera, caught mid-stride."
+                },
+                {
+                  "id": "block_away",
+                  "label": "Walks Away",
+                  "phrase": "The subject walks away from the camera, shrinking into the distance.",
+                  "stillPhrase": "The subject walks away from the camera into the distance, seen from behind mid-stride."
+                },
+                {
+                  "id": "block_cross",
+                  "label": "Crosses Frame",
+                  "phrase": "The subject crosses the frame from one side to the other.",
+                  "stillPhrase": "The subject is caught mid-stride, crossing the frame from one side to the other."
+                },
+                {
+                  "id": "block_enter_exit",
+                  "label": "Enters & Exits",
+                  "phrase": "The subject enters the frame, does one clear action and exits.",
+                  "outputs": [
+                    "video"
+                  ]
+                },
+                {
+                  "id": "block_two_person",
+                  "label": "Two-person Exchange",
+                  "phrase": "Two people face each other and trade lines or actions back and forth.",
+                  "stillPhrase": "Two people face each other mid-conversation, one speaking while the other listens."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lighting",
+          "label": "Lighting",
+          "description": "Where the light comes from and how hard the shadows fall.",
+          "tabs": [
+            {
+              "id": "lightSetup",
+              "label": "Setup",
+              "kind": "preset",
+              "selection": "single",
+              "display": "grid",
+              "presets": [
+                {
+                  "id": "light_window",
+                  "label": "Window Light",
+                  "phrase": "Lit by soft daylight from a single side window, light falling off gradually across the face into gentle shadow on the far side."
+                },
+                {
+                  "id": "light_golden_back",
+                  "label": "Golden Backlight",
+                  "phrase": "Lit by low golden-hour sun from behind, rimming hair and shoulders with warm light while the face is filled softly by bounce."
+                },
+                {
+                  "id": "light_overcast",
+                  "label": "Overcast",
+                  "phrase": "Lit by an overcast sky acting as a giant softbox: even, shadowless and slightly cool."
+                },
+                {
+                  "id": "light_hard_sun",
+                  "label": "Midday Sun",
+                  "phrase": "Lit by hard midday sun from high overhead, with crisp short shadows, bright highlights and strong contrast."
+                },
+                {
+                  "id": "light_practicals",
+                  "label": "Low-key Practicals",
+                  "phrase": "Lit mainly by visible practical lamps in the scene, leaving pools of warm light separated by deep darkness."
+                },
+                {
+                  "id": "light_noir",
+                  "label": "Hard Noir Key",
+                  "phrase": "Lit by a single hard key light at a steep angle, carving sharp-edged shadows and slatted patterns across faces and walls."
+                },
+                {
+                  "id": "light_moonlight",
+                  "label": "Moonlight",
+                  "phrase": "Lit by cool, dim moonlight from one direction, soft blue highlights and deep but readable shadows."
+                },
+                {
+                  "id": "light_neon",
+                  "label": "Neon",
+                  "phrase": "Lit by coloured neon and signage, magenta and cyan light mixing on skin with saturated reflections on wet surfaces."
+                },
+                {
+                  "id": "light_silhouette",
+                  "label": "Silhouette",
+                  "phrase": "The subject stands against a much brighter background so they read as a dark, clean silhouette with little or no detail in front."
+                },
+                {
+                  "id": "light_softbox",
+                  "label": "Studio Softbox",
+                  "phrase": "Lit in a studio by a large softbox key and a soft fill, clean controlled highlights and smooth, flattering shadows."
+                }
+              ]
+            },
+            {
+              "id": "lightQuality",
+              "label": "Quality",
+              "kind": "preset",
+              "selection": "single",
+              "display": "grid",
+              "presets": [
+                {
+                  "id": "quality_very_soft",
+                  "label": "Very Soft",
+                  "phrase": "Shadows are almost absent, light wrapping around every form."
+                },
+                {
+                  "id": "quality_soft",
+                  "label": "Soft",
+                  "phrase": "Shadows have wide, gradual edges."
+                },
+                {
+                  "id": "quality_medium",
+                  "label": "Medium",
+                  "phrase": "Shadows have defined but slightly softened edges."
+                },
+                {
+                  "id": "quality_hard",
+                  "label": "Hard",
+                  "phrase": "Shadows are sharp-edged and dark, with crisp transitions from light to shade."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color",
+      "label": "Color",
+      "description": "The grade applied after the shot",
+      "groups": [
+        {
+          "id": "palette",
+          "label": "Palette",
+          "description": "The colour grade applied after the camera is done.",
+          "tabs": [
+            {
+              "id": "colorGrade",
+              "label": "Grade",
+              "kind": "preset",
+              "selection": "single",
+              "display": "grid",
+              "modelReference": "preview-frame",
+              "presets": [
+                {
+                  "id": "grade_natural",
+                  "label": "Natural",
+                  "swatches": [
+                    "#f1e9df",
+                    "#c7a68a",
+                    "#6f7a80",
+                    "#2d3237",
+                    "#111315"
+                  ],
+                  "phrase": "Colour grade: natural and neutral. True white balance, realistic saturation, a standard contrast curve and no colour cast in shadows or highlights."
+                },
+                {
+                  "id": "grade_warm_film",
+                  "label": "Warm Film",
+                  "swatches": [
+                    "#f4d9a8",
+                    "#d38b4f",
+                    "#7b5a3c",
+                    "#3c4a43",
+                    "#1b1a17"
+                  ],
+                  "phrase": "Colour grade: warm film print. Gold-tinted highlights, slightly green-leaning shadows, gentle saturation and soft, lifted blacks."
+                },
+                {
+                  "id": "grade_teal_orange",
+                  "label": "Teal & Orange",
+                  "swatches": [
+                    "#f3b37a",
+                    "#d9773d",
+                    "#2f8a8f",
+                    "#164e5a",
+                    "#0b1f26"
+                  ],
+                  "phrase": "Colour grade: teal and orange. Skin and warm objects pushed to amber, shadows and backgrounds pushed to teal, creating strong complementary contrast."
+                },
+                {
+                  "id": "grade_bleach",
+                  "label": "Bleach Bypass",
+                  "swatches": [
+                    "#e7e5df",
+                    "#a9a59b",
+                    "#6b6a64",
+                    "#3a3a37",
+                    "#121211"
+                  ],
+                  "phrase": "Colour grade: bleach bypass. Heavily reduced saturation, high contrast, silvery highlights and dense, metallic-looking shadows."
+                },
+                {
+                  "id": "grade_neon",
+                  "label": "Neon Night",
+                  "swatches": [
+                    "#ff3fa4",
+                    "#9b4dff",
+                    "#29d3ff",
+                    "#1d1a3a",
+                    "#07060f"
+                  ],
+                  "phrase": "Colour grade: neon night. Deep blue-black shadows with vivid magenta, violet and cyan highlights, saturated and electric."
+                },
+                {
+                  "id": "grade_steel",
+                  "label": "Cool Steel",
+                  "swatches": [
+                    "#d7e1e8",
+                    "#8fa3b3",
+                    "#4f6576",
+                    "#25323d",
+                    "#0d1318"
+                  ],
+                  "phrase": "Colour grade: cool steel. Blue-grey cast across the image, reduced warmth in skin, crisp contrast and a cold, clinical mood."
+                },
+                {
+                  "id": "grade_pastel",
+                  "label": "Pastel",
+                  "swatches": [
+                    "#ffd6e0",
+                    "#ffe9b8",
+                    "#c9f0e1",
+                    "#c7d3ff",
+                    "#8b8fa8"
+                  ],
+                  "phrase": "Colour grade: soft pastel. Light, airy exposure, gentle low contrast and colours softened toward pink, mint, butter and powder blue."
+                },
+                {
+                  "id": "grade_golden",
+                  "label": "Golden Hour",
+                  "swatches": [
+                    "#ffe0a3",
+                    "#ffb35c",
+                    "#e0703a",
+                    "#7a3b2a",
+                    "#2a1712"
+                  ],
+                  "phrase": "Colour grade: golden hour. Everything bathed in warm amber and honey tones, glowing highlights and rich, warm shadows."
+                },
+                {
+                  "id": "grade_faded",
+                  "label": "Faded Vintage",
+                  "swatches": [
+                    "#efe2c8",
+                    "#c9b28e",
+                    "#8c9a8a",
+                    "#5d6460",
+                    "#34332f"
+                  ],
+                  "phrase": "Colour grade: faded vintage print. Milky lifted blacks, muted colours drifting toward yellow and green, and low overall contrast."
+                },
+                {
+                  "id": "grade_sepia",
+                  "label": "Sepia",
+                  "swatches": [
+                    "#f0dfc0",
+                    "#c9a67a",
+                    "#8f6a45",
+                    "#57402a",
+                    "#241a11"
+                  ],
+                  "phrase": "Colour grade: sepia. Monochrome image toned in warm browns, like an old photographic print."
+                },
+                {
+                  "id": "grade_moody",
+                  "label": "Moody Desat",
+                  "swatches": [
+                    "#cfd2cc",
+                    "#8d948b",
+                    "#56605a",
+                    "#2c3430",
+                    "#121614"
+                  ],
+                  "phrase": "Colour grade: moody desaturated. Muted, earthy colours with a green-grey tint, deep shadows and a sombre feel."
+                },
+                {
+                  "id": "grade_vivid",
+                  "label": "Vivid Pop",
+                  "swatches": [
+                    "#ffcf3f",
+                    "#ff5a4e",
+                    "#2ec4b6",
+                    "#3a6cf4",
+                    "#141414"
+                  ],
+                  "phrase": "Colour grade: vivid pop. Bright, clean, highly saturated primary colours with crisp contrast and pure whites."
+                },
+                {
+                  "id": "grade_day_for_night",
+                  "label": "Day for Night",
+                  "swatches": [
+                    "#a9bfd6",
+                    "#5f7d9c",
+                    "#2f4a68",
+                    "#172a40",
+                    "#070d16"
+                  ],
+                  "phrase": "Colour grade: day for night. Underexposed and pushed deep blue so a daylight scene reads as night, with highlights kept as moonlit accents."
+                },
+                {
+                  "id": "grade_bw",
+                  "label": "Black & White",
+                  "swatches": [
+                    "#f5f5f5",
+                    "#bdbdbd",
+                    "#7a7a7a",
+                    "#3d3d3d",
+                    "#0f0f0f"
+                  ],
+                  "phrase": "Colour grade: black and white. Full tonal range from clean white to true black with smooth midtones and no colour."
+                },
+                {
+                  "id": "grade_bw_contrast",
+                  "label": "High-contrast B&W",
+                  "swatches": [
+                    "#ffffff",
+                    "#d9d9d9",
+                    "#5c5c5c",
+                    "#1f1f1f",
+                    "#000000"
+                  ],
+                  "phrase": "Colour grade: high-contrast black and white. Bright whites, inky blacks and very few midtones, graphic and dramatic."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

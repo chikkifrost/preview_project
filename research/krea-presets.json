@@ -1,0 +1,1352 @@
+{
+  "source": "krea.ai/seedance-studio (chunk DgcHGtFF.js, build 80ac5f3bb6401f8c)",
+  "sections": [
+    {
+      "id": "scene",
+      "label": "Scene",
+      "description": "Story and performance",
+      "tabs": [
+        {
+          "id": "sceneMood",
+          "label": "Presets",
+          "kind": "preset",
+          "plugins": [
+            {
+              "id": "intimate_drama",
+              "label": "Intimate Drama",
+              "phrase": "Scene direction: intimate chamber drama. Performance is restrained and interior — micro-expressions, long slow blinks, under-scaled gestures that decelerate before they finish, and deliberate dead air held between beats. Pacing is unhurried and every beat lands late, nothing played emphatically or for the camera. Quiet, close, withheld.",
+              "preview": "https://app-uploads.krea.ai/public/1c4ef594-4d17-43ab-87cd-c8f573570721-video.mp4"
+            },
+            {
+              "id": "action_beat",
+              "label": "Action Beat",
+              "phrase": "Performance and pacing: action-beat structure. Coiled stillness breaks into a hard snap of movement, followed by a visible physical reaction and an escalation that hits harder than the beat before it. Moves are fast enough to blur, land early, overshoot and settle late, and finish braced rather than relaxed. Kinetic, percussive, escalating.",
+              "preview": "https://app-uploads.krea.ai/public/6697da3c-d4ef-4389-ad17-72f7b102022e-video.mp4"
+            },
+            {
+              "id": "epic_reveal",
+              "label": "Epic Reveal",
+              "phrase": "Scene direction: epic reveal. Withhold through the first half — near stillness, the subject held back, information hidden — then deliver one large payoff in the second half, staged so the surrounding environment answers the moment with its own surge of motion. The biggest beat is the last and it is held to the final frame. Anticipation, then scale.",
+              "preview": "https://app-uploads.krea.ai/public/04b33092-be93-4db9-a82d-ccc4ba5cbd85-video.mp4"
+            },
+            {
+              "id": "comedy_timing",
+              "label": "Comedy Timing",
+              "phrase": "Performance and pacing: comic timing. Play the setup completely straight and sincere, hold the pause one beat longer than is comfortable, deliver the reaction as a single small precise tick rather than a broad move, then the payoff, then a deadpan button held a beat too long before the end. Dry, rhythmically exact, never winking.",
+              "preview": "https://app-uploads.krea.ai/public/e9dc687f-0646-40f2-99e1-af656673f377-video.mp4"
+            },
+            {
+              "id": "horror_suspense",
+              "label": "Horror Suspense",
+              "phrase": "Scene direction: withheld-information suspense. Keep the threat entirely off-screen — it never enters frame, is never shown and never resolves. Performance escalates from wrong stillness to shallow breathing, a rigid freeze and a reluctant look, while small unexplained environmental movement implies a presence. End before the answer. Dread, not shock.",
+              "preview": "https://app-uploads.krea.ai/public/ce0e3c5c-12b0-46d0-a631-f7889412653c-video.mp4"
+            },
+            {
+              "id": "noir_tension",
+              "label": "Noir Tension",
+              "phrase": "Performance and pacing: noir. Guarded and watchful behavior — chin down and eyes up, appraising looks that give nothing back, verifying glances off-frame, hands that settle and grip rather than gesture. Every beat plays a half-second slower than natural, pauses run a touch too long, breath is controlled and tension is held. Suspicious, deliberate, unreadable.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787082416384-noir-silent.mp4"
+            },
+            {
+              "id": "documentary_moment",
+              "label": "Documentary Moment",
+              "phrase": "Scene direction: observational documentary. Behavior is incidental and unperformed — functional business, glances that register the camera for a few frames and move on, actions that begin off the beat and overlap each other. Nothing is timed, centered, completed or held for the lens, and the clip ends mid-nothing. Caught, not staged.",
+              "preview": "https://app-uploads.krea.ai/public/525c8484-c11c-4b5b-af4b-e69f01534d39-video.mp4"
+            },
+            {
+              "id": "product_showcase",
+              "label": "Product Showcase",
+              "phrase": "Scene direction: commercial product showcase. Choreograph the clip as four beats — reveal, interaction, detail hold, final hero position — keeping the subject of interest unobstructed throughout. Moves travel at a smooth rehearsed speed, land on a count, and lock dead still on the final beat with no incidental business. Polished, deliberate, repeatable.",
+              "preview": "https://app-uploads.krea.ai/public/ce0b1ec3-5148-45d4-9476-d155b97e090e-video.mp4"
+            },
+            {
+              "id": "dream_sequence",
+              "label": "Dream Sequence",
+              "phrase": "Scene direction: dream logic. Loosen causality and continuity — actions replace one another instead of following, connecting movement goes missing, and tempo drifts between slow and normal with no ramp or transition. Gaze is soft and never quite fixes; secondary motion lags behind its cause. Floating, associative, half-remembered.",
+              "preview": "https://app-uploads.krea.ai/public/79c4b09d-5048-482a-87ad-1f5693f3d1c7-video.mp4"
+            }
+          ],
+          "selection": "multi"
+        },
+        {
+          "id": "sceneStructure",
+          "label": "Structure",
+          "kind": "preset",
+          "plugins": [
+            {
+              "id": "single_shot",
+              "label": "Single Shot",
+              "phrase": "Shot structure: a single locked setup. One camera position and one framing held for the whole clip — no cuts, dissolves, reframes or transitions, and no developing move either. The last frame composes identically to the first; only the action inside the rectangle changes. One setup, one frame, performance carries it.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787067331092-silent-single_shot.mp4"
+            },
+            {
+              "id": "continuous_take",
+              "label": "One Continuous Take",
+              "phrase": "Shot structure: one unbroken continuous take. No cuts, dissolves, hidden wipes, speed ramps or stitched joins anywhere in the clip — but unlike a static single shot, this one develops: staging carries the action through distinct stages so the composition reorganizes as the take runs. A sustained, evolving oner.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787067379421-silent-continuous_take.mp4"
+            },
+            {
+              "id": "multi_shot",
+              "label": "Multi-shot Sequence",
+              "phrase": "Shot structure: a multi-shot sequence. Cut the clip into three angles of the same continuous action — a wider master, a tighter single, and a detail — joined by straight cuts that land on movement. Match eyeline, screen direction, lighting and hand positions across every join. Coverage of one moment, properly assembled.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787067384583-silent-multi_shot.mp4"
+            },
+            {
+              "id": "montage",
+              "label": "Montage",
+              "phrase": "Shot structure: montage. Five or six short shots of roughly even length, straight-cut, ordered associatively rather than causally, with time elided across every join so actions deliberately do not join up. Mix wide fragments, details and textures, and cut for rhythm and accumulation instead of continuity. Impressions stacking.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787067390613-silent-montage.mp4"
+            },
+            {
+              "id": "loop",
+              "label": "Loop",
+              "phrase": "Shot structure: a seamless loop. Compose so the final frame matches the first exactly — same framing, same positions, same secondary motion at the same phase — and choreograph every action as a closed circuit that returns to its start on the last frame. Even speed throughout, no fades, ramps or cuts. Plays on repeat with no visible seam.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787074597744-director-loop.mp4"
+            },
+            {
+              "id": "beginning_clip",
+              "label": "Beginning Clip",
+              "phrase": "Shot structure: the opening clip of a sequence. Spend the first beats establishing place and subject before anything happens, introduce the inciting action in the middle, then end mid-gesture on a rising, unresolved beat with energy still climbing. Nothing concludes; the last frame is a question handed to the next shot.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787067401471-silent-beginning_clip.mp4"
+            },
+            {
+              "id": "shot_extension",
+              "label": "Extension of Previous Shot",
+              "phrase": "Shot structure: a seamless extension of a preceding shot. The first frame matches the previous clip's final frame exactly — same framing, same positions, same secondary motion at the same phase — with no restart, no re-establishing beat and no cut at the join. Motion in progress carries through at the same speed and direction, then develops onward.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787067417878-silent-shot_extension.mp4"
+            }
+          ],
+          "selection": "single"
+        },
+        {
+          "id": "scenePacing",
+          "label": "Pacing",
+          "kind": "preset",
+          "plugins": [
+            {
+              "id": "pacing_meditative",
+              "label": "Meditative",
+              "phrase": "Pacing: meditative. Two distinct actions across the entire shot, separated by stillnesses of two seconds or more, each movement slow, small in amplitude and allowed to finish completely before the next begins. Nothing is punctuated and nothing is rushed. Hypnotically slow, breathing, held.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787068216138-silent-pacing_meditative.mp4"
+            },
+            {
+              "id": "pacing_restrained",
+              "label": "Restrained",
+              "phrase": "Pacing: restrained. Three clean, discrete actions in the shot, each starting and stopping decisively with roughly a second of complete stillness between them. Speeds stay even, amplitudes modest, with no flourishes and no overlapping motion. Measured, disciplined, one beat at a time.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787068221609-silent-pacing_restrained.mp4"
+            },
+            {
+              "id": "pacing_natural",
+              "label": "Natural",
+              "phrase": "Pacing: natural. Four or five actions at ordinary conversational tempo, separated by short half-second settles, with beats overlapping slightly at their edges the way unstaged behaviour does. Nothing held for effect, nothing hurried. Real-time, unremarkable, comfortably lived-in rhythm.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787068230194-silent-pacing_natural.mp4"
+            },
+            {
+              "id": "pacing_energetic",
+              "label": "Energetic",
+              "phrase": "Pacing: energetic. Six or more distinct actions across the shot with stillnesses under a third of a second; each move launches quickly, stops crisply, and hands off to the next before it settles, with follow-through trailing after every stop. Brisk, punchy, forward-driving.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787068235088-silent-pacing_energetic.mp4"
+            },
+            {
+              "id": "pacing_frantic",
+              "label": "Frantic",
+              "phrase": "Pacing: frantic. Ten or more overlapping actions with no stillness at any point; gestures are interrupted by the next one instead of completing, direction reverses constantly, and the fastest beats smear into motion blur. Relentless, jittery, over-caffeinated urgency.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787068240297-silent-pacing_frantic.mp4"
+            },
+            {
+              "id": "pacing_accelerating",
+              "label": "Accelerating",
+              "phrase": "Pacing: accelerating. The rate of action visibly increases across the shot — one slow beat in the opening third, two at ordinary speed through the middle, four short ones compressed into the final third. Intervals between beats collapse from seconds to fractions. Winding up into a rush.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787068245432-silent-pacing_accelerating.mp4"
+            },
+            {
+              "id": "pacing_decelerating",
+              "label": "Decelerating",
+              "phrase": "Pacing: decelerating. The rate of action visibly drops across the shot — several quick beats crowd the opening, the middle slows to an even walking tempo, and the final third is one sustained action followed by a long stillness. Momentum bleeding away, coming to rest.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787068251536-silent-pacing_decelerating.mp4"
+            }
+          ],
+          "selection": "single"
+        },
+        {
+          "id": "scenePerformance",
+          "label": "Performance",
+          "kind": "preset",
+          "plugins": [
+            {
+              "id": "perf_minimal",
+              "label": "Minimal",
+              "phrase": "Performance: minimal. Expression and gesture held near neutral, all movement micro-scale, unaccented and taking the shortest available path, with nothing projected toward the camera. The smallest inflections carry the entire shot. Deadpan, contained, everything happening under the surface.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787068987423-perf_minimal.mp4"
+            },
+            {
+              "id": "perf_naturalistic",
+              "label": "Naturalistic",
+              "phrase": "Performance: naturalistic. Behaviour is asymmetric and unpolished — off-beat timing, small hesitations and self-corrections, one unmotivated glance that leads nowhere — with low-contrast but readable emotion and nothing aimed at the lens. Documentary register. Unposed, offhand, caught rather than staged.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787068994510-perf_naturalistic.mp4"
+            },
+            {
+              "id": "perf_expressive",
+              "label": "Expressive",
+              "phrase": "Performance: expressive. Every beat played at roughly double amplitude — wide open arcs instead of shortest paths, the whole body committing to one intention at the same instant, emotion built and clearly resolved within the shot. Nothing ambiguous. Legible, generous, warmly demonstrative.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787069001789-perf_expressive.mp4"
+            },
+            {
+              "id": "perf_theatrical",
+              "label": "Theatrical",
+              "phrase": "Performance: theatrical. Scaled for a stage rather than a lens — gestures fully extended and projected, poses struck and then held a count too long, a presentational stance squared to the audience, expression broad enough to read from the back row. Stagey, declamatory, deliberately oversized.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787069008109-perf_theatrical.mp4"
+            },
+            {
+              "id": "perf_comedic",
+              "label": "Comedic",
+              "phrase": "Performance: comedic. Built on timing beats — a hard double take, reactions landing slightly late and slightly too big, and a deadpan pause held a full second before the button. The stillnesses carry the joke as much as the moves do. Bright, broad, sitcom-scaled.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787069013505-perf_comedic.mp4"
+            },
+            {
+              "id": "perf_product_interaction",
+              "label": "Controlled Product Interaction",
+              "phrase": "Performance: controlled product demonstration. The hero object is presented into frame slowly, rotated to catch the key light, held dead still at its ideal angle for a full beat, then released as the hand withdraws cleanly. Nothing occludes it; every movement exists to display it. Clean, deliberate, commercial.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787069018848-perf_product_interaction.mp4"
+            }
+          ],
+          "selection": "multi"
+        },
+        {
+          "id": "sceneBlocking",
+          "label": "Blocking",
+          "kind": "preset",
+          "plugins": [
+            {
+              "id": "block_stationary",
+              "label": "Stationary",
+              "phrase": "Subject blocking: stationary. The subject holds one position dead centre for the whole shot — no steps, no lateral drift, no change in distance from the lens — so it occupies the same portion of frame at the end as at the start, with movement confined to small articulations. Camera locked off. Anchored, immovable.",
+              "preview": "https://app-uploads.krea.ai/public/4178fb62-513d-477a-9c28-fb2cf252df80-video.mp4"
+            },
+            {
+              "id": "block_approach",
+              "label": "Approach Camera",
+              "phrase": "Subject blocking: approach. The subject travels straight down the lens axis toward a locked-off camera, growing steadily in frame from medium to close and settling into a held position at the end while the background slides outward behind it. Subject motion only — not a dolly-in, not a zoom. Advancing, looming.",
+              "preview": "https://app-uploads.krea.ai/public/db950943-90d0-44d5-b860-575d5ccdff16-video.mp4"
+            },
+            {
+              "id": "block_move_away",
+              "label": "Move Away",
+              "phrase": "Subject blocking: recede. The subject turns away and travels upstage from a locked-off camera, shrinking from medium size to a small figure deep in frame, then stopping and holding there while empty foreground opens up. Only its distance changes — no dolly-out, no zoom. Receding, diminishing.",
+              "preview": "https://app-uploads.krea.ai/public/719546a0-164b-4b0e-91e3-268d0f791970-video.mp4"
+            },
+            {
+              "id": "block_cross_frame",
+              "label": "Cross Frame",
+              "phrase": "Subject blocking: cross-frame. The frame opens empty; the subject enters from one edge, traverses laterally at a steady pace, and clears the opposite edge, leaving the shot empty again. The camera never pans, tilts or follows — the subject moves through a fixed rectangle. Transient, passing through.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787074587382-director-block_cross_frame.mp4"
+            },
+            {
+              "id": "block_circle_subject",
+              "label": "Circle Another Subject",
+              "phrase": "Subject blocking: orbit. The subject walks a slow arc of roughly two hundred and seventy degrees around a second, stationary figure, passing between it and the lens — briefly eclipsing it — then rounding behind into the background, eyelines locked throughout. Camera fixed; the orbit is walked, not dollied. Circling, watchful.",
+              "preview": "https://app-uploads.krea.ai/public/162aa0f7-3143-4ab1-9a5f-c3e6873e1ead-video.mp4"
+            },
+            {
+              "id": "block_foreground_reveal",
+              "label": "Reveal from Behind Foreground",
+              "phrase": "Subject blocking: foreground reveal. The shot opens mostly occluded by a dark, heavily defocused near-camera mass; the subject emerges from behind it into clear view and settles centred in frame. The camera neither moves nor racks focus — the reveal is made entirely by the subject's travel. Concealed, then disclosed.",
+              "preview": "https://app-uploads.krea.ai/public/8faaa8ad-b7ae-4232-b150-0ba0eb6ecbba-video.mp4"
+            },
+            {
+              "id": "block_enter_interact_exit",
+              "label": "Enter / Interact / Exit",
+              "phrase": "Subject blocking: enter, interact, exit. Three parts inside one unbroken take — an empty frame, the subject entering and settling to perform one complete action, then leaving the way it came and returning the frame to empty. The camera holds the identical rectangle throughout. Arrive, act, leave.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787082427395-blockretry-silent.mp4"
+            },
+            {
+              "id": "block_multi_subject",
+              "label": "Multi-subject Exchange",
+              "phrase": "Subject blocking: multi-subject exchange. Two figures staged in depth and staggered so neither overlaps the other, the exchange played at chest height in mid-frame, eyelines meeting and holding before one turns away. Blocking carries the beat instead of a cut. Two bodies, one frame, a hand-off.",
+              "preview": "https://app-uploads.krea.ai/public/66ac9230-dedf-48f5-895c-c1771a207fb1-video.mp4"
+            }
+          ],
+          "selection": "multi"
+        }
+      ]
+    },
+    {
+      "id": "frame",
+      "label": "Frame",
+      "description": "Lens, optics, and stock",
+      "tabs": [
+        {
+          "id": "shotFocal",
+          "label": "Focal length",
+          "kind": "preset",
+          "plugins": [
+            {
+              "id": "focal_8mm",
+              "label": "8mm",
+              "phrase": "Shot on an 8mm ultra-wide lens: extreme perspective with the camera inches from the subject, near features distended toward the glass and everything behind flung far away and small. Straight lines bow, the frame center bulges, and the background takes in the whole environment. Locked off. Exaggerated depth.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787779613938-focal_8mm.mp4"
+            },
+            {
+              "id": "wide_angle",
+              "label": "14mm Wide",
+              "phrase": "Shot on a 14mm rectilinear ultra-wide-angle lens. Expansive field of view with straight lines held straight, exaggerated perspective where foreground looms large and background falls dramatically away, sweeping deep focus front to back, dramatic converging verticals, great sense of air and space.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787779620572-wide_angle.mp4"
+            },
+            {
+              "id": "focal_24mm",
+              "label": "24mm",
+              "phrase": "Shot on a 24mm wide lens: expansive framing with the camera close to the subject, mild but visible perspective stretch on near features, backgrounds pushed far back and small, and strong converging diagonals running into depth. Locked off. Roomy and environmental.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787779601891-focal_24mm.mp4"
+            },
+            {
+              "id": "focal_35mm",
+              "label": "35mm",
+              "phrase": "Shot on a 35mm lens: mildly wide reportage perspective, the subject natural in proportion with only slight forward emphasis on near features, and a generous but undistorted slice of the environment held around and behind them. Locked off. Honest and observational.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787779604579-focal_35mm.mp4"
+            },
+            {
+              "id": "focal_50mm",
+              "label": "50mm",
+              "phrase": "Shot on a 50mm lens: normal perspective closest to human vision, with no wide-angle stretch and no telephoto compression, subject proportions rendered true and background distance reading honestly. Locked off. Plain, neutral, the way the eye sees it.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787779607854-focal_50mm.mp4"
+            },
+            {
+              "id": "focal_75mm",
+              "label": "75mm",
+              "phrase": "Shot on a 75mm short telephoto: compressed perspective with the camera well back from the subject, facial and object planes flattened, a narrow field of view, and backgrounds magnified and pulled forward until distant layers stack close behind the subject. Locked off. Compressed and portrait-like.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787779610780-focal_75mm.mp4"
+            },
+            {
+              "id": "macro",
+              "label": "100mm Macro",
+              "phrase": "Shot on a 100mm macro lens at 1:1 magnification. Extreme close-up, enormous magnification revealing microscopic texture — skin ridges, pollen, water beads — with a plane of focus only millimeters deep, instant focus fall-off, and the background dissolved into creamy abstract bokeh with large soft glowing orbs. Intimate tactile detail.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787779617150-macro.mp4"
+            }
+          ],
+          "selection": "single"
+        },
+        {
+          "id": "shotAperture",
+          "label": "Aperture",
+          "kind": "preset",
+          "plugins": [
+            {
+              "id": "aperture_f1_4",
+              "label": "f/1.4",
+              "phrase": "Shot wide open at f/1.4: the sharp slice is barely two inches deep — the near eye sharp while the far ear is already soft — and everything in front of and behind it dissolves into smooth featureless blur. Out-of-focus point lights bloom into enormous creamy discs roughly a thirteenth of the frame height across, cat's-eyeing into lemon shapes toward the corners. Anything close to the lens is a soft column of colour with no edge and no texture. Paper-thin focus.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787786585024-fix-aperture_f1_4.mp4"
+            },
+            {
+              "id": "aperture_f2_8",
+              "label": "f/2.8",
+              "phrase": "Shot at f/2.8: the sharp slice is about eleven inches deep, so a whole face and collar hold while the back of the head softens. Out-of-focus point lights render as round bokeh balls with faintly defined rims, about half the diameter they reach wide open. Objects close to the lens show their silhouette edge but carry no surface texture yet. Classic portrait separation.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787786587754-fix-aperture_f2_8.mp4"
+            },
+            {
+              "id": "aperture_f4",
+              "label": "f/4",
+              "phrase": "Shot at f/4: the sharp slice is about sixteen inches deep, sharp from collar to crown, and the surrounding environment softens without dissolving. Out-of-focus point lights shrink to small balls about a quarter of their wide-open diameter, the iris polygon faintly showing at their rims. Texture close to the lens is just starting to come up. Balanced separation.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787786590260-fix-aperture_f4.mp4"
+            },
+            {
+              "id": "aperture_f8",
+              "label": "f/8",
+              "phrase": "Shot at f/8: the sharp slice runs about thirty-two inches, so subject and background resolve together. Out-of-focus point lights contract into small hard-edged shapes about an eighth of their wide-open diameter, the iris polygon clearly showing and the nearest ones revealing a glowing filament. Surfaces close to the lens are fully resolved — pits, flakes and drip lines. Crisp, deep and documentary.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787786606760-fix-aperture_f8.mp4"
+            },
+            {
+              "id": "aperture_f11",
+              "label": "f/11",
+              "phrase": "Shot at f/11: the sharp slice runs nearly four feet, so foreground, subject and far background all render in focus together and almost nothing in frame is meaningfully out of focus. Point lights collapse into small hard points about a twelfth of their wide-open diameter, each throwing a small star burst. Diffraction takes the last acutance off, so the frame reads evenly and faintly soft-sharp all over rather than biting anywhere in particular. Nothing favoured.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787786609333-fix-aperture_f11.mp4"
+            }
+          ],
+          "selection": "single"
+        },
+        {
+          "id": "shotOptics",
+          "label": "Optics",
+          "kind": "preset",
+          "plugins": [
+            {
+              "id": "clean_spherical",
+              "label": "Clean Spherical",
+              "phrase": "Shot on a modern, well-corrected spherical prime at a moderate stop: neutral rendering, honest color, even truthful micro-contrast, round evenly filled bokeh, corners as clean as the center, flare suppressed to a faint colorless halo. No swirl, no glow, no character of its own. Transparent, invisible glass.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787073885788-clean_spherical.mp4"
+            },
+            {
+              "id": "clinical_sharp",
+              "label": "Clinical Sharp",
+              "phrase": "Shot on a high-contrast modern master prime: biting edge acuity from center to corner, extreme micro-contrast that separates every fiber and pore, dense neutral blacks with no bloom, multi-coated flare collapsed to a hard-edged point, hard-rimmed bokeh discs. Nothing softens, nothing glows. Surgical, glassy, unforgiving.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787073890664-clinical_sharp.mp4"
+            },
+            {
+              "id": "anamorphic",
+              "label": "Anamorphic",
+              "phrase": "Shot on a 2x anamorphic lens, 2.39:1 widescreen frame. Tall oval bokeh, long horizontal blue streak lens flares, edge stretching and gentle barrel curvature, shallow depth of field with a swirling oval out-of-focus field, slight focus breathing. Cinematic anamorphic character.",
+              "preview": "https://app-uploads.krea.ai/public/7738150c-5dd9-43e6-8e84-8a0dd688b523-video.mp4"
+            },
+            {
+              "id": "fisheye",
+              "label": "Fisheye",
+              "phrase": "Shot on an 8mm fisheye lens, 180-degree field of view. Extreme barrel distortion, straight lines bowing into arcs, horizon curved into a dome, center of frame bulging forward, edges stretched and warped, near-infinite deep focus, darkened curved corners.",
+              "preview": "https://app-uploads.krea.ai/public/10a1c51a-352f-4195-bf4c-1c2800ebb613-video.mp4"
+            },
+            {
+              "id": "tilt_shift",
+              "label": "Tilt-Shift",
+              "phrase": "Shot on a tilt-shift lens at extreme tilt. A razor-thin diagonal band of sharp focus with everything above and below melting into strong smooth blur, unnaturally fast focus fall-off, compressed depth, miniature toy-diorama effect.",
+              "preview": "https://app-uploads.krea.ai/public/1317c46c-b311-463d-9306-ce81771425de-video.mp4"
+            },
+            {
+              "id": "vintage_soft",
+              "label": "Vintage Soft",
+              "phrase": "Shot on uncoated 1960s glass wide open: low contrast, veiling flare that lifts blacks into a milky warm haze, spherical-aberration halos around every highlight, swirly cats-eye bokeh at the edges, soft smeared corners, field curvature and heavy natural vignette, a warm amber cast throughout. Hazy, glowing, gently degraded.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787077522135-vintage_soft-silent.mp4"
+            }
+          ],
+          "selection": "single"
+        },
+        {
+          "id": "cameraSettings",
+          "label": "Lens & depth",
+          "kind": "preset",
+          "plugins": [],
+          "selection": "single"
+        },
+        {
+          "id": "cameraMotion",
+          "label": "Motion",
+          "kind": "preset",
+          "plugins": [
+            {
+              "id": "motion_normal_shutter",
+              "label": "Normal shutter",
+              "phrase": "Motion rendering uses a natural 180-degree shutter with familiar cinematic blur, keeping movement crisp enough to read while preserving smooth continuity between frames.",
+              "preview": ""
+            },
+            {
+              "id": "motion_low_shutter",
+              "label": "Low shutter / smeared motion",
+              "phrase": "Motion rendering uses a long low shutter so moving subjects and camera moves stretch into pronounced directional smears while stationary forms remain comparatively stable.",
+              "preview": ""
+            },
+            {
+              "id": "motion_slow_motion",
+              "label": "Slow motion",
+              "phrase": "Time unfolds in smooth high-frame-rate slow motion, extending every gesture and secondary movement without stutter, repeated frames, or changes to the physical action.",
+              "preview": ""
+            },
+            {
+              "id": "motion_bullet_time",
+              "label": "Bullet time",
+              "phrase": "Time nearly freezes around the subject while the viewpoint travels freely through the scene, holding fine details and suspended motion sharply throughout the move.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787075637963-bullet_time-silent.mp4"
+            },
+            {
+              "id": "motion_timelapse",
+              "label": "Timelapse",
+              "phrase": "Time is compressed into a fixed-camera timelapse, with gradual environmental and subject changes advancing rapidly while the composition remains anchored and consistent.",
+              "preview": ""
+            },
+            {
+              "id": "motion_hyperlapse",
+              "label": "Hyperlapse",
+              "phrase": "Time is compressed into a stabilized hyperlapse as the camera travels through space, advancing rapidly between positions while a clear visual anchor remains locked in frame.",
+              "preview": ""
+            }
+          ],
+          "selection": "multi"
+        },
+        {
+          "id": "lookCapture",
+          "label": "Capture",
+          "kind": "preset",
+          "plugins": [
+            {
+              "id": "clean_digital",
+              "label": "Clean Digital",
+              "phrase": "Captured on a modern large-sensor digital cinema camera, log-encoded and graded to neutral: no grain at any exposure level, no halation or bloom, no gate weave, flicker, dust or vignette. Clean neutral shadows, smooth wide-latitude highlight roll-off, exact measured color and a perfectly stable frame. The absence of texture is the whole character.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787073895665-clean_digital.mp4"
+            },
+            {
+              "id": "polished_commercial",
+              "label": "Polished Commercial",
+              "phrase": "Captured as a high-end commercial finish: immaculate exposure with highlights held just under clipping on a long creamy roll-off, controlled contrast over a gently lifted filmic toe, beauty-grade surfaces, glossy speculars, rich clean controlled color, no grain and no artifacts. Technique entirely invisible. Immaculate, expensive, effortless.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787073901242-polished_commercial.mp4"
+            },
+            {
+              "id": "35mm_film",
+              "label": "35mm Film",
+              "phrase": "Shot on 35mm motion picture film, Kodak Vision3 500T (5219), Panavision, 24fps, T2.8. Fine tight grain, deep neutral blacks with shadow detail, creamy gradual highlight roll-off, wide latitude, rich dimensional skin tones, shallow controlled depth of field, subtle organic frame breathing. High-end classical cinema image.",
+              "preview": "https://app-uploads.krea.ai/public/e7d5239e-45e6-4282-acb3-8bd3db811fd5-video.mp4"
+            },
+            {
+              "id": "16mm_film",
+              "label": "16mm Film",
+              "phrase": "Shot on 16mm film, Kodak Vision3 250D, 24fps. Moderate visible organic grain that breathes, natural filmic contrast and gentle S-curve, cool-neutral honest color, faint gate weave, subtle halation on speculars, softly resolved detail with no digital sharpening. Documentary celluloid texture.",
+              "preview": "https://app-uploads.krea.ai/public/87de00df-e426-48d0-8075-775bc4e0840d-video.mp4"
+            },
+            {
+              "id": "super_8",
+              "label": "Super 8",
+              "phrase": "Shot on Super 8 film, Kodak Ektachrome, 18fps. Pronounced fine grain, warm magenta-leaning cast, halating glowing highlights, frame-to-frame exposure flicker, rounded darkened corners, slight handheld drift and jitter, milky lifted shadows, orange light leaks. 1970s home-movie look.",
+              "preview": "https://app-uploads.krea.ai/public/38154dc3-010d-47c4-9da8-e7c42c96041f-video.mp4"
+            },
+            {
+              "id": "8mm_film",
+              "label": "8mm Film",
+              "phrase": "Shot on Regular 8mm film. Heavy coarse dancing grain, soft low-resolution detail, visible gate weave and frame jitter, 16fps judder, dust, hairs and vertical scratches, milky blown highlights, faded warm Kodachrome palette, strong corner vignette, occasional light leaks. Vintage home-movie texture.",
+              "preview": "https://app-uploads.krea.ai/public/e666e712-613c-41bb-b8e6-656f3208923d-video.mp4"
+            },
+            {
+              "id": "dv_camcorder",
+              "label": "DV Camcorder",
+              "phrase": "Shot on a 2003 consumer MiniDV camcorder, 480i standard definition, 4:3 aspect ratio. Interlaced combing on movement, harsh electronic edge-sharpening halos, very low dynamic range with clipped white highlights and muddy noisy shadows, auto-exposure pumping and auto-white-balance drift, DV compression blocking, tape dropout lines, handheld wobble, burned-in REC dot and timecode overlay. Cheap early-2000s home video.",
+              "preview": "https://app-uploads.krea.ai/public/468db799-3f01-4c4a-878c-e7169b4851ac-video.mp4"
+            },
+            {
+              "id": "vintage_print",
+              "label": "Vintage Print",
+              "phrase": "Captured as a faded photochemical release print struck from an old Eastmancolor negative: dye fade skewing the image warm magenta-pink, printed-in contrast with milky lifted blacks and blooming clipped highlights, dust specks and occasional scratches from the print stage, coarse dull print grain, and a slight registration wobble in the gate. Worn, projected, sun-struck.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787073907096-vintage_print.mp4"
+            },
+            {
+              "id": "imax",
+              "label": "IMAX",
+              "phrase": "Shot on IMAX 15/70mm large-format film, tall 1.43:1 frame, rock-steady tripod. Near-invisible grain, extraordinary resolution resolving every texture and fiber, enormous tonal range holding highlight and shadow together, immense depth, scale and presence, hyper-clear three-dimensional monumental image.",
+              "preview": "https://app-uploads.krea.ai/public/d94c2a32-3c4d-4c86-bced-320d2841480a-video.mp4"
+            }
+          ],
+          "selection": "multi"
+        },
+        {
+          "id": "lookTexture",
+          "label": "Texture",
+          "kind": "preset",
+          "plugins": [
+            {
+              "id": "halation",
+              "label": "Warm Halation",
+              "phrase": "Shot on 35mm with strong film-emulsion halation. Bright highlights bleed glowing red-orange halos outward into the image, warm chemical bloom ringing every specular and clipped edge, soft and organic rather than clean digital glow, with deep rich contrast and fine grain elsewhere.",
+              "preview": "https://app-uploads.krea.ai/public/cad0dc55-2475-4455-a94e-2b1f0a64eb52-video.mp4"
+            },
+            {
+              "id": "vintage_haze",
+              "label": "Vintage Haze",
+              "phrase": "Image texture: vintage haze. A low-contrast veil over the entire frame — blacks lifted to a milky grey, contrast compressed into a narrow band, bright sources blooming softly outward as if light were scattering inside old uncoated glass. Tonal only: white balance and colour stay neutral. Aged, dusty, atmospheric.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787067767744-vintage_haze-silent.mp4"
+            },
+            {
+              "id": "fine_grain",
+              "label": "Fine Grain",
+              "phrase": "Film texture: fine-grained emulsion, a slow 50-ISO stock on 35mm. Tight, structured grain sits mainly in the midtones, renewing every frame and riding over fine detail rather than erasing it, while highlights and deep shadows stay comparatively clean. Organic photochemical tooth, not digital noise. Crisp, filmic, fully resolved.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787074534720-director-fine_grain-retry.mp4"
+            },
+            {
+              "id": "soft_bloom",
+              "label": "Soft Bloom",
+              "phrase": "Optical character: soft highlight bloom. Everything above roughly the top fifteen percent of the tonal range swells outward into a smooth radial glow that bleeds into surrounding midtones, the brightest sources spreading several times their own width. No coloured ring and no streak — bloom, not halation. Midtones and shadows keep full contrast.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787067812957-soft_bloom-silent.mp4"
+            },
+            {
+              "id": "diffusion",
+              "label": "Diffusion",
+              "phrase": "Shot through heavy diffusion filtration, Black Pro-Mist 1/2 with a soft net. Highlights bloom into soft glowing halos, lifted milky blacks, low hazy contrast, a fine luminous veil over the whole frame, gently softened skin and detail, melted edges. Dreamy soft-focus glamour.",
+              "preview": "https://app-uploads.krea.ai/public/d8bba5b4-93ac-4dcd-8ed0-881fbe9ad87e-video.mp4"
+            },
+            {
+              "id": "diffused_skin",
+              "label": "Diffused Skin",
+              "phrase": "Optical character: beauty-net diffusion targeted at skin. Fine surface texture — pores, fine lines, small blemishes — smooths into an even matte gradient, while eyes, lashes, hard edges and background detail stay fully sharp. Not an overall soft-focus pass: contrast, colour and highlight behaviour are untouched. Polished, flattering, selectively soft.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787067812897-diffused_skin-silent.mp4"
+            },
+            {
+              "id": "chromatic_fringe",
+              "label": "Chromatic Fringe",
+              "phrase": "Optical character: uncorrected vintage glass with strong lateral chromatic aberration. Every high-contrast edge carries a colour fringe, magenta on one side and green on the other, absent at the optical centre and widening steadily toward the corners. Overall white balance stays neutral; the colour lives only on edges. Iridescent, faintly doubled.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787077957340-chromatic_fringe-selected-silent.mp4"
+            },
+            {
+              "id": "flare_restrained",
+              "label": "Restrained Lens Flare",
+              "phrase": "Lens character: restrained flare from a modern multi-coated prime. Bright in-frame sources throw one small controlled ghost plus a tight veiling halo close around the source, and nothing else — contrast holds, blacks stay black, no wash crosses the frame. No ghost chains, no streaks, no rainbows. Clean, contemporary, disciplined.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787067812806-flare_restrained-silent.mp4"
+            }
+          ],
+          "selection": "multi"
+        }
+      ]
+    },
+    {
+      "id": "motion",
+      "label": "Motion",
+      "description": "Camera path and moves",
+      "tabs": [
+        {
+          "id": "movementShot",
+          "label": "Presets",
+          "kind": "movement",
+          "plugins": [
+            {
+              "id": "static_shot",
+              "label": "Locked off",
+              "phrase": "absolutely locked off: the camera is bolted to a tripod in a clean balanced composition and does not move for the entire shot, the only life in frame atmospheric — a shimmer of haze, the slow drift of light, fine grain",
+              "constraint": "no pan, tilt, roll, dolly or zoom by any amount — first and last frames identical in framing, no breathing float, no creeping push",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787337511105-muted-static_shot.mp4"
+            },
+            {
+              "id": "handheld",
+              "label": "Subtle handheld",
+              "phrase": "operator-held on the shoulder: the frame breathes with small vertical float and lateral drift, a degree or two of roll rocking the horizon, a weight shift as the operator steps in and reframes with small overcorrections that overshoot and settle back, ending unsettled and still micro-drifting",
+              "constraint": "organic human jitter with visible roll against the horizon and small unplanned reframes — alive and imperfect, but never so shaky the frame becomes unreadable",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787337511334-muted-handheld.mp4"
+            },
+            {
+              "id": "raw_handheld",
+              "label": "Raw Handheld",
+              "phrase": "the camera is held loose against the body with no stabiliser, swinging several degrees a beat with the horizon tilting and never finding level, every reframe arriving late and overshooting before snapping back, the harder jolts smearing motion blur across the frame and the shot ending mid-correction with the subject off-centre",
+              "constraint": "wide-amplitude barely-controlled handheld, not the restrained subtle kind — the frame swings by whole body-widths, the horizon never settles, and no stabiliser or gimbal is involved",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787075580218-raw_handheld-silent.mp4"
+            },
+            {
+              "id": "camera_shake",
+              "label": "Camera shake",
+              "phrase": "the camera holds its position on the subject while a continuous shake rattles the frame: rapid irregular jolts on every axis, the horizon kicking off level and snapping back, the framing juddering around the subject without ever leaving them, the hardest hits smearing brief motion blur across the frame",
+              "constraint": "an in-place shake, not handheld drift and not a traveling move — the average framing holds on the subject, the camera goes nowhere, and the shake runs for the entire shot",
+              "preview": ""
+            },
+            {
+              "id": "documentary_follow",
+              "label": "Documentary Follow",
+              "phrase": "the camera rides an operator's shoulder and chases the action rather than anticipating it, every reframe arriving a half-beat late: it overshoots each correction by a few degrees before easing back, hunts briefly for the subject after they have already moved, and lets the horizon rock with the operator's shifting weight while focus is pulled by hand and lags behind",
+              "constraint": "reactive operating, not stabilised movement — every reframe is a late correction that overshoots and settles, never a planned move, and the camera follows the action instead of leading it",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787075583616-documentary_follow-silent.mp4"
+            },
+            {
+              "id": "slow_push",
+              "label": "Slow Push",
+              "phrase": "the camera creeps forward toward the subject at a near-constant crawl, so slow that any single frame reads as locked off, tightening the framing by only a modest amount across the whole shot while perspective compresses the background, separates the foreground layers and applies a steady unbroken pressure inward",
+              "constraint": "a physical push on the dolly, not a zoom — the focal length never changes, the move never accelerates or arrives, and it does not follow a moving subject",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787075590952-slow_push-silent.mp4"
+            },
+            {
+              "id": "side_tracking",
+              "label": "Side track",
+              "phrase": "the camera translates bodily sideways on a long dolly track laid parallel to the subject, gliding at constant speed with the lens held rigidly perpendicular to the direction of travel while the subject drifts across frame and out of the edge",
+              "constraint": "a true lateral truck, not a pan — the lens angle never rotates a single degree, and near, mid and far layers slide past at visibly different speeds",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787337515083-muted-side_tracking.mp4"
+            },
+            {
+              "id": "arc_reveal",
+              "label": "Arc Reveal",
+              "phrase": "the camera travels a partial arc of roughly sixty to ninety degrees around the subject at constant radius, the lens counter-rotating to hold them centred, so background elements masked behind them at the start swing clear and resolve into a new readable arrangement, the arc then decelerating and stopping on that revealed geometry",
+              "constraint": "a partial arc that stops, not a full 360 orbit — it never returns to its starting angle, and the point is that the opening angle concealed something the closing angle reveals",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787075599132-arc_reveal-silent.mp4"
+            },
+            {
+              "id": "epic_crane",
+              "label": "Epic Crane",
+              "phrase": "the camera begins high and far back on a long crane arm, looking down across a wide expanse, then extends forward and descends through one weighted diagonal sweep — gathering speed through the middle, braking hard at the end — while the head tilts from a steep down-angle to level and the shot lands on an intimate framing of the subject",
+              "constraint": "a single sustained crane sweep trading altitude for intimacy, not a straight vertical pedestal or a drone hover — the arm travels forward and down at once and the framing scale changes enormously",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787075603111-epic_crane-silent.mp4"
+            },
+            {
+              "id": "vehicle_chase",
+              "label": "Vehicle Chase",
+              "phrase": "the camera is mounted on an arm off a fast-moving vehicle, hurtling parallel to the subject with real inertia in every input: the horizon banks and rights itself through each correction, a fine road vibration shivers the frame continuously, larger chassis heaves pitch it, and the near foreground smears past while the far distance barely shifts",
+              "constraint": "a rig bolted to a moving vehicle, not handheld or dollied — the inertia, body roll and constant road buzz are mechanical, and the speed is far higher than a person could walk",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787075607404-vehicle_chase-silent.mp4"
+            },
+            {
+              "id": "dream_drift",
+              "label": "Dream Drift",
+              "phrase": "the camera floats as though neutrally buoyant, with no footfalls, no jitter and no fixed axis: it eases slowly sideways, then rises, then curves back the other way, changing direction two or three times for no visible reason, each transition a long soft ease that never fully starts or fully stops",
+              "constraint": "weightless unmotivated float, not handheld texture and not a straight dolly move — there is no vibration or micro-correction at all, and the direction changes answer to nothing in the scene",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787075611516-dream_drift-silent.mp4"
+            },
+            {
+              "id": "impossible_journey",
+              "label": "Impossible Journey",
+              "phrase": "the camera flies one unbroken impossible path, threading gaps far too small for any body or rig, passing straight through solid surfaces and water planes and out the other side, scale swinging violently from macro to wide and back, before decelerating in the final moment and settling into a clean readable framing on the subject",
+              "constraint": "one continuous impossible flight, not a cut, dissolve or stitch — the camera passes through solid matter and through gaps no physical rig could clear, yet the motion never breaks",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787075615353-impossible_journey-silent.mp4"
+            },
+            {
+              "id": "whip_and_settle",
+              "label": "Whip and Settle",
+              "phrase": "the camera holds briefly, then rips through a fast rotational whip so quick that the whole frame dissolves into horizontal streaks and reads as unrecoverable, before braking hard across the final degrees, overshooting slightly, drifting back and locking into a still, cleanly composed framing on the subject that holds for the rest of the shot",
+              "constraint": "a whip that ends locked, not an even-speed pan — the middle is unreadable smear, the deceleration is abrupt and asymmetric, and the final framing sits dead still",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787075618953-whip_and_settle-silent.mp4"
+            },
+            {
+              "id": "pov",
+              "label": "POV",
+              "phrase": "first-person point of view of an unseen person walking up to the subject — the camera is their eyes at roughly eye height, with organic head-bob on every stride, a soft side-to-side sway as weight shifts, a glance off to take in the surroundings and back, and last steps that slow and settle close in front of the subject",
+              "constraint": "embodied and imperfect — no body or hands in frame, human jitter and breath rather than a mechanical pan, still micro-drifting on the final frame",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787337511336-muted-pov.mp4"
+            },
+            {
+              "id": "robot_arm",
+              "label": "Robot arm",
+              "phrase": "a programmed motion-control robot arm carries the camera through one unbroken compound curve — starting low and wide, powering forward and lifting while rolling the horizon, swinging around the subject in a tight fast arc, then decelerating violently into a dead-stop final frame",
+              "constraint": "inhumanly smooth and mechanical, with hard programmed ease-in and ease-out and speed changes no human operator could execute — no float, no wobble, no drift",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787337511441-muted-robot_arm.mp4"
+            },
+            {
+              "id": "rack_focus",
+              "label": "Rack focus",
+              "phrase": "the camera is locked off on a shallow depth of field and only the focal plane travels: focus sits deep on the background with the subject a creamy blur, a slow deliberate pull walks the plane forward onto the subject as the background dissolves into soft haze, then racks back out again",
+              "constraint": "the frame itself never moves — no pan, tilt, dolly or zoom of any kind; the only change is visible focus travel and breathing bokeh",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787337515280-muted-rack_focus.mp4"
+            },
+            {
+              "id": "bullet_time",
+              "label": "Bullet time",
+              "phrase": "time nearly stops while the camera flies: the subject is frozen mid-moment and ambient particles hang suspended in the air while the camera whips around them in a fast sweeping 180-to-270-degree arc at head height, decelerating behind their shoulder as time subtly ramps back up",
+              "constraint": "extreme camera velocity against near-frozen time — the subject stays tack sharp and rigid with not a strand shifting, while the background rotates hard with motion blur at the frame edges",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787337511347-muted-bullet_time.mp4"
+            },
+            {
+              "id": "snorricam",
+              "label": "Snorricam",
+              "phrase": "the camera is rigid-mounted to the subject's own body on a hidden rig, lens aimed back at them from about two feet away, so they stay welded to the exact center of frame at a constant size while they move, and every bit of motion is thrown into the world behind them, which slides, yaws and rolls with each step",
+              "constraint": "the subject must not drift a single pixel or change size — all motion lives in the background, which sways and rolls; disorienting, never an ordinary handheld follow",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787337511387-muted-snorricam.mp4"
+            }
+          ],
+          "selection": "multi"
+        },
+        {
+          "id": "movementPath",
+          "label": "Path",
+          "kind": "movement",
+          "plugins": [
+            {
+              "id": "push_in",
+              "label": "Push in",
+              "phrase": "the camera body travels straight forward along the lens axis toward the subject at a fixed focal length, starting slow and settling into an even glide before easing to a stop: near foreground elements swell and sweep out past the frame edges while the distant background barely changes size, and the subject grows steadily larger and closer",
+              "constraint": "a physical translation, not a zoom — the focal length never changes and perspective shifts as foreground and background separate; no pan, no tilt, no crane, no arc",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787074886846-retake-push_in-silent-720p.mp4"
+            },
+            {
+              "id": "pull_out",
+              "label": "Pull out",
+              "phrase": "the camera body travels straight backward along the lens axis away from the subject at a fixed focal length, retreating in one smooth continuous move: the subject shrinks steadily as new foreground slides in from the frame edges and rakes past the lens, while the distant background holds its scale and the surrounding space opens up",
+              "constraint": "a physical retreat, not a zoom out — the focal length is locked and foreground rakes past with real parallax; the subject shrinks, so this is not a lead-subject move; no crane, no arc",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787074322814-pathdel-pull_out.mp4"
+            },
+            {
+              "id": "zoom_in",
+              "label": "Zoom in",
+              "phrase": "the camera body is locked in place and only the focal length ramps longer in one smooth continuous optical zoom: the framing tightens steadily on the subject as the field of view narrows, perspective flattening and compressing so the background appears to draw up closer behind them",
+              "constraint": "an optical zoom, not a dolly — the camera never translates, so there is zero parallax; magnification alone changes and nothing sweeps past the frame edges",
+              "preview": ""
+            },
+            {
+              "id": "zoom_out",
+              "label": "Zoom out",
+              "phrase": "the camera body is locked in place and only the focal length ramps wider in one smooth continuous optical zoom: the framing loosens steadily around the subject as the field of view opens, revealing more of the surrounding scene while perspective decompresses",
+              "constraint": "an optical zoom, not a physical retreat — the camera never translates, so there is zero parallax; the subject shrinks by magnification alone and no new foreground rakes past the lens",
+              "preview": ""
+            },
+            {
+              "id": "track_left",
+              "label": "Track left",
+              "phrase": "the whole camera body slides sideways to the left at an even pace with the lens axis held parallel and never rotating, so the subject drifts toward the right of frame while fresh scene enters from the left edge and near foreground elements streak past far faster than the distant background",
+              "constraint": "a lateral translation, not a pan — the lens never rotates and strong parallax separates near from far; no yaw, no arc curving around the subject, no push in or pull out",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787074342752-pathdel-track_left.mp4"
+            },
+            {
+              "id": "track_right",
+              "label": "Track right",
+              "phrase": "the whole camera body slides sideways to the right at an even pace with the lens axis held parallel and never rotating, so the subject drifts toward the left of frame while fresh scene enters from the right edge and near foreground elements streak past far faster than the distant background",
+              "constraint": "a lateral translation, not a pan — the lens never rotates and strong parallax separates near from far; no yaw, no arc curving around the subject, no push in or pull out",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787074349779-pathdel-track_right.mp4"
+            },
+            {
+              "id": "pan_left",
+              "label": "Pan left",
+              "phrase": "the camera position is fixed on a tripod and the head yaws left in one smooth continuous sweep: the subject slides across frame and out of the right edge while the scene sweeps in from the left at an even speed, easing to a stop with the subject out of frame",
+              "constraint": "a rotation around a single fixed pivot, not a slide — near and far elements travel together with no parallax between them; no dolly, no crane, no zoom",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787337515283-muted-pan_left.mp4"
+            },
+            {
+              "id": "pan_right",
+              "label": "Pan right",
+              "phrase": "the camera position is fixed on a tripod and the head yaws right in one smooth continuous sweep: the subject slides across frame and out of the left edge while the scene sweeps in from the right at an even speed, easing to a stop with the subject out of frame",
+              "constraint": "a rotation around a single fixed pivot, not a slide — near and far elements travel together with no parallax between them; no dolly, no crane, no zoom",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787337511428-muted-pan_right.mp4"
+            },
+            {
+              "id": "tilt_up",
+              "label": "Tilt up",
+              "phrase": "the camera body stays locked on a fixed tripod and only the lens pivots upward, starting low on the ground and the subject's feet, climbing continuously up their body to their face, then continuing past them into open sky",
+              "constraint": "pure vertical rotation around a fixed pivot — zero translation, zero zoom, no parallax between near and far elements; the world rolls downward through frame while the camera stays put",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787337511612-muted-tilt_up.mp4"
+            },
+            {
+              "id": "tilt_down",
+              "label": "Tilt down",
+              "phrase": "the camera body stays locked on a fixed tripod and only the lens pivots downward, starting aimed high into open sky, rotating down through the background and across the subject's face, torso and hands, then continuing past them onto the ground at their feet",
+              "constraint": "pure vertical rotation around a fixed pivot — zero translation, zero zoom; the world rises through the frame while the camera stays put",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787337511546-muted-tilt_down.mp4"
+            },
+            {
+              "id": "pedestal_up",
+              "label": "Pedestal up",
+              "phrase": "the camera rides straight up a vertical column with the lens held perfectly level and pointed dead ahead: it starts low near the ground, elevates smoothly and continuously so the framing slides up the subject's body, and comes to rest above their head still staring level into the distance",
+              "constraint": "pure vertical translation with a fixed level lens — no tilt, no rotation, no zoom; the horizon travels through frame, the lens angle never does",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787337515209-muted-pedestal_up.mp4"
+            },
+            {
+              "id": "pedestal_down",
+              "label": "Pedestal down",
+              "phrase": "the camera rides straight down a vertical column with the lens held perfectly level and pointed dead ahead: it starts well above the subject's head, descends smoothly and continuously so the framing slides down their body, and settles just above ground level still staring level ahead",
+              "constraint": "pure vertical translation with a fixed level lens — no tilt, no rotation, no zoom; clearly a falling camera, not a pivoting one",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787337511449-muted-pedestal_down.mp4"
+            },
+            {
+              "id": "crane_up",
+              "label": "Crane up",
+              "phrase": "a crane arm lifts the camera through a rising arc while the lens tilts down to hold the subject: starting low and close looking slightly up at them, booming upward in one long sweeping climb as the ground opens out below, and ending high overhead at a steep down-angle",
+              "constraint": "a boom, not a zoom — the camera physically climbs through a continuous weighty vertical arc, the subject held in frame throughout while the angle steepens and they shrink",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787337511551-muted-crane_up.mp4"
+            },
+            {
+              "id": "crane_down",
+              "label": "Crane down",
+              "phrase": "a reverse boom: the camera starts high at a steep top-down angle with the subject small below, descends on the crane arm in one continuous sweeping motion while the lens tilts up to hold them, and settles low near ground level looking up at them",
+              "constraint": "a physical descending arc, not a zoom out — the horizon flattens and the subject grows as the camera lowers, anchored in frame the entire way",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787337515205-muted-crane_down.mp4"
+            },
+            {
+              "id": "arc",
+              "label": "Arc",
+              "phrase": "the camera travels along a curved path around the subject at a constant radius, covering roughly a quarter to a third of a circle before easing to a stop, the head counter-rotating just enough to hold the subject centered and the same size while the background swings across behind them with heavy parallax",
+              "constraint": "a partial curve of 60 to 120 degrees that never closes into a full 360 orbit and never passes behind the subject; the radius stays fixed, so no spiralling in or out",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787074267739-pathdel-arc.mp4"
+            },
+            {
+              "id": "drone_orbit",
+              "label": "Drone orbit",
+              "phrase": "a drone circles the subject in one continuous 360-degree orbit at chest-to-head height with the lens locked on them, so they stay roughly centered while the whole scene revolves behind them, the orbit completing back where it started and easing out with a hint of aerial drift",
+              "constraint": "one unbroken full revolution at constant radius and constant height — the background must visibly travel a complete 360, not a partial arc",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787343137319-muted-drone_orbit.mp4"
+            },
+            {
+              "id": "tracking",
+              "label": "Tracking",
+              "phrase": "a sustained forward tracking shot: the camera travels with an unseen walker straight toward the subject at a steady confident pace, dolly-smooth, holding them in frame as they grow larger, then continuing past their shoulder as they cross to the edge of frame",
+              "constraint": "a follow, not a zoom — perspective genuinely changes, with near ground and far background growing at completely different rates",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787337511539-muted-tracking.mp4"
+            },
+            {
+              "id": "lead_subject",
+              "label": "Lead subject",
+              "phrase": "the camera travels backwards ahead of the subject as they walk, matching their pace exactly so they hold a constant size and a constant place in frame while advancing into the lens, as the surroundings rush past the frame edges toward camera and the space behind them opens up",
+              "constraint": "not a pull out — the subject is walking and closing the gap, so their size in frame never shrinks; the camera stays ahead of them and never lets them recede or drift off center",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787074292930-pathdel-lead_subject.mp4"
+            },
+            {
+              "id": "pass_through",
+              "label": "Pass through",
+              "phrase": "the camera charges forward on one unbroken trajectory and flies straight through a gap or opening in the foreground, the near edges whipping past and smearing at the frame borders, then carries its momentum out the far side without pausing and continues on toward the subject beyond",
+              "constraint": "the camera must actually cross through the opening and keep going — no stopping at the threshold, no cut, no reframe; not a plain push in that halts in front of the obstacle",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787074308947-pathdel-pass_through.mp4"
+            },
+            {
+              "id": "aerial_pullback",
+              "label": "Aerial pullback",
+              "phrase": "a single continuous flying pullback that starts intimate and ends vast: beginning close and slightly above the subject, the camera flies backward and upward at once in one accelerating move, the subject shrinking rapidly as more and more of the scene opens out, ending on a tiny figure inside an enormous wide",
+              "constraint": "a continuous backward-and-up flight with no cuts and an enormous change in scale — the camera physically retreats, it does not zoom out",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787337515342-muted-aerial_pullback.mp4"
+            },
+            {
+              "id": "dolly_zoom",
+              "label": "Dolly zoom",
+              "phrase": "the vertigo effect: the camera dollies physically forward toward the subject while the lens zooms out at exactly the matching rate, so the subject holds an identical size and position in frame while the space around them distorts — the background rushing backward and shrinking, foreground edges stretching outward toward a near-fisheye field of view",
+              "constraint": "subject scale nailed and unchanging while the world warps — dolly and zoom must cancel exactly, and the background distortion has to be extreme and obvious",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787343140952-muted-dolly_zoom.mp4"
+            }
+          ],
+          "selection": "multi"
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "label": "Light",
+      "description": "Setup and quality",
+      "tabs": [
+        {
+          "id": "lightingSetup",
+          "label": "Lighting",
+          "kind": "preset",
+          "plugins": [
+            {
+              "id": "light_natural_window",
+              "label": "Natural Window",
+              "phrase": "Lit as if by a single large window: one big diffused soft source at 5600K from a three-quarter side position, feathered so it wraps around the form and falls off naturally into an open, detailed shadow side. Soft-edged shadows, a 3:1 ratio, broad rectangular catchlights, no hard edge anywhere. Quiet, natural, daylit.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787067039297-light_natural_window.mp4"
+            },
+            {
+              "id": "light_soft_cross",
+              "label": "Soft Cross Light",
+              "phrase": "Lighting: two soft sources crossing from opposite three-quarter positions, a modelled key side a stop and a half over a softer diffused fill side, with a clean unlit seam down the centre where neither reaches. Soft-edged shadows, a 3:1 ratio, twin catchlights, nothing frontal. Symmetrically split and dimensional.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787067045572-light_soft_cross.mp4"
+            },
+            {
+              "id": "light_golden_backlight",
+              "label": "Golden Backlight",
+              "phrase": "Lit by a low warm backlight at 2800K placed directly behind the subject, near the lens axis: hot rimmed top edges, translucent materials glowing through from behind, heavy veiling flare and hexagonal ghosts lifting the blacks, front planes carried only by a weak bounce two stops under. An 8:1 background-to-subject ratio. Golden, hazy, backlit.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787067051368-light_golden_backlight.mp4"
+            },
+            {
+              "id": "light_overcast",
+              "label": "Overcast Day",
+              "phrase": "Lighting: a vast even overhead sky source at 6500K, enormous relative to the subject and wrapping from every direction at once. No visible shadow edge, no key direction, no rim; a 1.2:1 ratio, cool neutral rendering, fully readable detail in both highlight and shadow. Shadowless, low-contrast, flat and honest.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787067057381-light_overcast.mp4"
+            },
+            {
+              "id": "light_hard_sun",
+              "label": "Hard Sun",
+              "phrase": "Lit by hard unfiltered midday sun at 5600K, high and to one side, with no fill of any kind: razor-edged black shadows thrown long across every surface, clipped paper-white highlights, dead detail-free shadows and a 16:1 ratio. Blazing pinpoint speculars on anything wet or polished. Brutal, glaring, squint-inducing contrast.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787068335726-light_hard_sun.mp4"
+            },
+            {
+              "id": "light_top",
+              "label": "Top Light",
+              "phrase": "Lighting: a single hard source directly overhead at twelve o'clock with no fill. Hot razor-edged rims on every upward-facing plane, everything beneath dropping into black, eye sockets and undersides unreadable, and a small hard shadow pooled straight below rather than thrown sideways. An 8:1 ratio. Steep, overhead, interrogative.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787074603088-director-light_top.mp4"
+            },
+            {
+              "id": "light_low_key_practicals",
+              "label": "Low-key Practicals",
+              "phrase": "Lit by in-frame practicals only — a bare warm 2200K tungsten source plus distant window points — shot wide open at high ISO. Mostly darkness with small motivated pools of light, blooming hot sources with visible filaments, a 16:1 ratio, deep crushed shadows and no fill anywhere. Nothing lit that the frame cannot explain. Low-key, warm, motivated.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787068341051-light_low_key_practicals.mp4"
+            },
+            {
+              "id": "light_hard_noir",
+              "label": "Hard Noir",
+              "phrase": "Lit as hard noir: one hard low 3200K source at a steep side angle, fired through a slatted gobo, with black solids on the fill side. Razor-edged bars of light across faces and floors, a huge hard cast shadow thrown on the nearest surface, single pinpoint catchlights, a 16:1 ratio against unlit black. Chiaroscuro, theatrical, unforgiving.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787068347064-light_hard_noir.mp4"
+            },
+            {
+              "id": "light_moonlight",
+              "label": "Cool Moonlight",
+              "phrase": "Lit as hard moonlight: a large blue-silver source around 12000K from high and behind, with no warm fill and deep navy shadows. Cold hard rims on top edges, long hard-edged shadows, blue-white shards on anything wet, an 8:1 ratio, and any practical in frame reading as the lone warm amber accent. Cold, silver, nocturnal.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787068352533-light_moonlight.mp4"
+            },
+            {
+              "id": "light_neon_mixed",
+              "label": "Neon Mixed Light",
+              "phrase": "Lighting: two competing saturated sources of equal level — hard magenta from one side, cyan from the other — meeting across the subject with visible colour separation and a chalky desaturated seam where they overlap. Coloured speculars on every wet or glossy surface, colours that never blend. Nocturnal, saturated, neon-split.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787068357854-light_neon_mixed.mp4"
+            },
+            {
+              "id": "light_silhouette",
+              "label": "Silhouette",
+              "phrase": "Lit for silhouette: exposure set several stops down for a bright background source behind the subject, with no fill, no bounce and no rim of any kind. Foreground shapes render as pure featureless black cutouts with clean readable edges, even translucent materials going opaque, backgrounds clipping to white. A 100:1 ratio. Graphic, black-on-bright, shape only.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787068362432-light_silhouette.mp4"
+            },
+            {
+              "id": "light_commercial_softbox",
+              "label": "Commercial Softbox",
+              "phrase": "Lit as a beauty commercial: a large soft key softbox at a shallow three-quarter angle, a white fill card opposite for a clean 2:1 ratio, and a diffused hair light from behind for separation. Shadows soft to non-existent, highlights controlled and unclipped, texture fully resolved, 5600K and neutral. Flawless, glossy, catalogue-grade.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787068368659-light_commercial_softbox.mp4"
+            }
+          ],
+          "selection": "single"
+        },
+        {
+          "id": "lightingQuality",
+          "label": "Quality",
+          "kind": "preset",
+          "plugins": [
+            {
+              "id": "qual_very_soft",
+              "label": "Very Soft",
+              "phrase": "Lighting quality: a single key many times the size of the subject, a huge diffused source close in. Shadow edges are so gradual they cannot be located, transitions run several inches wide, speculars broaden into low sheens and surface texture flattens out. Wrapped, edgeless, shadowless.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787066932895-lightingQuality-qual_very_soft-silent.mp4"
+            },
+            {
+              "id": "qual_soft",
+              "label": "Soft",
+              "phrase": "Lighting quality: a single key roughly the size of the subject, softly diffused from three-quarter front. Shadows are clearly present but their edges grade over an inch or two, speculars stay broad and gentle, and texture reads without being raised. Flattering, gently graded, portrait-soft.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787066932914-lightingQuality-qual_soft-silent.mp4"
+            },
+            {
+              "id": "qual_medium",
+              "label": "Medium",
+              "phrase": "Lighting quality: a single key about half the size of the subject. Shadows have a defined edge with a narrow penumbra, form is clearly modelled, speculars are compact, and surface texture is legible without being exaggerated. Neutral, sculpted, honestly modelled.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787066933001-lightingQuality-qual_medium-silent.mp4"
+            },
+            {
+              "id": "qual_hard",
+              "label": "Hard",
+              "phrase": "Lighting quality: a small undiffused key from three-quarter front. Shadow edges are crisp and their shapes graphic, texture is raised across every surface, speculars are tight and bright, and falloff into shadow is fast. Crisp, hot, unforgiving.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787066932848-lightingQuality-qual_hard-silent.mp4"
+            },
+            {
+              "id": "qual_razor_hard",
+              "label": "Razor Hard",
+              "phrase": "Lighting quality: a point source, effectively a single small filament. Shadow edges land as hard as a cut with no penumbra at all, every pore, fibre and edge is raised into relief, and speculars blow out to pure white. Etched, brittle, sun-at-noon severe.",
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787066933075-lightingQuality-qual_razor_hard-silent.mp4"
+            }
+          ],
+          "selection": "single"
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "label": "Color",
+      "description": "Grade and palette",
+      "tabs": [
+        {
+          "id": "lookColor",
+          "label": "Color",
+          "kind": "preset",
+          "modelReference": {
+            "mode": "preview-frame",
+            "namePrefix": "palette"
+          },
+          "plugins": [
+            {
+              "id": "naturalistic_clean",
+              "label": "Naturalistic Clean",
+              "phrase": "Color grade: naturalistic clean. Accurate neutral white balance, saturation at unity, and no hue push in shadows, midtones or highlights. A normal contrast curve holds detail from a black point just above zero through a gentle highlight roll-off with nothing clipped and no cast anywhere. Honest, transparent, unstyled color.",
+              "paletteHexCodes": [
+                "#f2ece4",
+                "#c9a98d",
+                "#4a4f55",
+                "#ffffff",
+                "#121417"
+              ],
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787073913723-naturalistic_clean.mp4"
+            },
+            {
+              "id": "film_colors",
+              "label": "Film Colors",
+              "phrase": "Color grade: film colors, Kodak print-stock emulation. Warm neutral midtones, natural honest skin, subtle green shift in shadows, cyan tilt in the deepest blacks, soft filmic S-curve, creamy highlight roll-off, slightly restrained saturation. Organic photochemical printed color.",
+              "paletteHexCodes": [
+                "#e8a02a",
+                "#dd4436",
+                "#3fb27a",
+                "#ffffff",
+                "#0a0a24"
+              ],
+              "preview": "https://app-uploads.krea.ai/public/91b01492-4f2d-41a1-aed2-10c8ed3260d4-video.mp4"
+            },
+            {
+              "id": "warm_sunset",
+              "label": "Warm Sunset",
+              "phrase": "Color grade: warm sunset. Golden amber light throughout, orange-gold highlights, honeyed glowing skin tones, soft magenta-brown shadows, molten warm reflections, warm atmospheric haze. Rich saturated golden-hour warmth.",
+              "paletteHexCodes": [
+                "#f0c07a",
+                "#e8873f",
+                "#e2542b",
+                "#ffffff",
+                "#2a1508"
+              ],
+              "preview": "https://app-uploads.krea.ai/public/67c6af06-d407-44c8-a6cf-61e5eb0b9d5a-video.mp4"
+            },
+            {
+              "id": "cool_moonlight",
+              "label": "Cool Moonlight",
+              "phrase": "Color grade: cool moonlight. Silvery blue-white highlights, deep navy shadows, cool desaturated skin with a faint cyan cast, low overall saturation with warm practicals as the only accent, cold silver reflections, slightly lifted blacks. Serene nocturnal moonlit palette.",
+              "paletteHexCodes": [
+                "#b3bdf5",
+                "#5b8de8",
+                "#1f5fe0",
+                "#ffffff",
+                "#060b25"
+              ],
+              "preview": "https://app-uploads.krea.ai/public/9011cbeb-af62-4c84-9c32-bfb7d5e0c138-video.mp4"
+            },
+            {
+              "id": "teal_orange",
+              "label": "Teal & Orange",
+              "phrase": "Color grade: teal and orange. Warm orange-pushed skin tones separated hard from teal-cyan shifted shadows, sky and environment, punchy saturated contrast, teal-tinted blacks, warm highlights. Slick modern blockbuster complementary grade.",
+              "paletteHexCodes": [
+                "#35bfa4",
+                "#f0a03c",
+                "#e8802a",
+                "#ffffff",
+                "#0a1428"
+              ],
+              "preview": "https://app-uploads.krea.ai/public/e1e6b9bf-f7ec-412f-aefe-3998d155db51-video.mp4"
+            },
+            {
+              "id": "bleach_bypass",
+              "label": "Bleach Bypass",
+              "phrase": "Color grade: bleach bypass silver-retention look. Near-monochrome heavily drained color with only faint residual hue, harsh brutal contrast, crushed inky blacks, blown metallic silver-white highlights, thin steely midtones, hard etched texture. Gritty industrial bleached-out image.",
+              "paletteHexCodes": [
+                "#e8e8e8",
+                "#a8b4c0",
+                "#3f4a58",
+                "#ffffff",
+                "#0a0f1e"
+              ],
+              "preview": "https://app-uploads.krea.ai/public/3f174964-91fd-40a7-b2ea-b0d7b8502e5d-video.mp4"
+            },
+            {
+              "id": "neon_night",
+              "label": "Neon Night",
+              "phrase": "Color grade: neon night. Electric magenta and hot pink highlights, glowing cyan midtones, deep blue-black shadows, saturated neon spill wrapping the subject in pink and cyan gradients, blooming practicals, long saturated reflections. High-saturation cyberpunk night palette.",
+              "paletteHexCodes": [
+                "#e8318f",
+                "#35c8e0",
+                "#9b3ee8",
+                "#ffffff",
+                "#0a0a24"
+              ],
+              "preview": "https://app-uploads.krea.ai/public/fea13fcb-536c-41cc-a68e-ca9842a095d4-video.mp4"
+            },
+            {
+              "id": "static_noon",
+              "label": "Static Noon",
+              "phrase": "Color grade and lighting: static noon. Flat harsh overhead midday daylight at neutral 5600K, hard-edged short shadows directly beneath subjects, bright glare on reflective surfaces, blown white sky, clinically neutral color with no warm or cool bias, high contrast with flat midtones, unflatteringly clear texture.",
+              "paletteHexCodes": [
+                "#f2d95c",
+                "#eda43a",
+                "#d9d9d9",
+                "#ffffff",
+                "#0a0a24"
+              ],
+              "preview": "https://app-uploads.krea.ai/public/760fe582-e195-4f25-a536-1e17def05b15-video.mp4"
+            },
+            {
+              "id": "bleached_warm",
+              "label": "Bleached Warm",
+              "phrase": "Color grade: bleached warm. Saturation drained to around forty percent, midtone contrast scooped flat, highlights lifted and softened until they blow to chalky white, and blacks raised to a warm sandy grey so nothing lands near zero. A fine dusty yellow cast runs across the whole range. Parched, faded, sun-struck.",
+              "paletteHexCodes": [
+                "#f5ead6",
+                "#d8c1a1",
+                "#9a8468",
+                "#ffffff",
+                "#3a3229"
+              ],
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787066923974-lookColor-bleached_warm-silent.mp4"
+            },
+            {
+              "id": "sodium_decay",
+              "label": "Sodium Decay",
+              "phrase": "Color grade: sodium decay. Blue and green channels crushed nearly to zero so the entire image collapses toward a single amber-orange hue around 1800K, highlights clipping hot and hueless, midtones compressed into a narrow brown-orange band, shadows murky brown instead of neutral black. Monochromatic sodium-vapour night.",
+              "paletteHexCodes": [
+                "#ffcf6b",
+                "#d1791f",
+                "#6b3a10",
+                "#ffffff",
+                "#1a0f04"
+              ],
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787066923858-lookColor-sodium_decay-silent.mp4"
+            },
+            {
+              "id": "cold_steel",
+              "label": "Cold Steel",
+              "phrase": "Color grade: cold steel. Desaturated to roughly thirty percent with the red channel pulled hardest and white balance dragged cold into blue-grey, steep midtone contrast, blacks crushed with no recoverable shadow detail, and hard cool speculars at the top of the curve. Metallic, clinical, unsentimental.",
+              "paletteHexCodes": [
+                "#d7e2ea",
+                "#7e91a2",
+                "#313d4a",
+                "#ffffff",
+                "#060a10"
+              ],
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787066923961-lookColor-cold_steel-silent.mp4"
+            },
+            {
+              "id": "warm_pastel",
+              "label": "Warm Pastel",
+              "phrase": "Color grade: warm pastel. Saturation around half with the remaining hues pushed warm toward peach and cream, blacks lifted into a milky warm grey so nothing reaches true black, and a soft curve with a long low-contrast roll into the highlights and no hard clipping. Airy, quiet, gentle.",
+              "paletteHexCodes": [
+                "#fdeee1",
+                "#f2c9ad",
+                "#c99a8e",
+                "#ffffff",
+                "#4a3c39"
+              ],
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787066923807-lookColor-warm_pastel-silent.mp4"
+            },
+            {
+              "id": "candy_pink",
+              "label": "Candy Pink",
+              "phrase": "Color grade: candy pink. High-key pastel bubblegum wash, pink and lilac highlights, cotton-candy rose midtones, soft powder-blue shadows, heavily lifted blacks, low airy contrast, porcelain rosy skin. Sweet playful saccharine pastel palette.",
+              "paletteHexCodes": [
+                "#f3a8cc",
+                "#ee7ab8",
+                "#e857a8",
+                "#ffffff",
+                "#12061e"
+              ],
+              "preview": "https://app-uploads.krea.ai/public/af4ee73b-e1dd-4d79-aa8f-a8f5e212e855-video.mp4"
+            },
+            {
+              "id": "cool_desaturated",
+              "label": "Cool Desaturated",
+              "phrase": "Color grade: cool desaturated. Saturation reduced to roughly forty-five percent with an even blue-grey bias through shadows and midtones, a flat near-linear curve holding highlights short of white, and a lifted cool black point that retains full shadow detail. Restrained, muted, deliberately undramatic.",
+              "paletteHexCodes": [
+                "#dfe3e6",
+                "#a2adb4",
+                "#5d6a72",
+                "#ffffff",
+                "#1e262b"
+              ],
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787066928213-lookColor-cool_desaturated-silent.mp4"
+            },
+            {
+              "id": "soft_palette",
+              "label": "Soft Palette",
+              "phrase": "Color grade: soft palette. Muted pastel range of cream, oatmeal, dusty rose and pale sage, very low contrast, gentle desaturation, soft ivory highlights, warm grey shadows, calm even skin with no strong hue push. Quiet airy tonally unified editorial look.",
+              "paletteHexCodes": [
+                "#f2d8dd",
+                "#dbe6f5",
+                "#f0dcb0",
+                "#ffffff",
+                "#0a0a24"
+              ],
+              "preview": "https://app-uploads.krea.ai/public/e8b50f34-41ce-422b-b3e3-7c1bdcd84ad8-video.mp4"
+            },
+            {
+              "id": "nostalgic_blue",
+              "label": "Nostalgic Blue",
+              "phrase": "Color grade: nostalgic blue. Faded cyan-blue wash over the whole image, milky lifted blacks, slightly yellowed aged highlights, low soft contrast, muted saturation, cooled pallid skin. Sun-faded 1990s photo-album memory look.",
+              "paletteHexCodes": [
+                "#7fb0ea",
+                "#5a92e8",
+                "#2f6fe0",
+                "#ffffff",
+                "#060b25"
+              ],
+              "preview": "https://app-uploads.krea.ai/public/e51a5ce0-a247-4eb2-9fcc-34a5d9240ac7-video.mp4"
+            },
+            {
+              "id": "rich_primary",
+              "label": "Rich Primary Colors",
+              "phrase": "Color grade: rich primary colors. Chroma pushed well past unity but hue-selectively, so reds, blues and greens stay pure and separated with no global cast and whites protected as neutral. Punchy contrast, dense loaded midtones and a firm black point at the base. Poster-bright, graphic, high-chroma.",
+              "paletteHexCodes": [
+                "#ffcc00",
+                "#e02020",
+                "#0a53d8",
+                "#ffffff",
+                "#0b0b0d"
+              ],
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787066928793-lookColor-rich_primary-silent.mp4"
+            },
+            {
+              "id": "faded_print",
+              "label": "Faded Print",
+              "phrase": "Color grade: faded print. Magenta dye almost entirely gone so reds drain away, cyan surviving to tint midtones and shadows blue-green, yellow staining the highlights to aged cream, and the black point lifted milky under a sagging low-contrast curve. Uneven, degraded, sun-rotted dye.",
+              "paletteHexCodes": [
+                "#efe6c9",
+                "#b9c9bd",
+                "#7d9490",
+                "#ffffff",
+                "#5a5442"
+              ],
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787066928639-lookColor-faded_print-silent.mp4"
+            },
+            {
+              "id": "vintage_sepia",
+              "label": "Vintage Sepia",
+              "phrase": "Color grade: vintage sepia. Near-monochrome warm brown tone scale with cream-amber highlights, tobacco midtones and deep chocolate shadows, only a ghost of residual color, softly faded aged-print contrast, mild lift and gentle vignette. Antique archival look.",
+              "paletteHexCodes": [
+                "#d08b3f",
+                "#a8551f",
+                "#6e2f1c",
+                "#ffffff",
+                "#2a1509"
+              ],
+              "preview": "https://app-uploads.krea.ai/public/65649fb1-cc8a-4df4-ba3d-25daddfad649-video.mp4"
+            },
+            {
+              "id": "day_for_night",
+              "label": "Day-for-night",
+              "phrase": "Color grade: day-for-night. Exposure pulled roughly two and a half stops down with a hard blue shift, cool desaturated midtones, deep blue-tinted blacks that are never neutral, and a bright hard key preserved as moonlight with crisp cool speculars and skies dark but never flat black. Artificial moonlit night.",
+              "paletteHexCodes": [
+                "#9fc0e0",
+                "#33506e",
+                "#16233a",
+                "#ffffff",
+                "#05070e"
+              ],
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787066928738-lookColor-day_for_night-silent.mp4"
+            },
+            {
+              "id": "classic_bw",
+              "label": "Classic B&W",
+              "phrase": "Color grade: classic black and white. Full-range panchromatic monochrome with a gentle filmic S-curve — contrast placed in the midtones, blacks deep but open and still holding detail, whites stopping just short of clipping, and greys dead neutral with no toning at either end. Honest, even, silver-grey photography.",
+              "paletteHexCodes": [
+                "#ededed",
+                "#9a9a9a",
+                "#3c3c3c",
+                "#ffffff",
+                "#0d0d0d"
+              ],
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787066928660-lookColor-classic_bw-silent.mp4"
+            },
+            {
+              "id": "silver_rich_bw",
+              "label": "Silver-rich B&W",
+              "phrase": "Color grade: silver-rich black and white. Dense monochrome with very deep glossy blacks, hard-compressed high-separation midtones, and bright halating silver highlights, the greys carrying a faint cool metallic sheen and no residual colour anywhere in the range. Heavy, glossy, darkroom-print density.",
+              "paletteHexCodes": [
+                "#fbfcfd",
+                "#6e767c",
+                "#1a1e22",
+                "#ffffff",
+                "#010203"
+              ],
+              "preview": "https://app-uploads.krea.ai/bc1e4531-5a4a-4202-8dcd-c30ec828a7b6/1787066928903-lookColor-silver_rich_bw-silent.mp4"
+            },
+            {
+              "id": "black_gloss",
+              "label": "Black Gloss",
+              "phrase": "Color grade: black gloss. Near-monochrome high contrast with inky absolute blacks, cool silver-grey midtones, hard glossy specular highlights, lacquered reflective wet surfaces, only a trace of residual color, sharp graphic edges. Sleek high-fashion editorial sheen.",
+              "paletteHexCodes": [
+                "#1a1f26",
+                "#3a4450",
+                "#23282e",
+                "#ffffff",
+                "#06080f"
+              ],
+              "preview": "https://app-uploads.krea.ai/public/0764b63f-6ef1-4e8e-a2d7-873fafb090ed-video.mp4"
+            }
+          ],
+          "selection": "single"
+        }
+      ]
+    }
+  ],
+  "movementIntensityBands": [
+    {
+      "max": 19,
+      "label": "Subtle",
+      "phrase": "dialed to barely perceptible — the smallest, gentlest version of this move that still reads on screen"
+    },
+    {
+      "max": 39,
+      "label": "Gentle",
+      "phrase": "dialed down — gentler, smaller, and slower than usual, restrained and smooth"
+    },
+    {
+      "max": 60,
+      "label": "Moderate",
+      "phrase": null
+    },
+    {
+      "max": 80,
+      "label": "Strong",
+      "phrase": "dialed up — faster, larger, and more forceful than usual, confident and pronounced"
+    },
+    {
+      "max": 100,
+      "label": "Extreme",
+      "phrase": "dialed to the extreme — as fast, as large, and as forceful as this move can be while staying continuous"
+    }
+  ],
+  "promptTokens": {
+    "preset": "<<cp:{tabId}:{presetId}>>",
+    "movement": "<<mv:{movementId}>> or <<mv:{movementId}:{intensity0to100}>>"
+  }
+}
