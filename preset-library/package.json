@@ -7,8 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "test": "vitest run",
-    "typecheck": "tsc -b",
-    "previews:jobs": "vite-node scripts/preview-jobs.ts"
+    "typecheck": "tsc -b"
   },
   "dependencies": {
     "react": "^18.3.1",
