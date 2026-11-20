@@ -30,9 +30,28 @@ export function tileBackground(tab: Tab, preset: Preset): string {
   return `radial-gradient(120% 90% at 20% 15%, hsl(${h} 45% 34%) 0%, hsl(${(h + 30) % 360} 35% 16%) 55%, hsl(${h} 25% 8%) 100%)`;
 }
 
+/**
+ * Tile stills bundled with the app, keyed "<tabId>__<presetId>". Dropping a file into
+ * src/assets/previews/ is all it takes for a tile to show it (`npm run previews:tiles` builds them
+ * from previews/posters/). A preset's own `preview` data, when set, wins over these.
+ */
+const LOCAL_STILLS = Object.fromEntries(
+  Object.entries(import.meta.glob<string>("../assets/previews/*.jpg", { eager: true, query: "?url", import: "default" })).map(
+    ([path, url]) => [path.slice(path.lastIndexOf("/") + 1, -".jpg".length), url],
+  ),
+);
+
+/** The still a tile shows, if it has one. */
+export function tileStill(tab: Tab, preset: Preset): string | undefined {
+  return preset.preview?.poster ?? LOCAL_STILLS[`${tab.id}__${preset.id}`];
+}
+
 export function TileMedia({ tab, preset }: { tab: Tab; preset: Preset }) {
   if (preset.preview?.video)
     return <video className="tile-media" src={preset.preview.video} poster={preset.preview.poster} muted loop autoPlay playsInline />;
+  const still = tileStill(tab, preset);
+  // Decorative: the tile's button already carries the preset's name.
+  if (still) return <img className="tile-media" src={still} alt="" loading="lazy" />;
   return (
     <div className="tile-media" style={{ background: tileBackground(tab, preset) }}>
       {tab.kind === "movement" ? <MoveGlyph id={preset.id} /> : <span className="tile-mono">{monogram(preset.label)}</span>}

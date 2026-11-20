@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "test": "vitest run",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "previews:tiles": "mkdir -p src/assets/previews && for f in previews/posters/*.png; do sips -Z 640 -s format jpeg -s formatOptions 80 \"$f\" --out \"src/assets/previews/$(basename \"${f%.png}\").jpg\" >/dev/null; done && ls src/assets/previews | wc -l"
   },
   "dependencies": {
     "react": "^18.3.1",
