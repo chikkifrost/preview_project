@@ -418,6 +418,12 @@ describe("structured prompts", () => {
     expect(r.references.map((x) => x.role)).toEqual(["character", "location", "style-reference"]);
   });
 
+  it("names the prop after the character and location", () => {
+    const r = compilePrompt(index, { prompt: "x", selection: {}, userReferences: ["character", "location", "prop"] });
+    expect(r.text).toContain("@Image 3 is the prop: keep its shape, colour and details exactly.");
+    expect(r.references.map((x) => x.slot)).toEqual([1, 2, 3]);
+  });
+
   it("adds reference lines to the keyframe still only", () => {
     const kf = compileKeyframe(index, { prompt: "she turns", selection: {}, userReferences: ["character"] });
     expect(kf.still.text.startsWith("@Image 1 is the character:")).toBe(true);

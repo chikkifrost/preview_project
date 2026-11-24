@@ -74,17 +74,19 @@ export interface CompiledPart {
 }
 
 /** An image the user attaches to say who or where; the prompt then names it instead of describing it. */
-export type UserReferenceRole = "character" | "location";
+export type UserReferenceRole = "character" | "location" | "prop";
 
 /** Opening line per user reference, tested on Nano Banana Pro via Higgsfield (Nov 2026). `@Image N` = attach order. */
 export const REFERENCE_LINES: Record<UserReferenceRole, (tag: string) => string> = {
   character: (tag) => `${tag} is the character: keep their face, hair and outfit exactly.`,
   location: (tag) => `${tag} is the location: use it only to know what the place looks like; set the camera as described below.`,
+  // Not yet tested on Nano Banana Pro, unlike the two lines above.
+  prop: (tag) => `${tag} is the prop: keep its shape, colour and details exactly.`,
 };
 
 export interface ModelReference {
   /**
-   * character / location: an image the user attaches, named in the prompt as `@Image N` (N = `slot`).
+   * character / location / prop: an image the user attaches, named in the prompt as `@Image N` (N = `slot`).
    * style-reference: a preset's preview frame, sent to steer the look (colour grades).
    * start-frame: the image the video must begin on (keyframe step 2: the step-1 still).
    */

@@ -48,7 +48,8 @@ const isSelection = (v: unknown): v is Selection =>
 const isIntensities = (v: unknown): v is Intensities => isRecord(v) && Object.values(v).every((n) => typeof n === "number");
 const isPresetList = (v: unknown): v is Preset[] =>
   Array.isArray(v) && v.every((p) => isRecord(p) && isString(p.id) && isString(p.label) && isString(p.phrase));
-const REF_ROLES: UserReferenceRole[] = ["character", "location"];
+const REF_ROLES: UserReferenceRole[] = ["character", "location", "prop"];
+const REF_LABELS: Record<UserReferenceRole, string> = { character: "Character image", location: "Location image", prop: "Prop image" };
 const isRefList = (v: unknown): v is UserReferenceRole[] =>
   Array.isArray(v) && v.every((r) => REF_ROLES.some((role) => role === r));
 const isBundleList = (v: unknown): v is Bundle[] =>
@@ -243,7 +244,7 @@ export default function App() {
               <span className="muted small">Attaching</span>
               {REF_ROLES.map((role) => (
                 <button key={role} className={`preset-btn small ${userReferences.includes(role) ? "on" : ""}`} aria-pressed={userReferences.includes(role)} onClick={() => toggleRef(role)}>
-                  {role === "character" ? "Character image" : "Location image"}
+                  {REF_LABELS[role]}
                 </button>
               ))}
             </div>
