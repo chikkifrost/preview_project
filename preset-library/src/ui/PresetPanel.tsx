@@ -19,7 +19,7 @@ import {
   type Selection,
   type Tab,
 } from "../library";
-import { ApertureDiagram, FocalDiagram, TileMedia } from "./art";
+import { ApertureDiagram, FocalDiagram, TileMedia, tileStill } from "./art";
 import { STEP_SHORT, STEP_TITLE, type Mode } from "./mode";
 import { isString, useStoredState } from "./storage";
 
@@ -267,10 +267,17 @@ function SliderTab({
   const stops: (Preset | null)[] = [null, ...tab.presets];
   const pos = Math.max(0, stops.findIndex((s) => (s?.id ?? null) === value));
   const current = stops[pos];
+  const still = current ? tileStill(tab, current) : undefined;
   return (
     <section id={tabAnchor(tab.id)} className="slider-tab">
       <div className="slider-visual">
-        {tab.id === "lensFocal" ? <FocalDiagram presetId={value} /> : <ApertureDiagram presetId={value} />}
+        {still ? (
+          <img className="slider-still" src={still} alt={`${current?.label} preview`} />
+        ) : tab.id === "lensFocal" ? (
+          <FocalDiagram presetId={value} />
+        ) : (
+          <ApertureDiagram presetId={value} />
+        )}
         <p className="slider-phrase">{(mode === "image" ? current?.stillPhrase ?? current?.phrase : current?.phrase) ?? "Auto — the model chooses."}</p>
       </div>
       <div className="slider-row">
