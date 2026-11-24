@@ -13,13 +13,13 @@
     "lensFocal",
     "lensAperture",
     "lookOptics",
-    "lookCapture",
-    "lookTexture",
     "moveShot",
     "movePath",
     "moveTime",
     "lightSetup",
     "lightQuality",
+    "lookCapture",
+    "lookTexture",
     "colorGrade"
   ],
   "intensityBands": [

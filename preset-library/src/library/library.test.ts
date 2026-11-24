@@ -395,3 +395,38 @@ describe("keyframe → video", () => {
     expect([...r.still.warnings, ...r.motion.warnings]).toEqual([]);
   });
 });
+
+describe("structured prompts", () => {
+  it("leads with one line per attached image, then the action, then preset sentences verbatim", () => {
+    const r = compilePrompt(index, {
+      prompt: "She stands in a pale-concrete atrium hall, looking just past the camera",
+      selection: { frameSize: ["size_close"] },
+      output: "image",
+      userReferences: ["character"],
+    });
+    const close = tab("frameSize").presets.find((p) => p.id === "size_close")!.phrase;
+    expect(r.text).toBe(
+      `@Image 1 is the character: keep their face, hair and outfit exactly. She stands in a pale-concrete atrium hall, looking just past the camera. ${close}`,
+    );
+    expect(r.references).toEqual([{ role: "character", slot: 1, label: "@Image 1" }]);
+  });
+
+  it("numbers images in attach order and puts them before preview-frame references", () => {
+    const r = compilePrompt(index, { prompt: "x", selection: { colorGrade: ["grade_neon"] }, userReferences: ["character", "location"] });
+    expect(r.text.startsWith("@Image 1 is the character:")).toBe(true);
+    expect(r.text).toContain("@Image 2 is the location:");
+    expect(r.references.map((x) => x.role)).toEqual(["character", "location", "style-reference"]);
+  });
+
+  it("adds reference lines to the keyframe still only", () => {
+    const kf = compileKeyframe(index, { prompt: "she turns", selection: {}, userReferences: ["character"] });
+    expect(kf.still.text.startsWith("@Image 1 is the character:")).toBe(true);
+    expect(kf.motion.text).not.toContain("@Image");
+  });
+
+  it("puts light before film format and texture, and colour last", () => {
+    const selection = { colorGrade: ["grade_bw"], lookTexture: ["texture_grain"], lightSetup: ["light_practicals"], frameSize: ["size_wide"] };
+    const r = compilePrompt(index, { prompt: "x", selection, output: "image" });
+    expect(r.parts.map((p) => p.tabId)).toEqual(["frameSize", "lightSetup", "lookTexture", "colorGrade"]);
+  });
+});

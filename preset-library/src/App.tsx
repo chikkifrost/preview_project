@@ -25,6 +25,7 @@ import {
   type Preset,
   type Section,
   type Selection,
+  type UserReferenceRole,
 } from "./library";
 import { PresetPanel, SectionIcon, type PanelActions } from "./ui/PresetPanel";
 import { MODES, STEP_SHORT, STEP_TITLE, type Mode } from "./ui/mode";
@@ -47,6 +48,9 @@ const isSelection = (v: unknown): v is Selection =>
 const isIntensities = (v: unknown): v is Intensities => isRecord(v) && Object.values(v).every((n) => typeof n === "number");
 const isPresetList = (v: unknown): v is Preset[] =>
   Array.isArray(v) && v.every((p) => isRecord(p) && isString(p.id) && isString(p.label) && isString(p.phrase));
+const REF_ROLES: UserReferenceRole[] = ["character", "location"];
+const isRefList = (v: unknown): v is UserReferenceRole[] =>
+  Array.isArray(v) && v.every((r) => REF_ROLES.some((role) => role === r));
 const isBundleList = (v: unknown): v is Bundle[] =>
   Array.isArray(v) && v.every((b) => isRecord(b) && isString(b.id) && isString(b.label) && isSelection(b.selection));
 
@@ -65,6 +69,8 @@ export default function App() {
   const [intensities, setIntensities] = useStoredState<Intensities>("pl:intensities", {}, isIntensities);
   const [palettes, setPalettes] = useStoredState<Preset[]>("pl:palettes", [], isPresetList);
   const [looks, setLooks] = useStoredState<Bundle[]>("pl:looks", [], isBundleList);
+  /** Images the user will attach; kept in REF_ROLES order so @Image numbers stay stable. */
+  const [userReferences, setUserReferences] = useStoredState<UserReferenceRole[]>("pl:refs", [], isRefList);
   const [open, setOpen] = useState<Section["id"] | null>(null);
   /** Tab the open panel should show; `n` makes a repeat click on the same chip count as a new request. */
   const [focus, setFocus] = useState<{ tabId: string; n: number } | null>(null);
@@ -92,15 +98,15 @@ export default function App() {
 
   const steps: Step[] = useMemo(() => {
     if (mode === "keyframe") {
-      const kf = compileKeyframe(index, { prompt, motionPrompt, selection, intensities });
+      const kf = compileKeyframe(index, { prompt, motionPrompt, selection, intensities, userReferences });
       return [
         { key: "still", title: "Step 1 · Keyframe still", hint: "Send to your image model.", result: kf.still },
         { key: "motion", title: "Step 2 · Motion", hint: "Send to your video model with the step 1 image as the start frame.", result: kf.motion },
       ];
     }
-    const result = compilePrompt(index, { prompt, selection, intensities, output: mode });
+    const result = compilePrompt(index, { prompt, selection, intensities, output: mode, userReferences });
     return [{ key: mode, title: mode === "image" ? "Image prompt" : "Video prompt", hint: "", result }];
-  }, [index, mode, prompt, motionPrompt, selection, intensities]);
+  }, [index, mode, prompt, motionPrompt, selection, intensities, userReferences]);
 
   // A removed move forgets its strength, so picking it again starts at the default.
   useEffect(() => {
@@ -163,7 +169,9 @@ export default function App() {
 
   const sectionCount = (s: Section) => s.groups.flatMap((g) => g.tabs).reduce((n, t) => n + (selection[t.id]?.length ?? 0), 0);
   const openSection = index.library.sections.find((s) => s.id === open);
-  const payload = { mode, prompt, ...(mode === "keyframe" && motionPrompt.trim() ? { motionPrompt } : {}), selection, intensities };
+  const toggleRef = (role: UserReferenceRole) =>
+    setUserReferences((refs) => REF_ROLES.filter((r) => (r === role ? !refs.includes(r) : refs.includes(r))));
+  const payload = { mode, prompt, ...(userReferences.length ? { userReferences } : {}), ...(mode === "keyframe" && motionPrompt.trim() ? { motionPrompt } : {}), selection, intensities };
   // "@word" left in the text was never turned into a preset; it would reach the model as-is.
   const typed = mode === "keyframe" ? `${prompt} ${motionPrompt}` : prompt;
   const notes = [...new Set([...typed.matchAll(/(?:^|\s)(@[\w/.-]+)/g)].map((m) => m[1]))].map(
@@ -231,13 +239,24 @@ export default function App() {
               </p>
             )}
 
+            <div className="ref-row" role="group" aria-label="Attached images">
+              <span className="muted small">Attaching</span>
+              {REF_ROLES.map((role) => (
+                <button key={role} className={`preset-btn small ${userReferences.includes(role) ? "on" : ""}`} aria-pressed={userReferences.includes(role)} onClick={() => toggleRef(role)}>
+                  {role === "character" ? "Character image" : "Location image"}
+                </button>
+              ))}
+            </div>
+
             <PromptInput
               value={prompt}
               onChange={setPrompt}
               index={index}
               mode={mode}
               placeholder={
-                mode === "keyframe"
+                userReferences.length
+                  ? "Describe only the action. The attached images already show who and where. Type @ to add a preset"
+                  : mode === "keyframe"
                   ? "Describe the first frame: subject, setting, the moment. Type @ to add a preset"
                   : "Describe the shot. Type @ to add a preset, e.g. @85mm or @neon"
               }
@@ -395,7 +414,7 @@ function Inspector({
   /** Problems with what was typed, shown with the compile warnings. */
   notes: string[];
   steps: Step[];
-  payload: { mode: Mode; prompt: string; motionPrompt?: string; selection: Selection; intensities: Intensities };
+  payload: { mode: Mode; prompt: string; motionPrompt?: string; userReferences?: UserReferenceRole[]; selection: Selection; intensities: Intensities };
   index: ReturnType<typeof indexLibrary>;
 }) {
   const [view, setView] = useState<"prompt" | "parts" | "json">("prompt");
@@ -479,7 +498,9 @@ function Inspector({
                 <h3>Image references</h3>
                 {result.references.map((r) => (
                   <p key={r.presetId ?? r.role} className="muted">
-                    {r.role === "start-frame"
+                    {r.slot
+                      ? `${r.label}: attach your ${r.role} image as image ${r.slot}.`
+                      : r.role === "start-frame"
                       ? "Start frame: attach the image generated in step 1."
                       : `${r.label}: send the preview frame with the prompt${r.image ? "" : " (no preview media yet)"}`}
                   </p>
