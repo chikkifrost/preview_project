@@ -254,7 +254,7 @@
                 {
                   "id": "size_extreme_wide",
                   "label": "Extreme Wide",
-                  "phrase": "Framed as an extreme wide shot: the subject is a small figure inside a vast environment, the setting dominating the frame and establishing scale and place."
+                  "phrase": "Framed as an extreme wide shot from far away: the subject is a tiny distant figure, about a twentieth of the frame's height, the vast environment dominating the frame and establishing scale and place."
                 },
                 {
                   "id": "size_wide",
@@ -269,12 +269,12 @@
                 {
                   "id": "size_medium",
                   "label": "Medium Shot",
-                  "phrase": "Framed as a medium shot: the subject seen from the waist up, a natural conversational distance that balances expression and gesture."
+                  "phrase": "Framed as a medium shot: the frame cuts at the subject's waist, at the belt line, their hips and legs out of frame, a natural conversational distance that balances expression and gesture."
                 },
                 {
                   "id": "size_medium_close",
                   "label": "Medium Close-Up",
-                  "phrase": "Framed as a medium close-up: the subject seen from the chest up, their face the clear focus with the shoulders and a little background around it."
+                  "phrase": "Framed as a medium close-up: the frame cuts at mid-chest, the subject's waist and arms below the chest out of frame, their face the clear focus with the shoulders and a little background around it."
                 },
                 {
                   "id": "size_close",
