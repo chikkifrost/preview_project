@@ -147,6 +147,20 @@ input[type="range"] { accent-color: var(--accent); }
 @media (max-width: 760px) { .slider-visual { grid-template-columns: 1fr; } }
 .slider-phrase { color: var(--muted); line-height: 1.5; margin: 0; font-size: 13px; }
 .slider-still { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; display: block; }
+/* Focal length: a large still with the field of view drawn on it, beside a card with the angle. */
+.focal-visual { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(200px, 1fr); gap: 16px; align-items: stretch; }
+.focal-hero { position: relative; margin: 0; width: 100%; height: auto; align-self: center; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--surface-3); border: 1px solid var(--line); }
+.focal-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.focal-hero-empty { display: grid; place-items: center; height: 100%; padding: 8% 18%; }
+.fov-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.fov-ray { fill: none; stroke: #ffffffd9; stroke-width: .45; stroke-dasharray: 2 1.6; }
+.fov-arc { fill: none; stroke: color-mix(in srgb, var(--camera) 75%, #fff); stroke-width: .9; }
+.fov-label { fill: #fff; font-size: 7px; font-weight: 700; letter-spacing: .02em; paint-order: stroke; stroke: #0008; stroke-width: 1.2px; }
+.focal-card { background: var(--surface-3); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.focal-deg { font-size: 26px; font-weight: 700; text-align: center; line-height: 1; }
+.focal-card .diagram { max-width: 220px; margin: 0 auto; }
+.diagram-guide { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; }
+@media (max-width: 760px) { .focal-visual { grid-template-columns: 1fr; } }
 .diagram { width: 100%; height: auto; }
 .diagram-fill { fill: color-mix(in srgb, var(--camera) 30%, transparent); stroke: var(--camera); stroke-width: 1.5; }
 .diagram-fill-strong { fill: var(--bg); stroke: var(--camera); stroke-width: 1.5; transition: all .25s; }

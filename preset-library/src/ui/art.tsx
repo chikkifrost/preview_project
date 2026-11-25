@@ -107,18 +107,50 @@ const FOCAL_DEG: Record<string, number> = {
   focal_10mm: 130, focal_18mm: 100, focal_28mm: 75, focal_40mm: 56, focal_50mm: 46, focal_85mm: 28, focal_135mm: 18, focal_macro: 24,
 };
 
-/** Field-of-view wedge for the focal length slider. */
-export function FocalDiagram({ presetId }: { presetId: string | null }) {
-  const deg = presetId ? FOCAL_DEG[presetId] ?? 46 : 60;
+/** Horizontal field of view, in degrees, for a focal length preset (null = Auto). */
+export function focalDegrees(presetId: string | null): number | null {
+  return presetId ? FOCAL_DEG[presetId] ?? 46 : null;
+}
+
+/** Field-of-view wedge for the focal length slider. `bare` drops the caption (the card shows the angle). */
+export function FocalDiagram({ presetId, bare = false }: { presetId: string | null; bare?: boolean }) {
+  const deg = focalDegrees(presetId) ?? 60;
   const r = 110;
   const a = ((deg / 2) * Math.PI) / 180;
   const x = Math.sin(a) * r;
   const y = Math.cos(a) * r;
+  // Dashed guides carry the wedge's edges past the arc, as on a lens chart.
+  const gx = Math.sin(a) * (r + 22);
+  const gy = Math.cos(a) * (r + 22);
   return (
-    <svg viewBox="-130 -20 260 140" className="diagram" aria-hidden="true">
+    <svg viewBox={bare ? "-130 -12 260 132" : "-130 -20 260 140"} className="diagram" aria-hidden="true">
+      {bare && (
+        <path d={`M${-x} ${110 - y} L${-gx} ${110 - gy} M${x} ${110 - y} L${gx} ${110 - gy}`} className="diagram-guide" />
+      )}
       <path d={`M0 110 L${-x} ${110 - y} A${r} ${r} 0 0 1 ${x} ${110 - y} Z`} className="diagram-fill" style={{ transition: "d .3s" }} />
       <rect x="-12" y="104" width="24" height="14" rx="3" className="diagram-solid" />
-      <text x="0" y="-4" textAnchor="middle" className="diagram-text">{presetId ? `${deg}° field of view` : "Auto"}</text>
+      {!bare && <text x="0" y="-4" textAnchor="middle" className="diagram-text">{presetId ? `${deg}° field of view` : "Auto"}</text>}
+    </svg>
+  );
+}
+
+/**
+ * Field-of-view guides drawn over a focal length still: two dashed rays from the camera at the
+ * bottom centre, an arc between them and the angle as a label. The viewBox matches the still's
+ * 16:9 frame, so the angle is drawn true.
+ */
+export function FovOverlay({ deg }: { deg: number }) {
+  const a = ((deg / 2) * Math.PI) / 180;
+  const cx = 80;
+  const cy = 92;
+  const ray = 120;
+  const r = 70;
+  const end = (len: number, side: 1 | -1) => `${cx + side * Math.sin(a) * len} ${cy - Math.cos(a) * len}`;
+  return (
+    <svg className="fov-overlay" viewBox="0 0 160 90" aria-hidden="true">
+      <path d={`M${cx} ${cy} L${end(ray, -1)} M${cx} ${cy} L${end(ray, 1)}`} className="fov-ray" />
+      <path d={`M${end(r, -1)} A${r} ${r} 0 0 1 ${end(r, 1)}`} className="fov-arc" />
+      <text x={cx} y="10" textAnchor="middle" className="fov-label">{deg}° FOV</text>
     </svg>
   );
 }

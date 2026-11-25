@@ -19,7 +19,7 @@ import {
   type Selection,
   type Tab,
 } from "../library";
-import { ApertureDiagram, FocalDiagram, TileMedia, tileStill } from "./art";
+import { ApertureDiagram, FocalDiagram, focalDegrees, FovOverlay, TileMedia, tileStill } from "./art";
 import { STEP_SHORT, STEP_TITLE, type Mode } from "./mode";
 import { isString, useStoredState } from "./storage";
 
@@ -268,8 +268,32 @@ function SliderTab({
   const pos = Math.max(0, stops.findIndex((s) => (s?.id ?? null) === value));
   const current = stops[pos];
   const still = current ? tileStill(tab, current) : undefined;
+  const phrase = (mode === "image" ? current?.stillPhrase ?? current?.phrase : current?.phrase) ?? "Auto — the model chooses.";
+  const deg = tab.id === "lensFocal" ? focalDegrees(value) : null;
   return (
     <section id={tabAnchor(tab.id)} className="slider-tab">
+      {tab.id === "lensFocal" ? (
+        // Large still with the field of view drawn over it, beside a card with the angle and wording.
+        <div className="focal-visual">
+          <figure className="focal-hero">
+            {still ? (
+              <>
+                <img src={still} alt={`${current?.label} preview`} />
+                {deg !== null && <FovOverlay deg={deg} />}
+              </>
+            ) : (
+              <div className="focal-hero-empty">
+                <FocalDiagram presetId={value} />
+              </div>
+            )}
+          </figure>
+          <aside className="focal-card">
+            <strong className="focal-deg">{deg !== null ? `${deg}°` : "Auto"}</strong>
+            <FocalDiagram presetId={value} bare />
+            <p className="slider-phrase">{phrase}</p>
+          </aside>
+        </div>
+      ) : (
       <div className="slider-visual">
         {still ? (
           <img className="slider-still" src={still} alt={`${current?.label} preview`} />
@@ -278,8 +302,9 @@ function SliderTab({
         ) : (
           <ApertureDiagram presetId={value} />
         )}
-        <p className="slider-phrase">{(mode === "image" ? current?.stillPhrase ?? current?.phrase : current?.phrase) ?? "Auto — the model chooses."}</p>
+        <p className="slider-phrase">{phrase}</p>
       </div>
+      )}
       <div className="slider-row">
         <span className="slider-name">{tab.label}</span>
         {tag}
