@@ -129,6 +129,26 @@
     [
       "tod_midday",
       "light_moonlight"
+    ],
+    [
+      "optics_modern",
+      "optics_vintage"
+    ],
+    [
+      "optics_modern",
+      "optics_soft"
+    ],
+    [
+      "optics_fisheye",
+      "optics_anamorphic"
+    ],
+    [
+      "optics_fisheye",
+      "optics_tilt_shift"
+    ],
+    [
+      "optics_anamorphic",
+      "optics_tilt_shift"
     ]
   ],
   "bundles": [
@@ -438,7 +458,7 @@
               "id": "lookOptics",
               "label": "Optics",
               "kind": "preset",
-              "selection": "single",
+              "selection": "multi",
               "display": "grid",
               "presets": [
                 {
@@ -469,7 +489,7 @@
                 {
                   "id": "optics_soft",
                   "label": "Soft Focus",
-                  "phrase": "Shot through a soft-focus portrait lens: a sharp core image wrapped in a luminous haze, highlights blooming outward and skin rendered smooth and dreamy."
+                  "phrase": "Shot through a soft-focus portrait lens: a sharp core image wrapped in a gentle luminous haze, highlights a touch brighter and whiter as they bloom outward, the background falling away into a soft blur and skin rendered smooth and dreamy."
                 }
               ]
             },
