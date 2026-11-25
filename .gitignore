@@ -7,6 +7,7 @@ dist/
 preset-library/previews/clips/
 preset-library/previews/posters/
 preset-library/previews/base/
+preset-library/previews/archive/
 
 # local archives and OS/editor files
 *.zip
