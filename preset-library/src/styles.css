@@ -134,8 +134,8 @@ input, textarea { font: inherit; color: inherit; }
 .tile-mono { font-size: 22px; font-weight: 600; letter-spacing: -.01em; color: #ffffffd0; text-shadow: 0 2px 12px #0006; }
 .move-glyph { width: 46%; height: 70%; color: #ffffffd8; }
 .check { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #111; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
-.swatches { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 3px; }
-.swatches i { width: 12px; height: 7px; border-radius: 2px; box-shadow: 0 0 0 1px #0004; }
+.swatches { display: flex; gap: 4px; padding: 6px 2px 0; }
+.swatches i { width: 18px; height: 12px; border-radius: 3px; box-shadow: 0 0 0 1px #ffffff26; }
 .tile-label { display: flex; justify-content: space-between; align-items: center; padding: 6px 2px 0; font-size: 13px; }
 .intensity { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 12px; color: var(--muted); }
 .intensity input { flex: 1; }

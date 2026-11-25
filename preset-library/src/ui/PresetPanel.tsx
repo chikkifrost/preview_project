@@ -229,11 +229,6 @@ function PresetTile({ tab, preset, selected, selection: _s, intensities, mode, a
         {selected && <span className="check">✓</span>}
         {off && <span className="tile-flag">Video only</span>}
         {ownRole && <span className="tile-flag">Step {STEP_SHORT[ownRole]} only</span>}
-        {preset.swatches && (
-          <span className="swatches">
-            {preset.swatches.map((c) => <i key={c} style={{ background: c }} />)}
-          </span>
-        )}
       </button>
       <div className="tile-label">
         <span>{preset.label}</span>
@@ -241,6 +236,11 @@ function PresetTile({ tab, preset, selected, selection: _s, intensities, mode, a
           <button className="link small danger" onClick={() => { if (window.confirm(`Delete the palette “${preset.label}”? This cannot be undone.`)) actions.deletePalette(preset.id); }}>Delete</button>
         )}
       </div>
+      {preset.swatches && (
+        <span className="swatches">
+          {preset.swatches.map((c, i) => <i key={`${c}-${i}`} style={{ background: c }} />)}
+        </span>
+      )}
       {tab.kind === "movement" && selected && !off && (
         <label className="intensity">
           <input type="range" min={0} max={100} value={value} onChange={(e) => actions.setIntensity(preset.id, Number(e.target.value))} />
