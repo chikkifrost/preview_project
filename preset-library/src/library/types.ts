@@ -105,6 +105,11 @@ export interface Library {
   bundles: Bundle[];
   /** Order in which tabs are emitted into the compiled prompt. */
   compileOrder: string[];
+  /**
+   * Pairs that contradict each other when used together. Each side is a preset id,
+   * or a tab id meaning "any other preset in that tab". Compiling both adds a warning.
+   */
+  conflicts?: [string, string][];
 }
 
 /** tabId → selected preset ids (single-select tabs hold at most one). */

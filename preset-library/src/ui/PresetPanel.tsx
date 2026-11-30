@@ -1,6 +1,9 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   intensityBand,
+  isBundleApplied,
+  LOOK_NAME_MAX,
+  searchPresets,
   isVideoOnlyTab,
   keyframeRole,
   supportsOutput,
@@ -16,14 +19,21 @@ import {
   type Selection,
   type Tab,
 } from "../library";
-import { ApertureDiagram, FocalDiagram, TileMedia } from "./art";
+import { ApertureDiagram, FocalDiagram, focalDegrees, FovOverlay, TileMedia, tileStill } from "./art";
 import { STEP_SHORT, STEP_TITLE, type Mode } from "./mode";
+import { isString, useStoredState } from "./storage";
+
+const TILE = { min: 130, max: 280 } as const;
+const isTileSize = (v: unknown): v is number => typeof v === "number" && v >= TILE.min && v <= TILE.max;
+/** Offered by "Add colour" in turn, so a new row never duplicates an existing one. */
+const SPARE_COLORS = ["#808080", "#F2E8C9", "#2E5E4E", "#7A3E65", "#D9A441", "#3B6FB5", "#B54B3B", "#5C5C5C", "#A8C0B0", "#2B2B2B", "#E0E0E0", "#6B4E2E"];
 
 export interface PanelActions {
   toggle: (tab: Tab, presetId: string) => void;
   set: (tabId: string, presetId: string | null) => void;
   setIntensity: (presetId: string, value: number) => void;
-  resetTabs: (tabIds: string[]) => void;
+  /** `what` names the scope in the undo message, with a trailing space ("camera "). */
+  resetTabs: (tabIds: string[], what: string) => void;
   applyBundle: (bundle: Bundle) => void;
   saveLook: (name: string) => string | null;
   deleteLook: (id: string) => void;
@@ -39,29 +49,55 @@ interface Props {
   /** Output mode: dims video-only presets for images, labels keyframe steps. */
   mode: Mode;
   actions: PanelActions;
+  /** Tab to bring into view (set when the panel is opened from a chip). */
+  focus?: { tabId: string; n: number } | null;
   onClose: () => void;
 }
 
-export function PresetPanel({ section, index, selection, intensities, mode, actions, onClose }: Props) {
-  const [groupId, setGroupId] = useState(section.groups[0].id);
+export function PresetPanel({ section, index, selection, intensities, mode, actions, focus, onClose }: Props) {
+  const [groupId, setGroupId] = useStoredState(`pl:group:${section.id}`, section.groups[0].id, isString);
   const [query, setQuery] = useState("");
-  const [tileSize, setTileSize] = useState(190);
+  const [tileSize, setTileSize] = useStoredState("pl:tileSize", 190, isTileSize);
   const group = section.groups.find((g) => g.id === groupId) ?? section.groups[0];
   const sectionTabIds = section.groups.flatMap((g) => g.tabs.map((t) => t.id));
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return null;
+    if (!query.trim()) return null;
+    // Same matcher as the @-mention search, so names, tabs, tags and phrase text all hit.
+    const hits = new Set(searchPresets(index, query, Infinity).map((r) => r.preset.id));
     return section.groups
       .flatMap((g) => g.tabs)
-      .map((tab) => ({ tab, presets: tab.presets.filter((p) => `${p.label} ${tab.label} ${p.tags?.join(" ") ?? ""}`.toLowerCase().includes(q)) }))
+      .map((tab) => ({ tab, presets: tab.presets.filter((p) => hits.has(p.id)) }))
       .filter((r) => r.presets.length);
-  }, [query, section]);
+  }, [query, section, index]);
+
+  // Opened from a chip: switch to that preset's group and scroll its tab into view.
+  useEffect(() => {
+    if (!focus) return;
+    const owner = section.groups.find((g) => g.tabs.some((t) => t.id === focus.tabId));
+    if (!owner) return;
+    setGroupId(owner.id);
+    setQuery("");
+    // Next tick: the group's tabs must be rendered before one can be scrolled to.
+    const timer = setTimeout(() => document.getElementById(tabAnchor(focus.tabId))?.scrollIntoView({ block: "start" }), 0);
+    return () => clearTimeout(timer);
+  }, [focus, section, setGroupId]);
+
+  // Keyboard and screen-reader users land in the panel when it opens.
+  const panelRef = useRef<HTMLDivElement>(null);
+  useEffect(() => panelRef.current?.focus(), []);
+
+  // Sections other than this one that do have a match, for the empty state.
+  const elsewhere = useMemo(() => {
+    if (!results || results.length) return [];
+    const hits = new Set(searchPresets(index, query, Infinity).map((r) => r.tab.id));
+    return index.library.sections.filter((s) => s.id !== section.id && s.groups.some((g) => g.tabs.some((t) => hits.has(t.id)))).map((s) => s.label);
+  }, [results, index, query, section]);
 
   const tileProps = { selection, intensities, mode, actions, index };
 
   return (
-    <div className="panel" role="dialog" aria-label={`${section.label} presets`} style={{ ["--tile" as string]: `${tileSize}px` }}>
+    <div ref={panelRef} tabIndex={-1} className="panel" role="dialog" aria-label={`${section.label} presets`} style={{ ["--tile" as string]: `${tileSize}px` }}>
       <nav className="panel-nav">
         <div className="panel-title">
           <SectionIcon id={section.id} /> {section.label}
@@ -86,20 +122,33 @@ export function PresetPanel({ section, index, selection, intensities, mode, acti
         <header className="panel-toolbar">
           <input className="search" placeholder={`Search ${section.label.toLowerCase()} presets`} value={query} onChange={(e) => setQuery(e.target.value)} />
           <label className="size-slider" title="Tile size">
+            <span className="muted small">Tile size</span>
             <span className="sq sm" />
-            <input type="range" min={130} max={280} value={tileSize} onChange={(e) => setTileSize(Number(e.target.value))} />
+            <input type="range" aria-label="Tile size" min={TILE.min} max={TILE.max} value={tileSize} onChange={(e) => setTileSize(Number(e.target.value))} />
             <span className="sq lg" />
           </label>
-          <button className="link" onClick={() => actions.resetTabs(sectionTabIds)}>Reset all</button>
+          <button className="link" onClick={() => actions.resetTabs(sectionTabIds, `${section.label.toLowerCase()} `)}>Reset {section.label.toLowerCase()}</button>
           <button className="icon-btn" onClick={onClose} aria-label="Close panel">✕</button>
         </header>
+
+        {!results && group.tabs.length > 1 && (
+          <nav className="jump" aria-label={`Jump to a section of ${group.label}`}>
+            {group.tabs.map((t) => (
+              <button key={t.id} onClick={() => document.getElementById(tabAnchor(t.id))?.scrollIntoView({ block: "start" })}>
+                {t.label}
+              </button>
+            ))}
+          </nav>
+        )}
 
         <div className="panel-scroll">
           {results ? (
             results.length ? (
               results.map(({ tab, presets }) => <TabBlock key={tab.id} tab={tab} presets={presets} forceGrid {...tileProps} />)
             ) : (
-              <p className="empty">No presets match “{query}”.</p>
+              <p className="empty">
+                No {section.label.toLowerCase()} presets match “{query}”.{elsewhere.length > 0 && ` There are matches under ${elsewhere.join(" and ")}.`}
+              </p>
             )
           ) : (
             <GroupBody group={group} {...tileProps} />
@@ -109,6 +158,8 @@ export function PresetPanel({ section, index, selection, intensities, mode, acti
     </div>
   );
 }
+
+const tabAnchor = (tabId: string): string => `tab-${tabId}`;
 
 type TileProps = Pick<Props, "selection" | "intensities" | "mode" | "actions" | "index">;
 
@@ -131,14 +182,14 @@ function TabBlock({ tab, presets, forceGrid, ...p }: { tab: Tab; presets: Preset
   if (tab.display === "slider" && !forceGrid)
     return <SliderTab tab={tab} value={selected[0] ?? null} mode={p.mode} tag={stepTag} onChange={(id) => p.actions.set(tab.id, id)} />;
   return (
-    <section className={`tab-block ${off ? "tab-off" : ""}`}>
+    <section id={tabAnchor(tab.id)} className={`tab-block ${off ? "tab-off" : ""}`}>
       <h3 className="tab-heading">
         {tab.label}
         <span className="hint">{tab.selection === "single" ? "Pick one" : "Pick any"}</span>
         {stepTag}
         {off && <span className="tag off-tag">Video only · ignored for images</span>}
         {selected.length > 0 && (
-          <button className="link small" onClick={() => p.actions.resetTabs([tab.id])}>Clear</button>
+          <button className="link small" onClick={() => p.actions.resetTabs([tab.id], `${tab.label.toLowerCase()} `)}>Clear</button>
         )}
       </h3>
       <div className="grid">
@@ -170,6 +221,7 @@ function PresetTile({ tab, preset, selected, selection: _s, intensities, mode, a
         className="tile-hit"
         onClick={() => actions.toggle(tab, preset.id)}
         aria-pressed={selected}
+        aria-label={preset.label}
         disabled={off && !selected}
         title={off ? `Video only: not used for images. ${phrase}` : phrase}
       >
@@ -177,18 +229,18 @@ function PresetTile({ tab, preset, selected, selection: _s, intensities, mode, a
         {selected && <span className="check">✓</span>}
         {off && <span className="tile-flag">Video only</span>}
         {ownRole && <span className="tile-flag">Step {STEP_SHORT[ownRole]} only</span>}
-        {preset.swatches && (
-          <span className="swatches">
-            {preset.swatches.map((c) => <i key={c} style={{ background: c }} />)}
-          </span>
-        )}
       </button>
       <div className="tile-label">
         <span>{preset.label}</span>
         {isCustom && (
-          <button className="link small danger" onClick={() => actions.deletePalette(preset.id)}>Delete</button>
+          <button className="link small danger" onClick={() => { if (window.confirm(`Delete the palette “${preset.label}”? This cannot be undone.`)) actions.deletePalette(preset.id); }}>Delete</button>
         )}
       </div>
+      {preset.swatches && (
+        <span className="swatches">
+          {preset.swatches.map((c, i) => <i key={`${c}-${i}`} style={{ background: c }} />)}
+        </span>
+      )}
       {tab.kind === "movement" && selected && !off && (
         <label className="intensity">
           <input type="range" min={0} max={100} value={value} onChange={(e) => actions.setIntensity(preset.id, Number(e.target.value))} />
@@ -215,12 +267,44 @@ function SliderTab({
   const stops: (Preset | null)[] = [null, ...tab.presets];
   const pos = Math.max(0, stops.findIndex((s) => (s?.id ?? null) === value));
   const current = stops[pos];
+  const still = current ? tileStill(tab, current) : undefined;
+  const phrase = (mode === "image" ? current?.stillPhrase ?? current?.phrase : current?.phrase) ?? "Auto — the model chooses.";
+  const deg = tab.id === "lensFocal" ? focalDegrees(value) : null;
   return (
-    <section className="slider-tab">
+    <section id={tabAnchor(tab.id)} className="slider-tab">
+      {tab.id === "lensFocal" ? (
+        // Large still with the field of view drawn over it, beside a card with the angle and wording.
+        <div className="focal-visual">
+          <figure className="focal-hero">
+            {still ? (
+              <>
+                <img src={still} alt={`${current?.label} preview`} />
+                {deg !== null && <FovOverlay deg={deg} />}
+              </>
+            ) : (
+              <div className="focal-hero-empty">
+                <FocalDiagram presetId={value} />
+              </div>
+            )}
+          </figure>
+          <aside className="focal-card">
+            <strong className="focal-deg">{deg !== null ? `${deg}°` : "Auto"}</strong>
+            <FocalDiagram presetId={value} bare />
+            <p className="slider-phrase">{phrase}</p>
+          </aside>
+        </div>
+      ) : (
       <div className="slider-visual">
-        {tab.id === "lensFocal" ? <FocalDiagram presetId={value} /> : <ApertureDiagram presetId={value} />}
-        <p className="slider-phrase">{(mode === "image" ? current?.stillPhrase ?? current?.phrase : current?.phrase) ?? "Auto — the model chooses."}</p>
+        {still ? (
+          <img className="slider-still" src={still} alt={`${current?.label} preview`} />
+        ) : tab.id === "lensFocal" ? (
+          <FocalDiagram presetId={value} />
+        ) : (
+          <ApertureDiagram presetId={value} />
+        )}
+        <p className="slider-phrase">{phrase}</p>
       </div>
+      )}
       <div className="slider-row">
         <span className="slider-name">{tab.label}</span>
         {tag}
@@ -275,9 +359,9 @@ function LooksRow({ index, actions, selection }: TileProps) {
         <div className="look new">
           {naming ? (
             <form onSubmit={(e) => { e.preventDefault(); save(); }}>
-              <input autoFocus placeholder="Look name" value={name} onChange={(e) => setName(e.target.value)} />
+              <input autoFocus placeholder="Look name" maxLength={LOOK_NAME_MAX} value={name} onChange={(e) => { setName(e.target.value); setError(null); }} />
               <div className="row">
-                <button type="submit" className="btn small">Save</button>
+                <button type="submit" className="btn small" disabled={!name.trim()}>Save</button>
                 <button type="button" className="link small" onClick={() => { setNaming(false); setError(null); }}>Cancel</button>
               </div>
               {error && <p className="error">{error}</p>}
@@ -289,9 +373,9 @@ function LooksRow({ index, actions, selection }: TileProps) {
           )}
         </div>
         {bundles.map((b) => (
-          <div key={b.id} className="look">
-            <button className="look-hit" onClick={() => actions.applyBundle(b)}>
-              <strong>{b.label}</strong>
+          <div key={b.id} className={`look ${isBundleApplied(selection, b) ? "active" : ""}`}>
+            <button className="look-hit" aria-pressed={isBundleApplied(selection, b)} title={isBundleApplied(selection, b) ? "Applied. Click to remove it." : "Click to apply. Replaces the look in use."} onClick={() => actions.applyBundle(b)}>
+              <strong>{b.label}{isBundleApplied(selection, b) && <span className="tag applied">Applied</span>}</strong>
               {b.description && <span className="nav-desc">{b.description}</span>}
               <span className="look-chips">
                 {Object.values(b.selection).flat().map((id) => (
@@ -299,7 +383,7 @@ function LooksRow({ index, actions, selection }: TileProps) {
                 ))}
               </span>
             </button>
-            {b.custom && <button className="link small danger" onClick={() => actions.deleteLook(b.id)}>Delete</button>}
+            {b.custom && <button className="link small danger" onClick={() => { if (window.confirm(`Delete the look “${b.label}”? This cannot be undone.`)) actions.deleteLook(b.id); }}>Delete</button>}
           </div>
         ))}
         {!bundles.length && <p className="empty">No {filter} looks yet.</p>}
@@ -314,6 +398,8 @@ function PaletteForm({ actions }: { actions: PanelActions }) {
   const [colors, setColors] = useState<string[]>(["#E8D5B7", "#C2683F", "#1F3A4D"]);
   const [errors, setErrors] = useState<string[]>([]);
   const live = validatePalette(name || "x", colors);
+  const used = colors.map(normalizeHex);
+  const spare = SPARE_COLORS.find((c) => !used.includes(c)) ?? SPARE_COLORS[0];
 
   const save = () => {
     const errs = actions.savePalette(name, colors);
@@ -340,7 +426,7 @@ function PaletteForm({ actions }: { actions: PanelActions }) {
       </div>
       <div className="swatch-preview">{colors.map((c, i) => <i key={i} style={{ background: normalizeHex(c) ?? "transparent" }} />)}</div>
       <div className="row">
-        <button className="btn ghost small" disabled={colors.length >= 12} onClick={() => setColors([...colors, "#808080"])}>Add colour</button>
+        <button className="btn ghost small" disabled={colors.length >= 12} onClick={() => setColors([...colors, spare])}>Add colour</button>
         <span className="spacer" />
         <button className="link small" onClick={() => setOpen(false)}>Cancel</button>
         <button className="btn small" onClick={save} disabled={!name.trim() || live.length > 0}>Save palette</button>

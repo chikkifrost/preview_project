@@ -84,7 +84,7 @@ Store `{ mode, prompt, selection, intensities }` with each generation, not the c
 - Each preset phrase covers one aspect only. For example, lens phrases never mention camera movement; that belongs to the Movement tab.
 
 ## Next steps
-- Generate a preview clip for each preset with one fixed subject and location, then set `preview.video` / `preview.poster`. See [previews/PREVIEW_PLAN.md](previews/PREVIEW_PLAN.md); `npm run previews:jobs` builds the job list.
+- Generate a preview clip for each preset with one fixed subject and location, then set `preview.video` / `preview.poster`.
 - Serve `library.json` from the backend or CMS. `loadLibrary()` validates it.
 - Store custom palettes and looks per user on the server. The prototype keeps them in `localStorage`.
 - Add per-model phrase overrides if some models respond better to different wording.

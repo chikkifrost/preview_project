@@ -1,6 +1,5 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  applyBundle,
   clearTab,
   compileKeyframe,
   compilePrompt,
@@ -12,10 +11,13 @@ import {
   keyframeRole,
   normalizeSelection,
   searchPresets,
+  selectionCount,
   setPreset,
+  switchBundle,
   supportsOutput,
   togglePreset,
   validatePalette,
+  VIDEO_ONLY_NOTE,
   type Bundle,
   type CompileResult,
   type Intensities,
@@ -23,10 +25,11 @@ import {
   type Preset,
   type Section,
   type Selection,
+  type UserReferenceRole,
 } from "./library";
 import { PresetPanel, SectionIcon, type PanelActions } from "./ui/PresetPanel";
 import { MODES, STEP_SHORT, STEP_TITLE, type Mode } from "./ui/mode";
-import { useStoredState } from "./ui/storage";
+import { isRecord, isString, useStoredState } from "./ui/storage";
 
 /** Merge user-made palettes and looks into the bundled library. */
 function withCustom(base: Library, palettes: Preset[], looks: Bundle[]): Library {
@@ -38,6 +41,20 @@ function withCustom(base: Library, palettes: Preset[], looks: Bundle[]): Library
   return lib;
 }
 
+// Guards for values read back from browser storage (see useStoredState).
+const isMode = (v: unknown): v is Mode => MODES.some((m) => m.id === v);
+const isSelection = (v: unknown): v is Selection =>
+  isRecord(v) && Object.values(v).every((ids) => Array.isArray(ids) && ids.every(isString));
+const isIntensities = (v: unknown): v is Intensities => isRecord(v) && Object.values(v).every((n) => typeof n === "number");
+const isPresetList = (v: unknown): v is Preset[] =>
+  Array.isArray(v) && v.every((p) => isRecord(p) && isString(p.id) && isString(p.label) && isString(p.phrase));
+const REF_ROLES: UserReferenceRole[] = ["character", "location", "prop"];
+const REF_LABELS: Record<UserReferenceRole, string> = { character: "Character image", location: "Location image", prop: "Prop image" };
+const isRefList = (v: unknown): v is UserReferenceRole[] =>
+  Array.isArray(v) && v.every((r) => REF_ROLES.some((role) => role === r));
+const isBundleList = (v: unknown): v is Bundle[] =>
+  Array.isArray(v) && v.every((b) => isRecord(b) && isString(b.id) && isString(b.label) && isSelection(b.selection));
+
 interface Step {
   key: string;
   title: string;
@@ -46,63 +63,122 @@ interface Step {
 }
 
 export default function App() {
-  const [prompt, setPrompt] = useStoredState("pl:prompt", "A lone dancer on a rain-soaked rooftop at dusk");
-  const [motionPrompt, setMotionPrompt] = useStoredState("pl:motionPrompt", "");
-  const [mode, setMode] = useStoredState<Mode>("pl:mode", "video");
-  const [rawSelection, setSelection] = useStoredState<Selection>("pl:selection", {});
-  const [intensities, setIntensities] = useStoredState<Intensities>("pl:intensities", {});
-  const [palettes, setPalettes] = useStoredState<Preset[]>("pl:palettes", []);
-  const [looks, setLooks] = useStoredState<Bundle[]>("pl:looks", []);
+  const [prompt, setPrompt] = useStoredState("pl:prompt", "A lone dancer on a rain-soaked rooftop at dusk", isString);
+  const [motionPrompt, setMotionPrompt] = useStoredState("pl:motionPrompt", "", isString);
+  const [mode, setMode] = useStoredState<Mode>("pl:mode", "video", isMode);
+  const [rawSelection, setSelection] = useStoredState<Selection>("pl:selection", {}, isSelection);
+  const [intensities, setIntensities] = useStoredState<Intensities>("pl:intensities", {}, isIntensities);
+  const [palettes, setPalettes] = useStoredState<Preset[]>("pl:palettes", [], isPresetList);
+  const [looks, setLooks] = useStoredState<Bundle[]>("pl:looks", [], isBundleList);
+  /** Images the user will attach; kept in REF_ROLES order so @Image numbers stay stable. */
+  const [userReferences, setUserReferences] = useStoredState<UserReferenceRole[]>("pl:refs", [], isRefList);
   const [open, setOpen] = useState<Section["id"] | null>(null);
+  /** Tab the open panel should show; `n` makes a repeat click on the same chip count as a new request. */
+  const [focus, setFocus] = useState<{ tabId: string; n: number } | null>(null);
+  /** Snapshot taken before a bulk clear, so one click brings it back. */
+  const [undo, setUndo] = useState<{ selection: Selection; intensities: Intensities; label: string } | null>(null);
+
+  // Close the open panel on Escape or a click on the empty stage. The inspector stays usable while it is open.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(null); };
+    const onPointer = (e: PointerEvent) => {
+      const el = e.target instanceof Element ? e.target : null;
+      if (el && !el.closest(".composer-wrap, .inspector")) setOpen(null);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
 
   const index = useMemo(() => indexLibrary(withCustom(defaultLibrary, palettes, looks)), [palettes, looks]);
   const selection = useMemo(() => normalizeSelection(index, rawSelection), [index, rawSelection]);
 
   const steps: Step[] = useMemo(() => {
     if (mode === "keyframe") {
-      const kf = compileKeyframe(index, { prompt, motionPrompt, selection, intensities });
+      const kf = compileKeyframe(index, { prompt, motionPrompt, selection, intensities, userReferences });
       return [
         { key: "still", title: "Step 1 · Keyframe still", hint: "Send to your image model.", result: kf.still },
         { key: "motion", title: "Step 2 · Motion", hint: "Send to your video model with the step 1 image as the start frame.", result: kf.motion },
       ];
     }
-    const result = compilePrompt(index, { prompt, selection, intensities, output: mode });
+    const result = compilePrompt(index, { prompt, selection, intensities, output: mode, userReferences });
     return [{ key: mode, title: mode === "image" ? "Image prompt" : "Video prompt", hint: "", result }];
-  }, [index, mode, prompt, motionPrompt, selection, intensities]);
+  }, [index, mode, prompt, motionPrompt, selection, intensities, userReferences]);
+
+  // A removed move forgets its strength, so picking it again starts at the default.
+  useEffect(() => {
+    const live = new Set(Object.values(selection).flat());
+    setIntensities((m) => (Object.keys(m).every((id) => live.has(id)) ? m : Object.fromEntries(Object.entries(m).filter(([id]) => live.has(id)))));
+  }, [selection, setIntensities]);
+
+  const gradeNames = index.tabs.get("colorGrade")?.presets.map((p) => p.label) ?? [];
+
+  /** An ordinary pick. It also drops the undo offer, which only makes sense right after a clear. */
+  const change = (fn: (s: Selection) => Selection) => {
+    setUndo(null);
+    setSelection(fn);
+  };
+  /** A bulk clear of `tabIds` (all tabs when omitted), with a one-click undo. */
+  const wipe = (what: string, tabIds?: string[]) => {
+    const count = selectionCount(selection, tabIds);
+    if (!count) return;
+    setUndo({ selection: rawSelection, intensities, label: `Cleared ${count} ${what}preset${count === 1 ? "" : "s"}.` });
+    setSelection((s) => (tabIds ? tabIds.reduce(clearTab, s) : {}));
+  };
+  const restore = () => {
+    if (!undo) return;
+    setSelection(undo.selection);
+    setIntensities(undo.intensities);
+    setUndo(null);
+  };
 
   const actions: PanelActions = {
-    toggle: (tab, id) => setSelection((s) => togglePreset(normalizeSelection(index, s), tab, id)),
-    set: (tabId, id) => setSelection((s) => setPreset(s, tabId, id)),
+    toggle: (tab, id) => change((s) => togglePreset(normalizeSelection(index, s), tab, id)),
+    set: (tabId, id) => change((s) => setPreset(s, tabId, id)),
     setIntensity: (id, v) => setIntensities((m) => ({ ...m, [id]: v })),
-    resetTabs: (tabIds) => setSelection((s) => tabIds.reduce(clearTab, s)),
-    applyBundle: (b) => setSelection((s) => applyBundle(index, s, b, "merge")),
+    resetTabs: (tabIds, what) => wipe(what, tabIds),
+    applyBundle: (b) => change((s) => switchBundle(index, normalizeSelection(index, s), b)),
     saveLook: (name) => {
       try {
-        setLooks((l) => [...l, createLookBundle(name, selection)]);
+        // Built here, not inside the updater: a throw during React's deferred update would escape this catch.
+        const look = createLookBundle(name, selection, undefined, index.library.bundles.map((b) => b.label));
+        setLooks((l) => [...l, look]);
         return null;
       } catch (e) {
-        return (e as Error).message;
+        return e instanceof Error ? e.message : "Could not save the look";
       }
     },
     deleteLook: (id) => setLooks((l) => l.filter((b) => b.id !== id)),
     savePalette: (name, colors) => {
-      const errors = validatePalette(name, colors);
+      const errors = validatePalette(name, colors, gradeNames);
       if (!errors.length) {
         const preset = createPalettePreset(name, colors);
         setPalettes((p) => [...p, preset]);
-        setSelection((s) => setPreset(s, "colorGrade", preset.id));
+        change((s) => setPreset(s, "colorGrade", preset.id));
       }
       return errors;
     },
     deletePalette: (id) => {
       setPalettes((p) => p.filter((x) => x.id !== id));
-      setSelection((s) => (s.colorGrade?.includes(id) ? clearTab(s, "colorGrade") : s));
+      change((s) => (s.colorGrade?.includes(id) ? clearTab(s, "colorGrade") : s));
     },
   };
 
   const sectionCount = (s: Section) => s.groups.flatMap((g) => g.tabs).reduce((n, t) => n + (selection[t.id]?.length ?? 0), 0);
   const openSection = index.library.sections.find((s) => s.id === open);
-  const payload = { mode, prompt, ...(mode === "keyframe" && motionPrompt.trim() ? { motionPrompt } : {}), selection, intensities };
+  const toggleRef = (role: UserReferenceRole) =>
+    setUserReferences((refs) => REF_ROLES.filter((r) => (r === role ? !refs.includes(r) : refs.includes(r))));
+  const payload = { mode, prompt, ...(userReferences.length ? { userReferences } : {}), ...(mode === "keyframe" && motionPrompt.trim() ? { motionPrompt } : {}), selection, intensities };
+  // "@word" left in the text was never turned into a preset; it would reach the model as-is.
+  const typed = mode === "keyframe" ? `${prompt} ${motionPrompt}` : prompt;
+  const notes = [...new Set([...typed.matchAll(/(?:^|\s)(@[\w/.-]+)/g)].map((m) => m[1]))].map(
+    (word) => `“${word}” is not a preset, so it will be sent to the model as plain text. Pick a suggestion or delete it.`,
+  );
+  if (!prompt.trim() && selectionCount(selection) > 0) notes.push("No description yet. The prompt is only presets, so the model has no subject.");
 
   return (
     <div className="app">
@@ -122,6 +198,7 @@ export default function App() {
               intensities={intensities}
               mode={mode}
               actions={actions}
+              focus={focus}
               onClose={() => setOpen(null)}
             />
           )}
@@ -135,12 +212,12 @@ export default function App() {
                   </button>
                 ))}
               </div>
-              <span className="muted small">{MODES.find((m) => m.id === mode)!.hint}</span>
+              <span className="muted small">{MODES.find((m) => m.id === mode)?.hint}</span>
             </div>
 
             <div className="preset-buttons">
               {index.library.sections.map((s) => (
-                <button key={s.id} className={`preset-btn ${open === s.id ? "on" : ""}`} onClick={() => setOpen(open === s.id ? null : s.id)}>
+                <button key={s.id} className={`preset-btn ${open === s.id ? "on" : ""}`} onClick={() => { setFocus(null); setOpen(open === s.id ? null : s.id); }}>
                   <SectionIcon id={s.id} />
                   <span>{s.label}</span>
                   {sectionCount(s) > 0 && <span className="badge">{sectionCount(s)}</span>}
@@ -153,10 +230,24 @@ export default function App() {
               selection={selection}
               intensities={intensities}
               mode={mode}
-              onRemove={(tabId, id) => setSelection((s) => togglePreset(s, index.tabs.get(tabId)!, id))}
-              onOpen={(sectionId) => setOpen(sectionId)}
-              onClearAll={() => setSelection({})}
+              onRemove={(tabId, id) => change((s) => { const tab = index.tabs.get(tabId); return tab ? togglePreset(s, tab, id) : s; })}
+              onOpen={(sectionId, tabId) => { setOpen(sectionId); setFocus((f) => ({ tabId, n: (f?.n ?? 0) + 1 })); }}
+              onClearAll={() => wipe("")}
             />
+            {undo && (
+              <p className="undo" role="status">
+                {undo.label} <button className="link" onClick={restore}>Undo</button>
+              </p>
+            )}
+
+            <div className="ref-row" role="group" aria-label="Attached images">
+              <span className="muted small">Attaching</span>
+              {REF_ROLES.map((role) => (
+                <button key={role} className={`preset-btn small ${userReferences.includes(role) ? "on" : ""}`} aria-pressed={userReferences.includes(role)} onClick={() => toggleRef(role)}>
+                  {REF_LABELS[role]}
+                </button>
+              ))}
+            </div>
 
             <PromptInput
               value={prompt}
@@ -164,17 +255,19 @@ export default function App() {
               index={index}
               mode={mode}
               placeholder={
-                mode === "keyframe"
+                userReferences.length
+                  ? "Describe only the action. The attached images already show who and where. Type @ to add a preset"
+                  : mode === "keyframe"
                   ? "Describe the first frame: subject, setting, the moment. Type @ to add a preset"
                   : "Describe the shot. Type @ to add a preset, e.g. @85mm or @neon"
               }
-              onPick={(tabId, id) => setSelection((s) => (s[tabId]?.includes(id) ? s : togglePreset(s, index.tabs.get(tabId)!, id)))}
+              onPick={(tabId, id) => change((s) => { const tab = index.tabs.get(tabId); return !tab || s[tabId]?.includes(id) ? s : togglePreset(s, tab, id); })}
             />
             {mode === "keyframe" && (
               <label className="motion-field">
                 <span>Motion <em className="muted">optional</em></span>
                 <textarea
-                  rows={2}
+                  rows={1}
                   value={motionPrompt}
                   placeholder="What happens once the clip starts, e.g. “she turns and walks toward the door”. Empty = reuse the description above."
                   onChange={(e) => setMotionPrompt(e.target.value)}
@@ -185,7 +278,7 @@ export default function App() {
         </div>
       </main>
 
-      <Inspector steps={steps} payload={payload} index={index} />
+      <Inspector steps={steps} payload={payload} index={index} notes={notes} />
     </div>
   );
 }
@@ -206,7 +299,7 @@ function Chips({
   intensities: Intensities;
   mode: Mode;
   onRemove: (tabId: string, id: string) => void;
-  onOpen: (section: Section["id"]) => void;
+  onOpen: (section: Section["id"], tabId: string) => void;
   onClearAll: () => void;
 }) {
   const sectionOf = (tabId: string) =>
@@ -225,7 +318,7 @@ function Chips({
         const phrase = mode === "image" ? (ref.preset.stillPhrase ?? ref.preset.phrase) : ref.preset.phrase;
         return (
           <span key={`${tabId}:${id}`} className={`chip chip-${sec} ${off ? "off" : ""}`}>
-            <button className="chip-main" onClick={() => onOpen(sec)} title={off ? "Video only: not used for the image" : phrase}>
+            <button className="chip-main" onClick={() => onOpen(sec, tabId)} title={off ? "Video only: not used for the image" : phrase}>
               {role && <span className="step" title={STEP_TITLE[role]}>{STEP_SHORT[role]}</span>}
               <em>{ref.tab.label}</em> {ref.preset.label}
               {band && band !== "Moderate" && !off && <small> · {band}</small>}
@@ -283,7 +376,7 @@ function PromptInput({
     <div className="prompt">
       <textarea
         ref={ref}
-        rows={3}
+        rows={2}
         value={value}
         placeholder={placeholder}
         onChange={(e) => update(e.target.value, e.target.selectionStart)}
@@ -292,10 +385,11 @@ function PromptInput({
           if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => (a + 1) % results.length); }
           else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => (a - 1 + results.length) % results.length); }
           else if (e.key === "Enter" || e.key === "Tab") { e.preventDefault(); pick(active); }
-          else if (e.key === "Escape") setMention(null);
+          else if (e.key === "Escape") { e.stopPropagation(); setMention(null); }
         }}
         onBlur={() => setTimeout(() => setMention(null), 120)}
       />
+      {mention?.query && results.length === 0 && <p className="mentions none">No preset matches “@{mention.query}”.</p>}
       {results.length > 0 && (
         <ul className="mentions" role="listbox">
           {results.map((r, i) => (
@@ -316,18 +410,26 @@ function Inspector({
   steps,
   payload,
   index,
+  notes,
 }: {
+  /** Problems with what was typed, shown with the compile warnings. */
+  notes: string[];
   steps: Step[];
-  payload: { mode: Mode; prompt: string; motionPrompt?: string; selection: Selection; intensities: Intensities };
+  payload: { mode: Mode; prompt: string; motionPrompt?: string; userReferences?: UserReferenceRole[]; selection: Selection; intensities: Intensities };
   index: ReturnType<typeof indexLibrary>;
 }) {
   const [view, setView] = useState<"prompt" | "parts" | "json">("prompt");
   const [copied, setCopied] = useState<string | null>(null);
+  /** The text whose copy failed; the message goes away as soon as that text changes. */
+  const [copyFailed, setCopyFailed] = useState<string | null>(null);
   const copy = (key: string, text: string) => {
-    navigator.clipboard?.writeText(text).then(() => {
-      setCopied(key);
-      setTimeout(() => setCopied(null), 1200);
-    });
+    (navigator.clipboard?.writeText(text) ?? Promise.reject(new Error("Clipboard unavailable")))
+      .then(() => {
+        setCopyFailed(null);
+        setCopied(key);
+        setTimeout(() => setCopied(null), 1200);
+      })
+      .catch(() => setCopyFailed(text));
   };
   const json = JSON.stringify(
     {
@@ -340,7 +442,12 @@ function Inspector({
   const multi = steps.length > 1;
   const presetCount = new Set(steps.flatMap((s) => s.result.parts.map((p) => p.presetId))).size;
   const words = steps.reduce((n, s) => n + s.result.text.split(/\s+/).filter(Boolean).length, 0);
-  const warnings = [...new Set(steps.flatMap((s) => s.result.warnings))];
+  const all = [...new Set([...notes, ...steps.flatMap((s) => s.result.warnings)])];
+  // Leaving moves out of an image is expected: one quiet line, not an alarm per preset.
+  const skipped = all.filter((w) => w.includes(VIDEO_ONLY_NOTE)).length;
+  const warnings = all.filter((w) => !w.includes(VIDEO_ONLY_NOTE));
+  const copyText = view === "json" ? json : steps.map((s) => (multi ? `${s.title}\n${s.result.text}` : s.result.text)).join("\n\n");
+  const copyBroken = copyFailed !== null && (copyFailed === copyText || steps.some((s) => s.result.text === copyFailed));
 
   return (
     <aside className="inspector">
@@ -392,7 +499,9 @@ function Inspector({
                 <h3>Image references</h3>
                 {result.references.map((r) => (
                   <p key={r.presetId ?? r.role} className="muted">
-                    {r.role === "start-frame"
+                    {r.slot
+                      ? `${r.label}: attach your ${r.role} image as image ${r.slot}.`
+                      : r.role === "start-frame"
                       ? "Start frame: attach the image generated in step 1."
                       : `${r.label}: send the preview frame with the prompt${r.image ? "" : " (no preview media yet)"}`}
                   </p>
@@ -404,12 +513,14 @@ function Inspector({
 
       {view === "json" && <pre className="json">{json}</pre>}
 
-      {warnings.map((w) => <p key={w} className="error">{w}</p>)}
+      {skipped > 0 && <p className="muted small">{skipped} video-only preset{skipped === 1 ? " is" : "s are"} left out of the image prompt.</p>}
+      {warnings.map((w) => <p key={w} className="notice">{w}</p>)}
+      {copyBroken && <p className="error" role="alert">Couldn't copy to the clipboard. Select the text above and copy it manually.</p>}
 
       <button
         className="btn wide"
         onClick={() =>
-          copy("all", view === "json" ? json : steps.map((s) => (multi ? `${s.title}\n${s.result.text}` : s.result.text)).join("\n\n"))
+          copy("all", copyText)
         }
       >
         {copied === "all" ? "Copied" : view === "json" ? "Copy payload" : multi ? "Copy both prompts" : "Copy prompt"}

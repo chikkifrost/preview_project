@@ -73,12 +73,26 @@ export interface CompiledPart {
   source: "selection" | "inline";
 }
 
+/** An image the user attaches to say who or where; the prompt then names it instead of describing it. */
+export type UserReferenceRole = "character" | "location" | "prop";
+
+/** Opening line per user reference, tested on Nano Banana Pro via Higgsfield (Nov 2026). `@Image N` = attach order. */
+export const REFERENCE_LINES: Record<UserReferenceRole, (tag: string) => string> = {
+  character: (tag) => `${tag} is the character: keep their face, hair and outfit exactly.`,
+  location: (tag) => `${tag} is the location: use it only to know what the place looks like; set the camera as described below.`,
+  // Not yet tested on Nano Banana Pro, unlike the two lines above.
+  prop: (tag) => `${tag} is the prop: keep its shape, colour and details exactly.`,
+};
+
 export interface ModelReference {
   /**
+   * character / location / prop: an image the user attaches, named in the prompt as `@Image N` (N = `slot`).
    * style-reference: a preset's preview frame, sent to steer the look (colour grades).
    * start-frame: the image the video must begin on (keyframe step 2: the step-1 still).
    */
-  role: "style-reference" | "start-frame";
+  role: UserReferenceRole | "style-reference" | "start-frame";
+  /** 1-based attach position for user references; the prompt calls it `@Image <slot>`. */
+  slot?: number;
   label: string;
   tabId?: string;
   presetId?: string;
@@ -107,22 +121,31 @@ export interface CompileInput {
    * timing, pacing, edit structure) are skipped with a warning and `stillPhrase` is used.
    */
   output?: OutputKind;
+  /**
+   * Images the user will attach, in attach order. Each gets a line naming its role before the prompt,
+   * so the prompt itself only needs the action (don't re-describe what an image already shows).
+   */
+  userReferences?: UserReferenceRole[];
 }
 
 /**
  * Turn the user's prompt + selected presets into the final model prompt.
  *
+ * Structure: reference lines, then the user's action/scene text, then one sentence per preset.
  * 1. Inline tokens in the prompt are expanded in place.
  * 2. Panel selections are appended in the library's `compileOrder`
  *    (scene → frame → motion → light → colour), skipping anything already
  *    expanded inline so nothing is said twice.
  */
+/** Marks the warning for a preset left out of an image prompt. Expected, so a UI may show it quietly. */
+export const VIDEO_ONLY_NOTE = "only applies to video";
+
 export function compilePrompt(index: LibraryIndex, input: CompileInput): CompileResult {
   const output = input.output ?? "video";
   return compileCore(index, input, {
     output,
     include: (tab, preset) =>
-      supportsOutput(tab, preset, output) || `"${preset.label}" only applies to video; skipped for the image.`,
+      supportsOutput(tab, preset, output) || `"${preset.label}" ${VIDEO_ONLY_NOTE}; skipped for the image.`,
   });
 }
 
@@ -135,6 +158,8 @@ export interface KeyframeInput {
   motionPrompt?: string;
   selection: Selection;
   intensities?: Intensities;
+  /** Images attached to step 1 (the still); step 2 inherits them through the start frame. */
+  userReferences?: UserReferenceRole[];
   /** Image model for step 1. */
   imageModel?: string;
   /** Video model for step 2. */
@@ -165,7 +190,7 @@ export function compileKeyframe(index: LibraryIndex, input: KeyframeInput): Keyf
   const { prompt, selection, intensities } = input;
   const still = compileCore(
     index,
-    { prompt, selection, intensities, model: input.imageModel },
+    { prompt, selection, intensities, model: input.imageModel, userReferences: input.userReferences },
     { output: "image", include: (tab, preset) => keyframeRole(tab, preset) !== "motion" },
   );
   const motion = compileCore(
@@ -207,9 +232,13 @@ function compileCore(index: LibraryIndex, input: CompileInput, opts: CoreOptions
       warnings.push(`"${preset.label}" is not available for ${model}; skipped.`);
       return "";
     }
-    const text = phraseFor(index, tab, preset, intensity, output);
+    // A second move in the same prompt reads as an addition, not a new instruction.
+    const combined = tab.kind === "movement" && parts.some((p) => index.tabs.get(p.tabId)?.kind === "movement");
+    const phrase = phraseFor(index, tab, preset, intensity, output);
+    const text = combined ? phrase.replace(/^Camera movement: /, "At the same time, ") : phrase;
     parts.push({ tabId: tab.id, presetId: preset.id, label: preset.label, text, source });
-    if (tab.modelReference === "preview-frame")
+    // A user-made palette has no preview frame to send.
+    if (tab.modelReference === "preview-frame" && !preset.tags?.includes("custom"))
       references.push({ role: "style-reference", tabId: tab.id, presetId: preset.id, label: preset.label, image: preset.preview?.poster });
     return text;
   };
@@ -250,8 +279,19 @@ function compileCore(index: LibraryIndex, input: CompileInput, opts: CoreOptions
     }
   }
 
-  const text = tidy([opts.lead, body && ensureSentence(body), ...appended].filter(Boolean).join(" "));
-  return { output, text, parts, references, warnings };
+  // 3. presets that made it into this prompt but pull against each other
+  const matches = (side: string) => parts.filter((p) => p.presetId === side || p.tabId === side);
+  const clashes = new Set<string>();
+  for (const [a, b] of index.library.conflicts ?? [])
+    for (const x of matches(a))
+      for (const y of matches(b))
+        if (x.presetId !== y.presetId) clashes.add([x.label, y.label].sort().map((l) => `"${l}"`).join(" and "));
+  for (const pair of clashes) warnings.push(`${pair} work against each other; the model will likely follow only one.`);
+
+  const userRefs = (input.userReferences ?? []).map((role, i) => ({ role, slot: i + 1, label: `@Image ${i + 1}` }));
+  const refLines = userRefs.map((r) => REFERENCE_LINES[r.role](r.label));
+  const text = tidy([opts.lead, ...refLines, body && ensureSentence(body), ...appended].filter(Boolean).join(" "));
+  return { output, text, parts, references: [...userRefs, ...references], warnings };
 }
 
 // ---------------------------------------------------------------- helpers

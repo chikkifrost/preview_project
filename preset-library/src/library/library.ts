@@ -63,6 +63,8 @@ export function validateLibrary(library: Library): string[] {
       }
   for (const id of library.compileOrder) if (!tabIds.has(id)) errors.push(`compileOrder names unknown tab "${id}"`);
   for (const id of tabIds) if (!library.compileOrder.includes(id)) errors.push(`tab "${id}" missing from compileOrder`);
+  for (const pair of library.conflicts ?? [])
+    for (const id of pair) if (!tabIds.has(id) && !presetIds.has(id)) errors.push(`conflict names unknown preset or tab "${id}"`);
   const bands = library.intensityBands;
   if (!bands.length || bands[bands.length - 1].max !== 100) errors.push("intensity bands must end at 100");
   for (let i = 1; i < bands.length; i++)
@@ -164,6 +166,30 @@ export function applyBundle(
     base[tabId] = tab.selection === "single" ? ids.slice(-1) : [...new Set([...(base[tabId] ?? []), ...ids])];
   }
   return normalizeSelection(index, base);
+}
+
+/** True when every preset of the look is currently selected. */
+export function isBundleApplied(selection: Selection, bundle: Bundle): boolean {
+  const entries = Object.entries(bundle.selection);
+  return entries.length > 0 && entries.every(([tabId, ids]) => ids.every((id) => selection[tabId]?.includes(id)));
+}
+
+/** Take a look's presets back out, leaving every other pick as it was. */
+export function removeBundle(selection: Selection, bundle: Bundle): Selection {
+  return Object.entries(bundle.selection).reduce(
+    (s, [tabId, ids]) => withTab(s, tabId, (s[tabId] ?? []).filter((id) => !ids.includes(id))),
+    selection,
+  );
+}
+
+/**
+ * Switch to a look: looks already applied are taken out first, so two looks never blend.
+ * Choosing the applied look again removes it.
+ */
+export function switchBundle(index: LibraryIndex, selection: Selection, bundle: Bundle): Selection {
+  if (isBundleApplied(selection, bundle)) return removeBundle(selection, bundle);
+  const cleared = index.library.bundles.filter((b) => b.id !== bundle.id && isBundleApplied(selection, b)).reduce(removeBundle, selection);
+  return applyBundle(index, cleared, bundle, "merge");
 }
 
 export function selectionCount(selection: Selection, tabIds?: Iterable<string>): number {

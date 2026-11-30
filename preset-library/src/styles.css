@@ -25,26 +25,32 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 input, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-.app { display: grid; grid-template-columns: 1fr 360px; height: 100%; }
-@media (max-width: 1100px) { .app { grid-template-columns: 1fr; height: auto; } }
+/* The inspector narrows before it ever stacks: the compiled prompt stays beside the work down to phone width. */
+.app { display: grid; grid-template-columns: 1fr clamp(280px, 28vw, 360px); grid-template-rows: minmax(0, 1fr); height: 100%; }
 
 /* ---------- stage */
-.stage { display: flex; flex-direction: column; padding: 28px 32px; min-width: 0; height: 100%; }
-.hero { text-align: center; margin: 4vh auto 0; max-width: 560px; }
+/* The stage scrolls on its own, so a tall panel never pushes the inspector off screen. */
+.stage { display: flex; flex-direction: column; padding: 28px 32px; min-width: 0; height: 100%; overflow: auto; }
+.hero { text-align: center; margin: 4vh auto 0; max-width: 560px; flex-shrink: 0; }
+/* An open panel needs the room more than the title does. */
+.stage:has(.panel) .hero { display: none; }
 .hero h1 { font-size: 34px; letter-spacing: -.02em; margin: 0 0 8px; }
 .hero p { color: var(--muted); margin: 0; line-height: 1.5; }
-.composer-wrap { margin-top: auto; display: flex; flex-direction: column; gap: 10px; max-width: 1040px; width: 100%; align-self: center; }
+.composer-wrap { margin-top: auto; padding-top: 16px; flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 10px; max-width: 1040px; width: 100%; align-self: center; }
 
-.composer { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 14px 16px; }
-.preset-buttons { display: flex; gap: 6px; }
-.preset-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 12px; border-radius: 12px; color: var(--muted); font-size: 12px; position: relative; }
+.composer { flex-shrink: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 14px 16px; }
+.preset-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.preset-btn { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 12px; color: var(--muted); font-size: 12px; position: relative; }
 .preset-btn:hover, .preset-btn.on { background: var(--surface-2); color: var(--text); }
-.preset-btn .badge { position: absolute; top: 4px; right: 4px; }
-.sicon { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.preset-btn .badge { margin-left: 0; }
+.ref-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 6px; }
+.ref-row .preset-btn { padding: 4px 10px; border: 1px solid var(--line); }
+.sicon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .sicon.color { stroke: none; mix-blend-mode: screen; }
 .badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: #111; font-size: 11px; font-weight: 600; margin-left: 6px; }
 
-.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 2px; }
+/* Capped at two rows: a long chip list scrolls instead of squeezing the panel above it. */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 2px; max-height: 64px; overflow-y: auto; }
 .chip { display: inline-flex; align-items: center; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
 .chip-main { padding: 4px 4px 4px 10px; font-size: 12.5px; }
 .chip-main em { font-style: normal; color: var(--muted); margin-right: 2px; }
@@ -62,17 +68,13 @@ input, textarea { font: inherit; color: inherit; }
 .mentions li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 10px; border-radius: 7px; cursor: pointer; }
 .mentions li span { color: var(--muted); font-size: 12px; }
 .mentions li.on { background: var(--surface-3); }
+.mentions.none { padding: 8px 12px; color: var(--muted); font-size: 12.5px; }
+.undo { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+.undo .link { color: var(--text); text-decoration: underline; }
 
 /* ---------- panel */
-.panel { display: grid; grid-template-columns: 220px 1fr; height: min(62vh, 640px); background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 80px #000a; }
-@media (max-width: 700px) {
-  .stage { padding: 16px; }
-  .panel { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: 75vh; }
-  .panel-nav { display: flex; gap: 4px; overflow-x: auto; padding: 6px; }
-  .panel-title, .nav-desc { display: none; }
-  .nav-item { width: auto; white-space: nowrap; }
-  .size-slider { display: none; }
-}
+/* minmax(0, 1fr): an auto row grows to the content height, so the body would never scroll. */
+.panel { display: grid; grid-template-columns: 220px 1fr; grid-template-rows: minmax(0, 1fr); height: min(74vh, 780px); flex: 0 1 auto; min-height: min(320px, 45vh); background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 30px 80px #000a; }
 .panel-nav { background: var(--surface-2); margin: 8px; border-radius: 16px; padding: 12px 8px; overflow: auto; }
 .panel-title { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; padding: 2px 8px 12px; }
 .panel-title .sicon { width: 20px; height: 20px; }
@@ -82,14 +84,22 @@ input, textarea { font: inherit; color: inherit; }
 .nav-label { display: flex; align-items: center; font-weight: 600; }
 .nav-desc { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; margin-top: 2px; }
 
-.panel-body { display: flex; flex-direction: column; min-width: 0; }
+.panel-body { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .panel-toolbar { display: flex; align-items: center; gap: 12px; padding: 12px 14px 10px 6px; }
 .search { flex: 1; min-width: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; outline: none; }
 .size-slider { display: flex; align-items: center; gap: 6px; }
 .size-slider input { width: 90px; }
 .sq { display: inline-block; border: 1.5px solid var(--muted); border-radius: 2px; }
 .sq.sm { width: 8px; height: 8px; } .sq.lg { width: 13px; height: 13px; }
-.panel-scroll { overflow: auto; padding: 4px 18px 22px 6px; flex: 1; }
+.panel-scroll { overflow: auto; overscroll-behavior: contain; padding: 0 12px 22px 6px; flex: 1; min-height: 0; }
+/* Always-visible scrollbars: macOS hides overlay scrollbars, which made long panels look complete. */
+.panel-scroll::-webkit-scrollbar, .panel-nav::-webkit-scrollbar, .inspector::-webkit-scrollbar, .stage::-webkit-scrollbar { width: 10px; height: 10px; }
+.panel-scroll::-webkit-scrollbar-thumb, .panel-nav::-webkit-scrollbar-thumb, .inspector::-webkit-scrollbar-thumb, .stage::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 5px; border: 2px solid var(--surface); }
+.panel-scroll::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+.palette-form .tab-heading { position: static; background: none; padding: 0; }
+.jump { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 14px 8px 6px; }
+.jump button { padding: 4px 10px; border-radius: 7px; color: var(--muted); font-size: 12px; font-weight: 500; background: var(--surface-2); }
+.jump button:hover { color: var(--text); background: var(--surface-3); }
 .empty { color: var(--muted); }
 
 .link { color: var(--muted); font-size: 12.5px; }
@@ -105,10 +115,12 @@ input, textarea { font: inherit; color: inherit; }
 .row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
 .spacer { flex: 1; }
 .error { color: var(--danger); font-size: 12px; margin: 6px 0 0; }
+.notice { color: var(--scene); font-size: 12px; line-height: 1.45; margin: 6px 0 0; }
+.panel:focus { outline: none; }
 .muted { color: var(--muted); }
 
 .tab-block { margin-bottom: 22px; }
-.tab-heading { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; margin: 6px 0 10px; }
+.tab-heading { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; margin: 0 0 6px; padding: 8px 0 6px; position: sticky; top: 0; z-index: 2; background: var(--surface); }
 .hint { color: var(--muted); font-weight: 400; font-size: 12px; }
 .filters { display: inline-flex; gap: 2px; margin-left: 4px; }
 .filters button { padding: 3px 9px; border-radius: 7px; color: var(--muted); font-weight: 500; font-size: 12px; }
@@ -122,8 +134,8 @@ input, textarea { font: inherit; color: inherit; }
 .tile-mono { font-size: 22px; font-weight: 600; letter-spacing: -.01em; color: #ffffffd0; text-shadow: 0 2px 12px #0006; }
 .move-glyph { width: 46%; height: 70%; color: #ffffffd8; }
 .check { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #111; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
-.swatches { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 3px; }
-.swatches i { width: 12px; height: 7px; border-radius: 2px; box-shadow: 0 0 0 1px #0004; }
+.swatches { display: flex; gap: 4px; padding: 6px 2px 0; }
+.swatches i { width: 18px; height: 12px; border-radius: 3px; box-shadow: 0 0 0 1px #ffffff26; }
 .tile-label { display: flex; justify-content: space-between; align-items: center; padding: 6px 2px 0; font-size: 13px; }
 .intensity { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 12px; color: var(--muted); }
 .intensity input { flex: 1; }
@@ -134,6 +146,21 @@ input[type="range"] { accent-color: var(--accent); }
 .slider-visual { display: grid; grid-template-columns: 240px 1fr; gap: 18px; align-items: center; }
 @media (max-width: 760px) { .slider-visual { grid-template-columns: 1fr; } }
 .slider-phrase { color: var(--muted); line-height: 1.5; margin: 0; font-size: 13px; }
+.slider-still { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; display: block; }
+/* Focal length: a large still with the field of view drawn on it, beside a card with the angle. */
+.focal-visual { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(200px, 1fr); gap: 16px; align-items: stretch; }
+.focal-hero { position: relative; margin: 0; width: 100%; height: auto; align-self: center; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--surface-3); border: 1px solid var(--line); }
+.focal-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.focal-hero-empty { display: grid; place-items: center; height: 100%; padding: 8% 18%; }
+.fov-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.fov-ray { fill: none; stroke: #ffffffd9; stroke-width: .45; stroke-dasharray: 2 1.6; }
+.fov-arc { fill: none; stroke: color-mix(in srgb, var(--camera) 75%, #fff); stroke-width: .9; }
+.fov-label { fill: #fff; font-size: 7px; font-weight: 700; letter-spacing: .02em; paint-order: stroke; stroke: #0008; stroke-width: 1.2px; }
+.focal-card { background: var(--surface-3); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.focal-deg { font-size: 26px; font-weight: 700; text-align: center; line-height: 1; }
+.focal-card .diagram { max-width: 220px; margin: 0 auto; }
+.diagram-guide { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; }
+@media (max-width: 760px) { .focal-visual { grid-template-columns: 1fr; } }
 .diagram { width: 100%; height: auto; }
 .diagram-fill { fill: color-mix(in srgb, var(--camera) 30%, transparent); stroke: var(--camera); stroke-width: 1.5; }
 .diagram-fill-strong { fill: var(--bg); stroke: var(--camera); stroke-width: 1.5; transition: all .25s; }
@@ -149,11 +176,15 @@ input[type="range"] { accent-color: var(--accent); }
 
 .looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
 .look { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
-.look-hit { text-align: left; display: flex; flex-direction: column; gap: 4px; }
+.look { min-width: 0; }
+.look-hit { text-align: left; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.look-hit strong { overflow-wrap: anywhere; }
 .look-hit:hover strong { text-decoration: underline; }
 .look-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .look-chips i { font-style: normal; font-size: 11px; background: var(--surface-3); padding: 2px 7px; border-radius: 999px; color: var(--muted); }
 .look.new { border-style: dashed; justify-content: center; }
+.look.active { border-color: var(--accent); }
+.tag.applied { margin-left: 8px; font-weight: 500; }
 .new-btn { color: var(--muted); display: flex; align-items: center; gap: 8px; }
 .new-btn span { font-size: 18px; }
 .look input, .palette-form input:not([type="color"]) { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; width: 100%; outline: none; }
@@ -168,7 +199,6 @@ input[type="range"] { accent-color: var(--accent); }
 
 /* ---------- inspector */
 .inspector { border-left: 1px solid var(--line); background: var(--surface); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; overflow: auto; height: 100%; }
-@media (max-width: 1100px) { .inspector { border-left: 0; border-top: 1px solid var(--line); height: auto; } }
 .inspector-head h2 { font-size: 15px; margin: 0 0 2px; }
 .seg { display: flex; background: var(--surface-2); padding: 3px; border-radius: 9px; }
 .seg button { flex: 1; padding: 6px; border-radius: 7px; color: var(--muted); font-size: 12.5px; }
@@ -213,3 +243,22 @@ input[type="range"] { accent-color: var(--accent); }
 .step-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .step-head h3 { font-size: 13px; margin: 0; }
 .step-head p { margin: 2px 0 0; }
+
+/* ---------- crash screen */
+.crash { max-width: 520px; margin: 18vh auto 0; padding: 0 24px; line-height: 1.5; }
+.crash h1 { font-size: 22px; margin: 0 0 8px; }
+.crash .row { margin: 16px 0 12px; }
+
+/* ---------- phone (kept last so these win over the base rules above) */
+@media (max-width: 700px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: auto; height: auto; }
+  .stage { padding: 16px; height: auto; overflow: visible; }
+  .inspector { border-left: 0; border-top: 1px solid var(--line); height: auto; }
+  .panel { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); height: 75vh; }
+  .panel-nav { display: flex; gap: 4px; overflow-x: auto; padding: 6px; }
+  .panel-title, .nav-desc, .size-slider { display: none; }
+  .nav-item { width: auto; white-space: nowrap; margin-bottom: 0; }
+  .slider-tab { padding: 14px 10px 10px; }
+  .notch-labels { gap: 0; }
+  .notch-labels button { font-size: 9.5px; padding: 2px 0; letter-spacing: -.02em; }
+}

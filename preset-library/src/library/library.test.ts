@@ -11,6 +11,7 @@ import {
   defaultLibrary,
   describeColor,
   intensityBand,
+  isBundleApplied,
   moveToken,
   normalizeSelection,
   parseTokens,
@@ -18,6 +19,7 @@ import {
   searchPresets,
   setPreset,
   stripTokens,
+  switchBundle,
   togglePreset,
   validateLibrary,
   validatePalette,
@@ -142,6 +144,34 @@ describe("compilePrompt", () => {
     expect(r.parts.map((p) => p.tabId)).toEqual(["envTime", "envWeather", "frameSize", "lightSetup"]);
   });
 
+  it("joins a second camera move to the first, and sends no reference for a custom palette", () => {
+    const r = compilePrompt(index, { prompt: "x", selection: { moveShot: ["shot_handheld"], movePath: ["path_push_in"] } });
+    expect(r.text.match(/Camera movement:/g)).toHaveLength(1);
+    expect(r.text).toContain("At the same time, the camera moves straight forward");
+    const lib = structuredClone(defaultLibrary);
+    const grade = lib.sections.flatMap((s) => s.groups).flatMap((g) => g.tabs).find((t) => t.id === "colorGrade");
+    if (!grade) throw new Error("colorGrade tab missing");
+    grade.presets.push(createPalettePreset("Mine", ["#102030"], "palette_1"));
+    const custom = compilePrompt(indexLibrary(lib), { prompt: "x", selection: { colorGrade: ["palette_1"] } });
+    expect(custom.references).toEqual([]);
+  });
+
+  it("warns when presets in the prompt contradict each other", () => {
+    const clash = compilePrompt(index, { prompt: "x", selection: { moveShot: ["shot_locked", "shot_orbit"], movePath: ["path_push_in", "path_pull_out"] } });
+    expect(clash.warnings).toEqual([
+      '"Locked Off" and "Orbit" work against each other; the model will likely follow only one.',
+      '"Locked Off" and "Push In" work against each other; the model will likely follow only one.',
+      '"Locked Off" and "Pull Out" work against each other; the model will likely follow only one.',
+      '"Pull Out" and "Push In" work against each other; the model will likely follow only one.',
+      '"Orbit" and "Push In" work against each other; the model will likely follow only one.',
+      '"Orbit" and "Pull Out" work against each other; the model will likely follow only one.',
+    ]);
+    // Moves are dropped from an image prompt, so they cannot clash there.
+    const still = compilePrompt(index, { prompt: "x", selection: { moveShot: ["shot_locked", "shot_orbit"] }, output: "image" });
+    expect(still.warnings.some((w) => w.includes("work against"))).toBe(false);
+    expect(compilePrompt(index, { prompt: "x", selection: { moveShot: ["shot_handheld"], movePath: ["path_push_in"] } }).warnings).toEqual([]);
+  });
+
   it("adds intensity modifiers and constraints to camera moves", () => {
     const r = compilePrompt(index, {
       prompt: "a fox",
@@ -225,11 +255,32 @@ describe("custom presets", () => {
     sel.lensFocal.push("mutated");
     expect(look.selection).toEqual({ lensFocal: ["focal_50mm"] });
     expect(() => createLookBundle("Empty", {})).toThrow();
+    expect(() => createLookBundle("  ", sel)).toThrow("Look name is required");
+    expect(() => createLookBundle("x".repeat(41), sel)).toThrow("40 characters");
+    expect(() => createLookBundle("mine ", sel, "look_2", ["Mine"])).toThrow("already in use");
+    expect(validatePalette("Neon Night", ["#fff"], ["neon night"])).toContain("That name is already in use");
+  });
+
+  it("switches looks instead of blending them, and keeps other picks", () => {
+    const [indie, , , noir] = index.library.bundles;
+    const mine = { sceneStyle: ["style_epic"] };
+    const withIndie = switchBundle(index, mine, indie);
+    expect(isBundleApplied(withIndie, indie)).toBe(true);
+    const withNoir = switchBundle(index, withIndie, noir);
+    expect(isBundleApplied(withNoir, noir)).toBe(true);
+    expect(withNoir.lookCapture).toBeUndefined(); // Indie's 16mm film is gone
+    expect(withNoir.sceneStyle).toContain("style_epic");
+    expect(switchBundle(index, withNoir, noir).sceneStyle).toEqual(["style_epic"]); // same look again removes it
   });
 
   it("finds presets by label first", () => {
     expect(searchPresets(index, "noir")[0].preset.id).toMatch(/noir/);
     expect(searchPresets(index, "")).toEqual([]);
+  });
+
+  it("finds presets by words in their phrase, with no cap when asked", () => {
+    expect(searchPresets(index, "emulsion").map((r) => r.preset.id)).toContain("texture_halation");
+    expect(searchPresets(index, "a", Infinity).length).toBeGreaterThan(20);
   });
 });
 
@@ -342,5 +393,46 @@ describe("keyframe → video", () => {
     expect(r.motion.text).toContain("He lights a cigarette.");
     expect(r.motion.text).not.toContain("detective");
     expect([...r.still.warnings, ...r.motion.warnings]).toEqual([]);
+  });
+});
+
+describe("structured prompts", () => {
+  it("leads with one line per attached image, then the action, then preset sentences verbatim", () => {
+    const r = compilePrompt(index, {
+      prompt: "She stands in a pale-concrete atrium hall, looking just past the camera",
+      selection: { frameSize: ["size_close"] },
+      output: "image",
+      userReferences: ["character"],
+    });
+    const close = tab("frameSize").presets.find((p) => p.id === "size_close")!.phrase;
+    expect(r.text).toBe(
+      `@Image 1 is the character: keep their face, hair and outfit exactly. She stands in a pale-concrete atrium hall, looking just past the camera. ${close}`,
+    );
+    expect(r.references).toEqual([{ role: "character", slot: 1, label: "@Image 1" }]);
+  });
+
+  it("numbers images in attach order and puts them before preview-frame references", () => {
+    const r = compilePrompt(index, { prompt: "x", selection: { colorGrade: ["grade_neon"] }, userReferences: ["character", "location"] });
+    expect(r.text.startsWith("@Image 1 is the character:")).toBe(true);
+    expect(r.text).toContain("@Image 2 is the location:");
+    expect(r.references.map((x) => x.role)).toEqual(["character", "location", "style-reference"]);
+  });
+
+  it("names the prop after the character and location", () => {
+    const r = compilePrompt(index, { prompt: "x", selection: {}, userReferences: ["character", "location", "prop"] });
+    expect(r.text).toContain("@Image 3 is the prop: keep its shape, colour and details exactly.");
+    expect(r.references.map((x) => x.slot)).toEqual([1, 2, 3]);
+  });
+
+  it("adds reference lines to the keyframe still only", () => {
+    const kf = compileKeyframe(index, { prompt: "she turns", selection: {}, userReferences: ["character"] });
+    expect(kf.still.text.startsWith("@Image 1 is the character:")).toBe(true);
+    expect(kf.motion.text).not.toContain("@Image");
+  });
+
+  it("puts light before film format and texture, and colour last", () => {
+    const selection = { colorGrade: ["grade_bw"], lookTexture: ["texture_grain"], lightSetup: ["light_practicals"], frameSize: ["size_wide"] };
+    const r = compilePrompt(index, { prompt: "x", selection, output: "image" });
+    expect(r.parts.map((p) => p.tabId)).toEqual(["frameSize", "lightSetup", "lookTexture", "colorGrade"]);
   });
 });
