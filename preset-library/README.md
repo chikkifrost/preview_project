@@ -15,7 +15,7 @@ npm run typecheck
 ```
 src/library/            ← framework-free core: copy this into the real app
   types.ts              schema: Library → Section → Group → Tab → Preset
-  data/library.json     126 presets, 4 curated looks, intensity bands
+  data/library.json     159 presets, 4 curated looks, intensity bands
   library.ts            indexing, validation, selection rules, bundles, search
   compiler.ts           prompt tokens + compilePrompt()
   custom.ts             user palettes and saved looks

@@ -6,6 +6,10 @@
     "scenePacing",
     "scenePerformance",
     "sceneBlocking",
+    "envTime",
+    "envWeather",
+    "frameSize",
+    "frameAngle",
     "lensFocal",
     "lensAperture",
     "lookOptics",
@@ -151,8 +155,108 @@
     {
       "id": "camera",
       "label": "Camera",
-      "description": "Lens, look and movement",
+      "description": "Framing, lens, look and movement",
       "groups": [
+        {
+          "id": "framing",
+          "label": "Framing",
+          "description": "How much of the subject the frame holds, and where the camera looks from.",
+          "tabs": [
+            {
+              "id": "frameSize",
+              "label": "Shot size",
+              "kind": "preset",
+              "selection": "single",
+              "display": "grid",
+              "presets": [
+                {
+                  "id": "size_extreme_wide",
+                  "label": "Extreme Wide",
+                  "phrase": "Framed as an extreme wide shot: the subject is a small figure inside a vast environment, the setting dominating the frame and establishing scale and place."
+                },
+                {
+                  "id": "size_wide",
+                  "label": "Wide",
+                  "phrase": "Framed as a wide shot: the subject's full figure visible from head to toe with generous space around them, placed clearly within their surroundings."
+                },
+                {
+                  "id": "size_medium_wide",
+                  "label": "Medium Wide",
+                  "phrase": "Framed as a medium wide shot: the subject seen from the knees up, close enough to read posture and gesture while the setting still shows around them."
+                },
+                {
+                  "id": "size_medium",
+                  "label": "Medium",
+                  "phrase": "Framed as a medium shot: the subject seen from the waist up, a natural conversational distance that balances expression and gesture."
+                },
+                {
+                  "id": "size_medium_close",
+                  "label": "Medium Close-Up",
+                  "phrase": "Framed as a medium close-up: the subject seen from the chest up, their face the clear focus with the shoulders and a little background around it."
+                },
+                {
+                  "id": "size_close",
+                  "label": "Close-Up",
+                  "phrase": "Framed as a close-up: the subject's face fills most of the frame, every small change of expression clearly readable."
+                },
+                {
+                  "id": "size_extreme_close",
+                  "label": "Extreme Close-Up",
+                  "phrase": "Framed as an extreme close-up: a single detail such as the eyes, the hands or one object fills the entire frame, magnified and intimate."
+                }
+              ]
+            },
+            {
+              "id": "frameAngle",
+              "label": "Camera angle",
+              "kind": "preset",
+              "selection": "single",
+              "display": "grid",
+              "presets": [
+                {
+                  "id": "angle_eye",
+                  "label": "Eye Level",
+                  "phrase": "The camera sits at the subject's eye level, looking straight across: a neutral, honest viewpoint that neither elevates nor diminishes them."
+                },
+                {
+                  "id": "angle_low",
+                  "label": "Low Angle",
+                  "phrase": "Seen from a low angle, the camera below the subject looking up: they loom larger and more imposing, framed against what lies above them."
+                },
+                {
+                  "id": "angle_high",
+                  "label": "High Angle",
+                  "phrase": "Seen from a high angle, the camera above the subject looking down: they appear smaller and more exposed within their surroundings."
+                },
+                {
+                  "id": "angle_overhead",
+                  "label": "Overhead",
+                  "phrase": "Seen from directly overhead, the camera looking straight down: a flat, map-like top-down view that turns the scene into graphic shapes and patterns."
+                },
+                {
+                  "id": "angle_ground",
+                  "label": "Ground Level",
+                  "phrase": "The camera rests at ground level, just above the floor and looking along it: the ground stretches toward the lens and the subject towers in the frame."
+                },
+                {
+                  "id": "angle_dutch",
+                  "label": "Dutch Tilt",
+                  "phrase": "The camera is rolled to one side so the horizon runs on a clear diagonal: a tilted, off-balance frame that feels uneasy and disoriented."
+                },
+                {
+                  "id": "angle_ots",
+                  "label": "Over the Shoulder",
+                  "phrase": "Framed over the shoulder of a second person in the near foreground, softly out of focus at the edge of the frame, looking toward the subject."
+                },
+                {
+                  "id": "angle_pov",
+                  "label": "Point of View",
+                  "phrase": "Seen from a character's own point of view: the camera is their eyes, showing exactly what they see, as if the viewer stands in their place."
+                }
+              ]
+            }
+          ]
+        },
         {
           "id": "lens",
           "label": "Lens & depth",
@@ -217,7 +321,7 @@
                 {
                   "id": "aperture_f1_2",
                   "label": "f/1.2",
-                  "phrase": "Lens wide open at f/1.2: a razor-thin plane of focus on the subject's nearest feature, everything else melting into large creamy out-of-focus shapes."
+                  "phrase": "Lens wide open at f/1.2: an extremely shallow depth of field, only the subject's eyes in sharp focus while the foreground and the whole background dissolve into large, smooth, creamy blur with big soft discs of light."
                 },
                 {
                   "id": "aperture_f2",
@@ -324,7 +428,7 @@
                 {
                   "id": "capture_vhs",
                   "label": "VHS Tape",
-                  "phrase": "Captured on a consumer VHS camcorder: low resolution, smeared colour bleeding past edges, tape noise, faint horizontal tracking lines and blown-out highlights."
+                  "phrase": "Captured on a consumer VHS camcorder: low resolution, smeared colour spilling past edges, tape noise, faint horizontal tracking lines and blown-out highlights."
                 },
                 {
                   "id": "capture_phone",
@@ -335,6 +439,41 @@
                   "id": "capture_large_format",
                   "label": "Large Format",
                   "phrase": "Captured on a large-format sensor: enormous resolution, a uniquely shallow yet gradual depth of field, smooth tonal transitions and an immersive, three-dimensional presence."
+                },
+                {
+                  "id": "capture_imax",
+                  "label": "IMAX 65mm",
+                  "phrase": "Captured on 65mm IMAX film: immense resolution and clarity, deep rich colour, very fine grain and a towering, immersive sense of scale."
+                },
+                {
+                  "id": "capture_dslr",
+                  "label": "DSLR",
+                  "phrase": "Captured on a DSLR camera: a clean, detailed digital image with natural colour, moderate background blur and the look of high-quality enthusiast footage."
+                },
+                {
+                  "id": "capture_action",
+                  "label": "Action Cam",
+                  "phrase": "Captured on a small action camera: an ultra-wide view with curved edges, everything in sharp focus, punchy saturated colour and a rugged, in-the-moment feel."
+                },
+                {
+                  "id": "capture_drone",
+                  "label": "Drone",
+                  "phrase": "Captured by an aerial drone camera: a crisp, stabilised wide view with deep focus, clean digital colour and the smooth floating clarity of aerial footage."
+                },
+                {
+                  "id": "capture_cctv",
+                  "label": "CCTV",
+                  "phrase": "Captured by a security camera: a wide surveillance view, low resolution, flat washed-out colour, blocky compression and a small timestamp overlay in one corner."
+                },
+                {
+                  "id": "capture_point_shoot",
+                  "label": "Point-and-Shoot Flash",
+                  "phrase": "Captured on a compact point-and-shoot camera with direct on-camera flash: a brightly lit subject, hard-edged shadows right behind them, a background falling off into darkness and a candid snapshot feel."
+                },
+                {
+                  "id": "capture_instant",
+                  "label": "Instant Film",
+                  "phrase": "Captured on instant film: soft detail, milky lifted blacks, muted pastel colour with a slight cyan-green shift and gentle darkening toward the corners."
                 }
               ]
             },
@@ -348,7 +487,7 @@
                 {
                   "id": "texture_halation",
                   "label": "Halation",
-                  "phrase": "Bright edges and light sources carry a thin red-orange glow bleeding into the surrounding dark areas, like light scattering inside film emulsion."
+                  "phrase": "Strong film halation: every bright light source and bright edge is ringed by a clearly visible red-orange halo that spreads into the darker areas around it, like light scattering inside film emulsion."
                 },
                 {
                   "id": "texture_grain",
@@ -363,7 +502,7 @@
                 {
                   "id": "texture_mist",
                   "label": "Mist Filter",
-                  "phrase": "A light mist filter lowers contrast slightly, lifts the blacks and wraps highlights in a delicate haze, softening skin without blurring detail."
+                  "phrase": "A light mist filter lowers contrast slightly, lifts the blacks and wraps highlights in a delicate haze, giving faces a gentle, flattering softness without blurring detail."
                 },
                 {
                   "id": "texture_chromatic",
@@ -618,7 +757,7 @@
     {
       "id": "scene",
       "label": "Scene",
-      "description": "Story, performance and light",
+      "description": "Story, performance, conditions and light",
       "groups": [
         {
           "id": "style",
@@ -641,8 +780,8 @@
                 {
                   "id": "style_action",
                   "label": "Action",
-                  "phrase": "The scene plays as kinetic action: sharp physical movement, urgency in every beat and a clear sense of momentum and danger.",
-                  "stillPhrase": "The scene plays as kinetic action: a body caught at the peak of a sharp physical movement, urgency and danger readable in a single frame."
+                  "phrase": "The scene plays as kinetic action: sharp physical movement, urgency in every beat and a clear sense of momentum and high stakes.",
+                  "stillPhrase": "The scene plays as kinetic action: the subject caught at the peak of a sharp physical movement, urgency and high stakes readable in a single frame."
                 },
                 {
                   "id": "style_epic",
@@ -657,7 +796,7 @@
                 {
                   "id": "style_noir",
                   "label": "Noir",
-                  "phrase": "The scene plays as noir: moral ambiguity, cigarette-smoke atmosphere, faces half in shadow and a world-weary, fatalistic mood."
+                  "phrase": "The scene plays as noir: moral ambiguity, hazy lamp-lit atmosphere, faces half in shadow and a world-weary, fatalistic mood."
                 },
                 {
                   "id": "style_documentary",
@@ -859,6 +998,86 @@
                   "label": "Two-person Exchange",
                   "phrase": "Two people face each other and trade lines or actions back and forth.",
                   "stillPhrase": "Two people face each other mid-conversation, one speaking while the other listens."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "conditions",
+          "label": "Conditions",
+          "description": "When the scene happens and what the weather is doing.",
+          "tabs": [
+            {
+              "id": "envTime",
+              "label": "Time of day",
+              "kind": "preset",
+              "selection": "single",
+              "display": "grid",
+              "presets": [
+                {
+                  "id": "tod_dawn",
+                  "label": "Dawn",
+                  "phrase": "Set at dawn: the first pale light of the day, a cool sky warming to soft pink and gold at the horizon, long gentle shadows and still, quiet air."
+                },
+                {
+                  "id": "tod_midday",
+                  "label": "Midday",
+                  "phrase": "Set at midday: the sun high overhead, bright even daylight, short shadows directly beneath things and clear, vivid colour."
+                },
+                {
+                  "id": "tod_golden",
+                  "label": "Golden Hour",
+                  "phrase": "Set at golden hour: the sun low near the horizon, warm amber light raking across the scene, long soft shadows and a glowing sky."
+                },
+                {
+                  "id": "tod_blue",
+                  "label": "Blue Hour",
+                  "phrase": "Set at blue hour, just after sunset: a deep blue ambient sky, soft shadowless light, and windows and street lamps beginning to glow warm against the cool dusk."
+                },
+                {
+                  "id": "tod_night",
+                  "label": "Night",
+                  "phrase": "Set at night: a dark sky, the scene lit only by the light sources within it, with deep shadows between pools of light."
+                }
+              ]
+            },
+            {
+              "id": "envWeather",
+              "label": "Weather",
+              "kind": "preset",
+              "selection": "single",
+              "display": "grid",
+              "presets": [
+                {
+                  "id": "wx_rain",
+                  "label": "Rain",
+                  "phrase": "Steady rain is falling: visible streaks of rain in the air, wet glistening surfaces, droplets on everything and ripples in the puddles."
+                },
+                {
+                  "id": "wx_downpour",
+                  "label": "Downpour",
+                  "phrase": "A heavy downpour: dense sheets of rain, water splashing up from the ground, soaked surfaces and the distance fading into grey."
+                },
+                {
+                  "id": "wx_after_rain",
+                  "label": "After Rain",
+                  "phrase": "Just after rain: the air clear, the ground wet and mirror-like, reflecting the lights and the sky, with puddles and beads of water on every surface."
+                },
+                {
+                  "id": "wx_fog",
+                  "label": "Fog",
+                  "phrase": "Thick fog fills the scene: distant shapes fade into pale grey, light sources glow with soft halos and depth dissolves a short way from the camera."
+                },
+                {
+                  "id": "wx_snow",
+                  "label": "Snow",
+                  "phrase": "Snow is falling: soft flakes drifting through the air, a white layer settling on surfaces and a hushed, muffled winter atmosphere."
+                },
+                {
+                  "id": "wx_wind",
+                  "label": "Wind",
+                  "phrase": "A strong wind blows through the scene: hair and clothing pulled sideways, leaves and loose dust carried through the air, trees bending."
                 }
               ]
             }

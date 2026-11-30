@@ -26,6 +26,10 @@ const SCENES = {
     still: "In the same pale-concrete atrium, the woman in the rust-orange coat faces a man in a charcoal suit, a few metres apart, columns receding behind them, warm bulbs along the right and a tall window on the left.",
     action: "",
   },
+  street: {
+    still: "The same woman in the rust-orange wool coat and cream shirt stands in the open stone plaza outside the atrium. A row of trees and street lamps runs down one side, the pale-concrete building with its tall windows rises behind her, and the open sky fills the top of the frame.",
+    action: "She looks up at the sky, then back toward the camera.",
+  },
   product: {
     still: "A matte black ceramic bottle with a brushed-brass cap stands on a round pale stone plinth in the same concrete atrium, the columns and window softly visible behind it.",
     action: "",
@@ -55,9 +59,14 @@ interface TabPlan {
 const FRAME_BASE: Selection = { moveShot: ["shot_locked"], lightSetup: ["light_window"], colorGrade: ["grade_natural"] };
 const MOTION_BASE: Selection = { lensFocal: ["focal_28mm"], lightSetup: ["light_window"], colorGrade: ["grade_natural"] };
 const SCENE_BASE: Selection = { lensFocal: ["focal_40mm"], colorGrade: ["grade_natural"] };
+const ENV_BASE: Selection = { moveShot: ["shot_locked"], lensFocal: ["focal_28mm"], colorGrade: ["grade_natural"] };
 const LIGHT_BASE: Selection = { moveShot: ["shot_locked"], lensFocal: ["focal_50mm"], colorGrade: ["grade_natural"] };
 
 const PLAN: Record<string, TabPlan> = {
+  envTime: { strategy: "generate", scene: "street", baseline: ENV_BASE },
+  envWeather: { strategy: "generate", scene: "street", baseline: ENV_BASE },
+  frameSize: { strategy: "generate", scene: "hall", baseline: { ...FRAME_BASE, lensFocal: ["focal_40mm"] } },
+  frameAngle: { strategy: "generate", scene: "hall", baseline: { ...FRAME_BASE, lensFocal: ["focal_28mm"] } },
   lensFocal: { strategy: "generate", scene: "hall", baseline: FRAME_BASE },
   lensAperture: { strategy: "generate", scene: "hall", baseline: { ...FRAME_BASE, lensFocal: ["focal_50mm"] } },
   lookOptics: { strategy: "generate", scene: "hall", baseline: { ...FRAME_BASE, lensFocal: ["focal_40mm"] } },

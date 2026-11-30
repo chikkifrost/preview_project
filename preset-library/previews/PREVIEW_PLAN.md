@@ -1,9 +1,9 @@
 # Preview Clip Plan
 
-We need one short looping clip per preset: **126 clips plus 1 shared base clip**. The job list is generated, not written by hand:
+We need one short looping clip per preset: **159 clips plus 1 shared base clip**. The job list is generated, not written by hand:
 
 ```bash
-npm run previews:jobs     # → previews/jobs.json (128 jobs)
+npm run previews:jobs     # → previews/jobs.json (161 jobs)
 ```
 
 ## 1. Principles
@@ -25,7 +25,7 @@ The scene is an original character in an original location. Every element is the
 | Rust-orange coat, blue door, green tree, cream shirt, skin | Colour grades. Warm, cool and green anchors plus skin show every grade clearly |
 | Polished floor and drifting dust | Specular highlights for grades, and motion cues for shutter and time effects |
 
-There are two variant scenes. **Product** (a black ceramic bottle on a stone plinth) is for the product presets, and **Two-person** (adds a man in a charcoal suit) is for the two-person exchange.
+There are three variant scenes. **Street** (the same woman in the open plaza outside the atrium) is for time of day and weather. **Product** (a black ceramic bottle on a stone plinth) is for the product presets, and **Two-person** (adds a man in a charcoal suit) is for the two-person exchange.
 
 ## 3. How each clip is made
 

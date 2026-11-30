@@ -127,6 +127,21 @@ describe("compilePrompt", () => {
     expect(r.text.startsWith("a fox in snow. The scene plays at epic scale")).toBe(true);
   });
 
+  it("places shot size and camera angle before the lens, and keeps them for images", () => {
+    const selection = { lensFocal: ["focal_50mm"], frameAngle: ["angle_low"], frameSize: ["size_close"], sceneStyle: ["style_epic"] };
+    const r = compilePrompt(index, { prompt: "a fox in snow", selection, output: "image" });
+    expect(r.parts.map((p) => p.tabId)).toEqual(["sceneStyle", "frameSize", "frameAngle", "lensFocal"]);
+    expect(r.warnings).toEqual([]);
+    expect(keyframeRole(tab("frameSize"))).toBe("still");
+    expect(togglePreset({ frameSize: ["size_wide"] }, tab("frameSize"), "size_close").frameSize).toEqual(["size_close"]);
+  });
+
+  it("emits time of day and weather with the scene, before framing and light", () => {
+    const selection = { lightSetup: ["light_practicals"], frameSize: ["size_wide"], envWeather: ["wx_fog"], envTime: ["tod_night"] };
+    const r = compilePrompt(index, { prompt: "a fox in snow", selection });
+    expect(r.parts.map((p) => p.tabId)).toEqual(["envTime", "envWeather", "frameSize", "lightSetup"]);
+  });
+
   it("adds intensity modifiers and constraints to camera moves", () => {
     const r = compilePrompt(index, {
       prompt: "a fox",
@@ -171,7 +186,9 @@ describe("compilePrompt", () => {
 
   it("skips presets restricted to other models", () => {
     const lib = structuredClone(defaultLibrary);
-    lib.sections[0].groups[0].tabs[0].presets[0].models = ["model-a"];
+    const focal = lib.sections.flatMap((s) => s.groups).flatMap((g) => g.tabs).find((t) => t.id === "lensFocal");
+    if (!focal) throw new Error("lensFocal tab missing");
+    focal.presets[0].models = ["model-a"];
     const idx = indexLibrary(lib);
     const r = compilePrompt(idx, { prompt: "x", selection: { lensFocal: ["focal_10mm"] }, model: "model-b" });
     expect(r.parts).toEqual([]);
